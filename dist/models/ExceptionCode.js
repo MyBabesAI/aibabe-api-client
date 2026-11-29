@@ -303,6 +303,8 @@ exports.ExceptionCode = {
     InvalidAddonId: 'invalid_addon_id',
     TransactionNotFound: 'transaction_not_found',
     SubscriptionNotActive: 'subscription_not_active',
+    AdminPlanSwitchUnavailable: 'admin_plan_switch_unavailable',
+    AdminPlanSwitchRealSubscription: 'admin_plan_switch_real_subscription',
     SubscriptionNotPausable: 'subscription_not_pausable',
     SubscriptionNotResumable: 'subscription_not_resumable',
     SubscriptionResumePaymentDeclined: 'subscription_resume_payment_declined',

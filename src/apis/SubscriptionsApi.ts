@@ -28,6 +28,8 @@ import type {
   PostFastForwardSubscriptionResponse,
   PostResumeSubscriptionResponse,
   PostSaleOfferEventRequest,
+  PutAdminPlanRequest,
+  PutAdminPlanResponse,
   PutAdminSaleOfferRequest,
   RedeemGiftCodeRequest,
   RedeemGiftCodeResponse,
@@ -61,6 +63,10 @@ import {
     PostResumeSubscriptionResponseToJSON,
     PostSaleOfferEventRequestFromJSON,
     PostSaleOfferEventRequestToJSON,
+    PutAdminPlanRequestFromJSON,
+    PutAdminPlanRequestToJSON,
+    PutAdminPlanResponseFromJSON,
+    PutAdminPlanResponseToJSON,
     PutAdminSaleOfferRequestFromJSON,
     PutAdminSaleOfferRequestToJSON,
     RedeemGiftCodeRequestFromJSON,
@@ -145,6 +151,10 @@ export interface RedeemCodeSubscriptionGiftCodeRedeeemPostRequest {
 
 export interface SaleOfferEventSubscriptionOffersEventsPostRequest {
     postSaleOfferEventRequest: PostSaleOfferEventRequest;
+}
+
+export interface SetAdminPlanSubscriptionAdminPlanPutRequest {
+    putAdminPlanRequest: PutAdminPlanRequest;
 }
 
 /**
@@ -900,6 +910,44 @@ export class SubscriptionsApi extends runtime.BaseAPI {
      */
     async saleOffersSubscriptionOffersGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSaleOffersResponse> {
         const response = await this.saleOffersSubscriptionOffersGetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production; 409 admin_plan_switch_real_subscription on a subscription a payment provider holds.
+     * Set Admin Plan
+     */
+    async setAdminPlanSubscriptionAdminPlanPutRaw(requestParameters: SetAdminPlanSubscriptionAdminPlanPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PutAdminPlanResponse>> {
+        if (requestParameters['putAdminPlanRequest'] == null) {
+            throw new runtime.RequiredError(
+                'putAdminPlanRequest',
+                'Required parameter "putAdminPlanRequest" was null or undefined when calling setAdminPlanSubscriptionAdminPlanPut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/subscription/admin/plan`,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PutAdminPlanRequestToJSON(requestParameters['putAdminPlanRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PutAdminPlanResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production; 409 admin_plan_switch_real_subscription on a subscription a payment provider holds.
+     * Set Admin Plan
+     */
+    async setAdminPlanSubscriptionAdminPlanPut(requestParameters: SetAdminPlanSubscriptionAdminPlanPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PutAdminPlanResponse> {
+        const response = await this.setAdminPlanSubscriptionAdminPlanPutRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

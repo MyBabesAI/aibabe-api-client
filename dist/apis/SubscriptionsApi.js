@@ -632,6 +632,34 @@ class SubscriptionsApi extends runtime.BaseAPI {
         const response = await this.saleOffersSubscriptionOffersGetRaw(initOverrides);
         return await response.value();
     }
+    /**
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production; 409 admin_plan_switch_real_subscription on a subscription a payment provider holds.
+     * Set Admin Plan
+     */
+    async setAdminPlanSubscriptionAdminPlanPutRaw(requestParameters, initOverrides) {
+        if (requestParameters['putAdminPlanRequest'] == null) {
+            throw new runtime.RequiredError('putAdminPlanRequest', 'Required parameter "putAdminPlanRequest" was null or undefined when calling setAdminPlanSubscriptionAdminPlanPut().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        const response = await this.request({
+            path: `/subscription/admin/plan`,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.PutAdminPlanRequestToJSON)(requestParameters['putAdminPlanRequest']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PutAdminPlanResponseFromJSON)(jsonValue));
+    }
+    /**
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production; 409 admin_plan_switch_real_subscription on a subscription a payment provider holds.
+     * Set Admin Plan
+     */
+    async setAdminPlanSubscriptionAdminPlanPut(requestParameters, initOverrides) {
+        const response = await this.setAdminPlanSubscriptionAdminPlanPutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 }
 exports.SubscriptionsApi = SubscriptionsApi;
 //# sourceMappingURL=SubscriptionsApi.js.map

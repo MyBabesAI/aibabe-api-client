@@ -57,6 +57,7 @@ src/models/AdminMarkTransactionRefundedRequest.ts
 src/models/AdminMarkTransactionRefundedResponse.ts
 src/models/AdminModeratedImage.ts
 src/models/AdminModeratedImagesResponse.ts
+src/models/AdminPlan.ts
 src/models/AdminPricingGroupResponse.ts
 src/models/AdminPricingGroupRevisionsResponse.ts
 src/models/AdminPricingGroupsResponse.ts
@@ -487,6 +488,8 @@ src/models/PromotionSummary.ts
 src/models/PublicUserInfo.ts
 src/models/PublicUserPreview.ts
 src/models/PublicUserPreviewWithFollow.ts
+src/models/PutAdminPlanRequest.ts
+src/models/PutAdminPlanResponse.ts
 src/models/PutAdminSaleOfferRequest.ts
 src/models/PutAdminUserFeatureFlagsRequest.ts
 src/models/PutAppearanceRequest.ts
