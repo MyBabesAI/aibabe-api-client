@@ -914,7 +914,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production; 409 admin_plan_switch_real_subscription on a subscription a payment provider holds.
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production.
      * Set Admin Plan
      */
     async setAdminPlanSubscriptionAdminPlanPutRaw(requestParameters: SetAdminPlanSubscriptionAdminPlanPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PutAdminPlanResponse>> {
@@ -943,7 +943,7 @@ export class SubscriptionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production; 409 admin_plan_switch_real_subscription on a subscription a payment provider holds.
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production.
      * Set Admin Plan
      */
     async setAdminPlanSubscriptionAdminPlanPut(requestParameters: SetAdminPlanSubscriptionAdminPlanPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PutAdminPlanResponse> {

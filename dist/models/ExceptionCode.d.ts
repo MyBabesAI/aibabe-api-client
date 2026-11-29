@@ -294,7 +294,6 @@ export declare const ExceptionCode: {
     readonly TransactionNotFound: "transaction_not_found";
     readonly SubscriptionNotActive: "subscription_not_active";
     readonly AdminPlanSwitchUnavailable: "admin_plan_switch_unavailable";
-    readonly AdminPlanSwitchRealSubscription: "admin_plan_switch_real_subscription";
     readonly SubscriptionNotPausable: "subscription_not_pausable";
     readonly SubscriptionNotResumable: "subscription_not_resumable";
     readonly SubscriptionResumePaymentDeclined: "subscription_resume_payment_declined";

@@ -633,7 +633,7 @@ class SubscriptionsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production; 409 admin_plan_switch_real_subscription on a subscription a payment provider holds.
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production.
      * Set Admin Plan
      */
     async setAdminPlanSubscriptionAdminPlanPutRaw(requestParameters, initOverrides) {
@@ -653,7 +653,7 @@ class SubscriptionsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PutAdminPlanResponseFromJSON)(jsonValue));
     }
     /**
-     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production; 409 admin_plan_switch_real_subscription on a subscription a payment provider holds.
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production.
      * Set Admin Plan
      */
     async setAdminPlanSubscriptionAdminPlanPut(requestParameters, initOverrides) {
