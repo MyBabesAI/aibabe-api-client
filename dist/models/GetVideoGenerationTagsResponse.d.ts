@@ -9,10 +9,10 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { VideoReference } from './VideoReference';
 import type { VideoAspectRatio } from './VideoAspectRatio';
 import type { VideoLoraName } from './VideoLoraName';
 import type { ImageToVideoModel } from './ImageToVideoModel';
-import type { MentionCandidate } from './MentionCandidate';
 /**
  *
  * @export
@@ -45,10 +45,10 @@ export interface GetVideoGenerationTagsResponse {
     originalImageId: string;
     /**
      *
-     * @type {Array<string>}
+     * @type {Array<VideoReference>}
      * @memberof GetVideoGenerationTagsResponse
      */
-    inputImageIds: Array<string>;
+    references?: Array<VideoReference>;
     /**
      *
      * @type {Array<VideoLoraName>}
@@ -73,12 +73,6 @@ export interface GetVideoGenerationTagsResponse {
      * @memberof GetVideoGenerationTagsResponse
      */
     cropOffset?: number | null;
-    /**
-     *
-     * @type {Array<MentionCandidate>}
-     * @memberof GetVideoGenerationTagsResponse
-     */
-    mentions?: Array<MentionCandidate>;
 }
 /**
  * Check if a given object implements the GetVideoGenerationTagsResponse interface.

@@ -18,10 +18,10 @@ exports.GetVideoGenerationTagsResponseFromJSON = GetVideoGenerationTagsResponseF
 exports.GetVideoGenerationTagsResponseFromJSONTyped = GetVideoGenerationTagsResponseFromJSONTyped;
 exports.GetVideoGenerationTagsResponseToJSON = GetVideoGenerationTagsResponseToJSON;
 exports.GetVideoGenerationTagsResponseToJSONTyped = GetVideoGenerationTagsResponseToJSONTyped;
+const VideoReference_1 = require("./VideoReference");
 const VideoAspectRatio_1 = require("./VideoAspectRatio");
 const VideoLoraName_1 = require("./VideoLoraName");
 const ImageToVideoModel_1 = require("./ImageToVideoModel");
-const MentionCandidate_1 = require("./MentionCandidate");
 /**
  * Check if a given object implements the GetVideoGenerationTagsResponse interface.
  */
@@ -33,8 +33,6 @@ function instanceOfGetVideoGenerationTagsResponse(value) {
     if (!('chatbotName' in value) || value['chatbotName'] === undefined)
         return false;
     if (!('originalImageId' in value) || value['originalImageId'] === undefined)
-        return false;
-    if (!('inputImageIds' in value) || value['inputImageIds'] === undefined)
         return false;
     if (!('loras' in value) || value['loras'] === undefined)
         return false;
@@ -54,12 +52,11 @@ function GetVideoGenerationTagsResponseFromJSONTyped(json, ignoreDiscriminator) 
         'downloadUrl': json['download_url'],
         'chatbotName': json['chatbot_name'],
         'originalImageId': json['original_image_id'],
-        'inputImageIds': json['input_image_ids'],
+        'references': json['references'] == null ? undefined : (json['references'].map(VideoReference_1.VideoReferenceFromJSON)),
         'loras': (json['loras'].map(VideoLoraName_1.VideoLoraNameFromJSON)),
         'model': (0, ImageToVideoModel_1.ImageToVideoModelFromJSON)(json['model']),
         'aspectRatio': json['aspect_ratio'] == null ? undefined : (0, VideoAspectRatio_1.VideoAspectRatioFromJSON)(json['aspect_ratio']),
         'cropOffset': json['crop_offset'] == null ? undefined : json['crop_offset'],
-        'mentions': json['mentions'] == null ? undefined : (json['mentions'].map(MentionCandidate_1.MentionCandidateFromJSON)),
     };
 }
 function GetVideoGenerationTagsResponseToJSON(json) {
@@ -74,12 +71,11 @@ function GetVideoGenerationTagsResponseToJSONTyped(value, ignoreDiscriminator = 
         'download_url': value['downloadUrl'],
         'chatbot_name': value['chatbotName'],
         'original_image_id': value['originalImageId'],
-        'input_image_ids': value['inputImageIds'],
+        'references': value['references'] == null ? undefined : (value['references'].map(VideoReference_1.VideoReferenceToJSON)),
         'loras': (value['loras'].map(VideoLoraName_1.VideoLoraNameToJSON)),
         'model': (0, ImageToVideoModel_1.ImageToVideoModelToJSON)(value['model']),
         'aspect_ratio': (0, VideoAspectRatio_1.VideoAspectRatioToJSON)(value['aspectRatio']),
         'crop_offset': value['cropOffset'],
-        'mentions': value['mentions'] == null ? undefined : (value['mentions'].map(MentionCandidate_1.MentionCandidateToJSON)),
     };
 }
 //# sourceMappingURL=GetVideoGenerationTagsResponse.js.map

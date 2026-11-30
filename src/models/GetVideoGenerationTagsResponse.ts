@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { VideoReference } from './VideoReference';
+import {
+    VideoReferenceFromJSON,
+    VideoReferenceFromJSONTyped,
+    VideoReferenceToJSON,
+    VideoReferenceToJSONTyped,
+} from './VideoReference';
 import type { VideoAspectRatio } from './VideoAspectRatio';
 import {
     VideoAspectRatioFromJSON,
@@ -34,13 +41,6 @@ import {
     ImageToVideoModelToJSON,
     ImageToVideoModelToJSONTyped,
 } from './ImageToVideoModel';
-import type { MentionCandidate } from './MentionCandidate';
-import {
-    MentionCandidateFromJSON,
-    MentionCandidateFromJSONTyped,
-    MentionCandidateToJSON,
-    MentionCandidateToJSONTyped,
-} from './MentionCandidate';
 
 /**
  * 
@@ -74,10 +74,10 @@ export interface GetVideoGenerationTagsResponse {
     originalImageId: string;
     /**
      * 
-     * @type {Array<string>}
+     * @type {Array<VideoReference>}
      * @memberof GetVideoGenerationTagsResponse
      */
-    inputImageIds: Array<string>;
+    references?: Array<VideoReference>;
     /**
      * 
      * @type {Array<VideoLoraName>}
@@ -102,12 +102,6 @@ export interface GetVideoGenerationTagsResponse {
      * @memberof GetVideoGenerationTagsResponse
      */
     cropOffset?: number | null;
-    /**
-     * 
-     * @type {Array<MentionCandidate>}
-     * @memberof GetVideoGenerationTagsResponse
-     */
-    mentions?: Array<MentionCandidate>;
 }
 
 
@@ -120,7 +114,6 @@ export function instanceOfGetVideoGenerationTagsResponse(value: object): value i
     if (!('downloadUrl' in value) || value['downloadUrl'] === undefined) return false;
     if (!('chatbotName' in value) || value['chatbotName'] === undefined) return false;
     if (!('originalImageId' in value) || value['originalImageId'] === undefined) return false;
-    if (!('inputImageIds' in value) || value['inputImageIds'] === undefined) return false;
     if (!('loras' in value) || value['loras'] === undefined) return false;
     if (!('model' in value) || value['model'] === undefined) return false;
     return true;
@@ -140,12 +133,11 @@ export function GetVideoGenerationTagsResponseFromJSONTyped(json: any, ignoreDis
         'downloadUrl': json['download_url'],
         'chatbotName': json['chatbot_name'],
         'originalImageId': json['original_image_id'],
-        'inputImageIds': json['input_image_ids'],
+        'references': json['references'] == null ? undefined : ((json['references'] as Array<any>).map(VideoReferenceFromJSON)),
         'loras': ((json['loras'] as Array<any>).map(VideoLoraNameFromJSON)),
         'model': ImageToVideoModelFromJSON(json['model']),
         'aspectRatio': json['aspect_ratio'] == null ? undefined : VideoAspectRatioFromJSON(json['aspect_ratio']),
         'cropOffset': json['crop_offset'] == null ? undefined : json['crop_offset'],
-        'mentions': json['mentions'] == null ? undefined : ((json['mentions'] as Array<any>).map(MentionCandidateFromJSON)),
     };
 }
 
@@ -164,12 +156,11 @@ export function GetVideoGenerationTagsResponseToJSONTyped(value?: GetVideoGenera
         'download_url': value['downloadUrl'],
         'chatbot_name': value['chatbotName'],
         'original_image_id': value['originalImageId'],
-        'input_image_ids': value['inputImageIds'],
+        'references': value['references'] == null ? undefined : ((value['references'] as Array<any>).map(VideoReferenceToJSON)),
         'loras': ((value['loras'] as Array<any>).map(VideoLoraNameToJSON)),
         'model': ImageToVideoModelToJSON(value['model']),
         'aspect_ratio': VideoAspectRatioToJSON(value['aspectRatio']),
         'crop_offset': value['cropOffset'],
-        'mentions': value['mentions'] == null ? undefined : ((value['mentions'] as Array<any>).map(MentionCandidateToJSON)),
     };
 }
 

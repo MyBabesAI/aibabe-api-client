@@ -19,6 +19,7 @@ exports.ImageConfigResponseFromJSONTyped = ImageConfigResponseFromJSONTyped;
 exports.ImageConfigResponseToJSON = ImageConfigResponseToJSON;
 exports.ImageConfigResponseToJSONTyped = ImageConfigResponseToJSONTyped;
 const runtime_1 = require("../runtime");
+const PlanReferenceCapsValue_1 = require("./PlanReferenceCapsValue");
 const TokenPriceConfig_1 = require("./TokenPriceConfig");
 /**
  * Check if a given object implements the ImageConfigResponse interface.
@@ -29,6 +30,8 @@ function instanceOfImageConfigResponse(value) {
     if (!('modelPrices' in value) || value['modelPrices'] === undefined)
         return false;
     if (!('maxCharacters' in value) || value['maxCharacters'] === undefined)
+        return false;
+    if (!('planReferenceCaps' in value) || value['planReferenceCaps'] === undefined)
         return false;
     return true;
 }
@@ -43,6 +46,7 @@ function ImageConfigResponseFromJSONTyped(json, ignoreDiscriminator) {
         'defaultPrice': (0, TokenPriceConfig_1.TokenPriceConfigFromJSON)(json['default_price']),
         'modelPrices': ((0, runtime_1.mapValues)(json['model_prices'], TokenPriceConfig_1.TokenPriceConfigFromJSON)),
         'maxCharacters': json['max_characters'],
+        'planReferenceCaps': ((0, runtime_1.mapValues)(json['plan_reference_caps'], PlanReferenceCapsValue_1.PlanReferenceCapsValueFromJSON)),
     };
 }
 function ImageConfigResponseToJSON(json) {
@@ -56,6 +60,7 @@ function ImageConfigResponseToJSONTyped(value, ignoreDiscriminator = false) {
         'default_price': (0, TokenPriceConfig_1.TokenPriceConfigToJSON)(value['defaultPrice']),
         'model_prices': ((0, runtime_1.mapValues)(value['modelPrices'], TokenPriceConfig_1.TokenPriceConfigToJSON)),
         'max_characters': value['maxCharacters'],
+        'plan_reference_caps': ((0, runtime_1.mapValues)(value['planReferenceCaps'], PlanReferenceCapsValue_1.PlanReferenceCapsValueToJSON)),
     };
 }
 //# sourceMappingURL=ImageConfigResponse.js.map

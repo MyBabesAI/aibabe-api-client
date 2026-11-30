@@ -111,6 +111,12 @@ export interface VideoModelConfig {
     modsAvailable: boolean;
     /**
      * 
+     * @type {number}
+     * @memberof VideoModelConfig
+     */
+    maxMods?: number;
+    /**
+     * 
      * @type {boolean}
      * @memberof VideoModelConfig
      */
@@ -121,6 +127,12 @@ export interface VideoModelConfig {
      * @memberof VideoModelConfig
      */
     multishotSupported: boolean;
+    /**
+     * 
+     * @type {number}
+     * @memberof VideoModelConfig
+     */
+    maxShots?: number;
     /**
      * 
      * @type {boolean}
@@ -200,8 +212,10 @@ export function VideoModelConfigFromJSONTyped(json: any, ignoreDiscriminator: bo
         'audioGenerationAvailable': json['audio_generation_available'],
         'promptExtendAvailable': json['prompt_extend_available'],
         'modsAvailable': json['mods_available'],
+        'maxMods': json['max_mods'] == null ? undefined : json['max_mods'],
         'templatesAvailable': json['templates_available'],
         'multishotSupported': json['multishot_supported'],
+        'maxShots': json['max_shots'] == null ? undefined : json['max_shots'],
         'trendsSupported': json['trends_supported'] == null ? undefined : json['trends_supported'],
         'sources': json['sources'] == null ? undefined : VideoSourceLimitsViewFromJSON(json['sources']),
         'maxInputImages': json['max_input_images'] == null ? undefined : json['max_input_images'],
@@ -229,8 +243,10 @@ export function VideoModelConfigToJSONTyped(value?: VideoModelConfig | null, ign
         'audio_generation_available': value['audioGenerationAvailable'],
         'prompt_extend_available': value['promptExtendAvailable'],
         'mods_available': value['modsAvailable'],
+        'max_mods': value['maxMods'],
         'templates_available': value['templatesAvailable'],
         'multishot_supported': value['multishotSupported'],
+        'max_shots': value['maxShots'],
         'trends_supported': value['trendsSupported'],
         'sources': VideoSourceLimitsViewToJSON(value['sources']),
         'max_input_images': value['maxInputImages'],

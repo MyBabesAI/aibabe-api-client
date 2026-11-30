@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { PlanReferenceCapsValue } from './PlanReferenceCapsValue';
 import type { TokenPriceConfig } from './TokenPriceConfig';
 /**
  *
@@ -37,6 +38,14 @@ export interface ImageConfigResponse {
      */
     maxCharacters: {
         [key: string]: number;
+    };
+    /**
+     *
+     * @type {{ [key: string]: PlanReferenceCapsValue; }}
+     * @memberof ImageConfigResponse
+     */
+    planReferenceCaps: {
+        [key: string]: PlanReferenceCapsValue;
     };
 }
 /**

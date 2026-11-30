@@ -57,6 +57,7 @@ src/models/AdminMarkTransactionRefundedRequest.ts
 src/models/AdminMarkTransactionRefundedResponse.ts
 src/models/AdminModeratedImage.ts
 src/models/AdminModeratedImagesResponse.ts
+src/models/AdminPlan.ts
 src/models/AdminPricingGroupResponse.ts
 src/models/AdminPricingGroupRevisionsResponse.ts
 src/models/AdminPricingGroupsResponse.ts
@@ -110,7 +111,6 @@ src/models/BlacklistResponse.ts
 src/models/BlacklistTarget.ts
 src/models/BlacklistWarningNotification.ts
 src/models/BlueprintConfigResponse.ts
-src/models/BlueprintRef.ts
 src/models/BlueprintRefKind.ts
 src/models/BodyType.ts
 src/models/BranchNode.ts
@@ -389,6 +389,7 @@ src/models/PercentOff.ts
 src/models/Persona.ts
 src/models/PersonaAppearance.ts
 src/models/PingRequest.ts
+src/models/PlanReferenceCapsValue.ts
 src/models/PostAcceptOfferRequest.ts
 src/models/PostAcceptOfferResponse.ts
 src/models/PostAdvancedCharacterBuilderSuggestionPayload.ts
@@ -487,6 +488,8 @@ src/models/PromotionSummary.ts
 src/models/PublicUserInfo.ts
 src/models/PublicUserPreview.ts
 src/models/PublicUserPreviewWithFollow.ts
+src/models/PutAdminPlanRequest.ts
+src/models/PutAdminPlanResponse.ts
 src/models/PutAdminSaleOfferRequest.ts
 src/models/PutAdminUserFeatureFlagsRequest.ts
 src/models/PutAppearanceRequest.ts
@@ -677,6 +680,7 @@ src/models/UserPreferenceTaxonomyResponse.ts
 src/models/UserPreferences.ts
 src/models/UserRole.ts
 src/models/UserScore.ts
+src/models/UserSubscriptionTier.ts
 src/models/ValidationError.ts
 src/models/ValidationErrorLocInner.ts
 src/models/VideoAspectRatio.ts
@@ -709,11 +713,12 @@ src/models/VideoProjectRenameRequest.ts
 src/models/VideoProjectSummary.ts
 src/models/VideoProjectUpdateRequest.ts
 src/models/VideoQualityConfig.ts
-src/models/VideoReferenceImage.ts
+src/models/VideoReference.ts
 src/models/VideoReferenceMood.ts
 src/models/VideoReferenceMoodTag.ts
 src/models/VideoReferenceRole.ts
 src/models/VideoReferenceTemplate.ts
+src/models/VideoReferenceType.ts
 src/models/VideoResolution.ts
 src/models/VideoShot.ts
 src/models/VideoSourceLimitsView.ts

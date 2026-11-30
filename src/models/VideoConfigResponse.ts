@@ -27,6 +27,13 @@ import {
     VideoReferenceTemplateToJSON,
     VideoReferenceTemplateToJSONTyped,
 } from './VideoReferenceTemplate';
+import type { PlanReferenceCapsValue } from './PlanReferenceCapsValue';
+import {
+    PlanReferenceCapsValueFromJSON,
+    PlanReferenceCapsValueFromJSONTyped,
+    PlanReferenceCapsValueToJSON,
+    PlanReferenceCapsValueToJSONTyped,
+} from './PlanReferenceCapsValue';
 import type { VideoMultishotTemplateView } from './VideoMultishotTemplateView';
 import {
     VideoMultishotTemplateViewFromJSON,
@@ -69,6 +76,12 @@ export interface VideoConfigResponse {
     extensionModels: { [key: string]: VideoModelConfig; };
     /**
      * 
+     * @type {{ [key: string]: PlanReferenceCapsValue; }}
+     * @memberof VideoConfigResponse
+     */
+    planReferenceCaps: { [key: string]: PlanReferenceCapsValue; };
+    /**
+     * 
      * @type {Array<VideoReferenceTemplate>}
      * @memberof VideoConfigResponse
      */
@@ -99,6 +112,7 @@ export interface VideoConfigResponse {
 export function instanceOfVideoConfigResponse(value: object): value is VideoConfigResponse {
     if (!('generationModels' in value) || value['generationModels'] === undefined) return false;
     if (!('extensionModels' in value) || value['extensionModels'] === undefined) return false;
+    if (!('planReferenceCaps' in value) || value['planReferenceCaps'] === undefined) return false;
     return true;
 }
 
@@ -114,6 +128,7 @@ export function VideoConfigResponseFromJSONTyped(json: any, ignoreDiscriminator:
         
         'generationModels': (mapValues(json['generation_models'], VideoModelConfigFromJSON)),
         'extensionModels': (mapValues(json['extension_models'], VideoModelConfigFromJSON)),
+        'planReferenceCaps': (mapValues(json['plan_reference_caps'], PlanReferenceCapsValueFromJSON)),
         'referenceTemplates': json['reference_templates'] == null ? undefined : ((json['reference_templates'] as Array<any>).map(VideoReferenceTemplateFromJSON)),
         'templateCategories': json['template_categories'] == null ? undefined : ((json['template_categories'] as Array<any>).map(VideoTemplateCategoryTagFromJSON)),
         'referenceTemplateMoods': json['reference_template_moods'] == null ? undefined : ((json['reference_template_moods'] as Array<any>).map(VideoReferenceMoodTagFromJSON)),
@@ -134,6 +149,7 @@ export function VideoConfigResponseToJSONTyped(value?: VideoConfigResponse | nul
         
         'generation_models': (mapValues(value['generationModels'], VideoModelConfigToJSON)),
         'extension_models': (mapValues(value['extensionModels'], VideoModelConfigToJSON)),
+        'plan_reference_caps': (mapValues(value['planReferenceCaps'], PlanReferenceCapsValueToJSON)),
         'reference_templates': value['referenceTemplates'] == null ? undefined : ((value['referenceTemplates'] as Array<any>).map(VideoReferenceTemplateToJSON)),
         'template_categories': value['templateCategories'] == null ? undefined : ((value['templateCategories'] as Array<any>).map(VideoTemplateCategoryTagToJSON)),
         'reference_template_moods': value['referenceTemplateMoods'] == null ? undefined : ((value['referenceTemplateMoods'] as Array<any>).map(VideoReferenceMoodTagToJSON)),

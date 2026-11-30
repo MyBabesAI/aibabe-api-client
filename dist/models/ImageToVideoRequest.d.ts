@@ -9,9 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { VideoReferenceImage } from './VideoReferenceImage';
 import type { VideoShot } from './VideoShot';
-import type { BlueprintRef } from './BlueprintRef';
+import type { VideoReference } from './VideoReference';
 import type { VideoAspectRatio } from './VideoAspectRatio';
 import type { VideoLoraName } from './VideoLoraName';
 /**
@@ -64,28 +63,16 @@ export interface ImageToVideoRequest {
     inputImageId: string;
     /**
      *
-     * @type {Array<string>}
+     * @type {string}
      * @memberof ImageToVideoRequest
      */
-    inputImageIds?: Array<string> | null;
+    inputImageMention?: string | null;
     /**
      *
-     * @type {Array<VideoReferenceImage>}
+     * @type {Array<VideoReference>}
      * @memberof ImageToVideoRequest
      */
-    inputImageRoles?: Array<VideoReferenceImage> | null;
-    /**
-     *
-     * @type {Array<BlueprintRef>}
-     * @memberof ImageToVideoRequest
-     */
-    mentions?: Array<BlueprintRef>;
-    /**
-     *
-     * @type {boolean}
-     * @memberof ImageToVideoRequest
-     */
-    withPersona?: boolean;
+    references?: Array<VideoReference>;
     /**
      *
      * @type {string}

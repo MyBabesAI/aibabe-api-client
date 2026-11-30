@@ -11,6 +11,7 @@
  */
 import type { VideoModelConfig } from './VideoModelConfig';
 import type { VideoReferenceTemplate } from './VideoReferenceTemplate';
+import type { PlanReferenceCapsValue } from './PlanReferenceCapsValue';
 import type { VideoMultishotTemplateView } from './VideoMultishotTemplateView';
 import type { VideoReferenceMoodTag } from './VideoReferenceMoodTag';
 import type { VideoTemplateCategoryTag } from './VideoTemplateCategoryTag';
@@ -35,6 +36,14 @@ export interface VideoConfigResponse {
      */
     extensionModels: {
         [key: string]: VideoModelConfig;
+    };
+    /**
+     *
+     * @type {{ [key: string]: PlanReferenceCapsValue; }}
+     * @memberof VideoConfigResponse
+     */
+    planReferenceCaps: {
+        [key: string]: PlanReferenceCapsValue;
     };
     /**
      *

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PlanReferenceCapsValue } from './PlanReferenceCapsValue';
+import {
+    PlanReferenceCapsValueFromJSON,
+    PlanReferenceCapsValueFromJSONTyped,
+    PlanReferenceCapsValueToJSON,
+    PlanReferenceCapsValueToJSONTyped,
+} from './PlanReferenceCapsValue';
 import type { TokenPriceConfig } from './TokenPriceConfig';
 import {
     TokenPriceConfigFromJSON,
@@ -45,6 +52,12 @@ export interface ImageConfigResponse {
      * @memberof ImageConfigResponse
      */
     maxCharacters: { [key: string]: number; };
+    /**
+     * 
+     * @type {{ [key: string]: PlanReferenceCapsValue; }}
+     * @memberof ImageConfigResponse
+     */
+    planReferenceCaps: { [key: string]: PlanReferenceCapsValue; };
 }
 
 /**
@@ -54,6 +67,7 @@ export function instanceOfImageConfigResponse(value: object): value is ImageConf
     if (!('defaultPrice' in value) || value['defaultPrice'] === undefined) return false;
     if (!('modelPrices' in value) || value['modelPrices'] === undefined) return false;
     if (!('maxCharacters' in value) || value['maxCharacters'] === undefined) return false;
+    if (!('planReferenceCaps' in value) || value['planReferenceCaps'] === undefined) return false;
     return true;
 }
 
@@ -70,6 +84,7 @@ export function ImageConfigResponseFromJSONTyped(json: any, ignoreDiscriminator:
         'defaultPrice': TokenPriceConfigFromJSON(json['default_price']),
         'modelPrices': (mapValues(json['model_prices'], TokenPriceConfigFromJSON)),
         'maxCharacters': json['max_characters'],
+        'planReferenceCaps': (mapValues(json['plan_reference_caps'], PlanReferenceCapsValueFromJSON)),
     };
 }
 
@@ -87,6 +102,7 @@ export function ImageConfigResponseToJSONTyped(value?: ImageConfigResponse | nul
         'default_price': TokenPriceConfigToJSON(value['defaultPrice']),
         'model_prices': (mapValues(value['modelPrices'], TokenPriceConfigToJSON)),
         'max_characters': value['maxCharacters'],
+        'plan_reference_caps': (mapValues(value['planReferenceCaps'], PlanReferenceCapsValueToJSON)),
     };
 }
 

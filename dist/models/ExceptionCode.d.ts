@@ -200,15 +200,13 @@ export declare const ExceptionCode: {
     readonly VideoCropWithoutRatio: "video_crop_without_ratio";
     readonly VideoModelSingleImage: "video_model_single_image";
     readonly VideoTooManyImages: "video_too_many_images";
+    readonly VideoTooManyMods: "video_too_many_mods";
+    readonly PlanReferenceLimitReached: "plan_reference_limit_reached";
     readonly SeedanceDurationNotSupported: "seedance_duration_not_supported";
     readonly SeedanceResolutionNotSupported: "seedance_resolution_not_supported";
     readonly SeedanceInputNotSupported: "seedance_input_not_supported";
-    readonly VideoReferenceRolesMismatch: "video_reference_roles_mismatch";
-    readonly VideoReferenceBabeNotOwnPicture: "video_reference_babe_not_own_picture";
-    readonly VideoReferenceRoleRepeated: "video_reference_role_repeated";
-    readonly VideoMentionKindUnsupported: "video_mention_kind_unsupported";
+    readonly VideoReferenceInvalid: "video_reference_invalid";
     readonly VideoMentionWithoutPicture: "video_mention_without_picture";
-    readonly VideoPersonaRequired: "video_persona_required";
     readonly VideoCharacterFamilyMismatch: "video_character_family_mismatch";
     readonly VideoPersonaNeedsPortrait: "video_persona_needs_portrait";
     readonly SelfPhotoUnreadable: "self_photo_unreadable";
@@ -294,6 +292,7 @@ export declare const ExceptionCode: {
     readonly InvalidAddonId: "invalid_addon_id";
     readonly TransactionNotFound: "transaction_not_found";
     readonly SubscriptionNotActive: "subscription_not_active";
+    readonly AdminPlanSwitchUnavailable: "admin_plan_switch_unavailable";
     readonly SubscriptionNotPausable: "subscription_not_pausable";
     readonly SubscriptionNotResumable: "subscription_not_resumable";
     readonly SubscriptionResumePaymentDeclined: "subscription_resume_payment_declined";

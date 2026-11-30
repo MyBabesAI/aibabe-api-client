@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { VideoReferenceImage } from './VideoReferenceImage';
-import {
-    VideoReferenceImageFromJSON,
-    VideoReferenceImageFromJSONTyped,
-    VideoReferenceImageToJSON,
-    VideoReferenceImageToJSONTyped,
-} from './VideoReferenceImage';
 import type { VideoShot } from './VideoShot';
 import {
     VideoShotFromJSON,
@@ -27,13 +20,13 @@ import {
     VideoShotToJSON,
     VideoShotToJSONTyped,
 } from './VideoShot';
-import type { BlueprintRef } from './BlueprintRef';
+import type { VideoReference } from './VideoReference';
 import {
-    BlueprintRefFromJSON,
-    BlueprintRefFromJSONTyped,
-    BlueprintRefToJSON,
-    BlueprintRefToJSONTyped,
-} from './BlueprintRef';
+    VideoReferenceFromJSON,
+    VideoReferenceFromJSONTyped,
+    VideoReferenceToJSON,
+    VideoReferenceToJSONTyped,
+} from './VideoReference';
 import type { VideoAspectRatio } from './VideoAspectRatio';
 import {
     VideoAspectRatioFromJSON,
@@ -99,28 +92,16 @@ export interface ImageToVideoRequest {
     inputImageId: string;
     /**
      * 
-     * @type {Array<string>}
+     * @type {string}
      * @memberof ImageToVideoRequest
      */
-    inputImageIds?: Array<string> | null;
+    inputImageMention?: string | null;
     /**
      * 
-     * @type {Array<VideoReferenceImage>}
+     * @type {Array<VideoReference>}
      * @memberof ImageToVideoRequest
      */
-    inputImageRoles?: Array<VideoReferenceImage> | null;
-    /**
-     * 
-     * @type {Array<BlueprintRef>}
-     * @memberof ImageToVideoRequest
-     */
-    mentions?: Array<BlueprintRef>;
-    /**
-     * 
-     * @type {boolean}
-     * @memberof ImageToVideoRequest
-     */
-    withPersona?: boolean;
+    references?: Array<VideoReference>;
     /**
      * 
      * @type {string}
@@ -250,10 +231,8 @@ export function ImageToVideoRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'requestId': json['request_id'],
         'chatbotId': json['chatbot_id'],
         'inputImageId': json['input_image_id'],
-        'inputImageIds': json['input_image_ids'] == null ? undefined : json['input_image_ids'],
-        'inputImageRoles': json['input_image_roles'] == null ? undefined : ((json['input_image_roles'] as Array<any>).map(VideoReferenceImageFromJSON)),
-        'mentions': json['mentions'] == null ? undefined : ((json['mentions'] as Array<any>).map(BlueprintRefFromJSON)),
-        'withPersona': json['with_persona'] == null ? undefined : json['with_persona'],
+        'inputImageMention': json['input_image_mention'] == null ? undefined : json['input_image_mention'],
+        'references': json['references'] == null ? undefined : ((json['references'] as Array<any>).map(VideoReferenceFromJSON)),
         'resolution': json['resolution'],
         'loras': json['loras'] == null ? undefined : ((json['loras'] as Array<any>).map(VideoLoraNameFromJSON)),
         'negativePrompt': json['negative_prompt'] == null ? undefined : json['negative_prompt'],
@@ -286,10 +265,8 @@ export function ImageToVideoRequestToJSONTyped(value?: ImageToVideoRequest | nul
         'request_id': value['requestId'],
         'chatbot_id': value['chatbotId'],
         'input_image_id': value['inputImageId'],
-        'input_image_ids': value['inputImageIds'],
-        'input_image_roles': value['inputImageRoles'] == null ? undefined : ((value['inputImageRoles'] as Array<any>).map(VideoReferenceImageToJSON)),
-        'mentions': value['mentions'] == null ? undefined : ((value['mentions'] as Array<any>).map(BlueprintRefToJSON)),
-        'with_persona': value['withPersona'],
+        'input_image_mention': value['inputImageMention'],
+        'references': value['references'] == null ? undefined : ((value['references'] as Array<any>).map(VideoReferenceToJSON)),
         'resolution': value['resolution'],
         'loras': value['loras'] == null ? undefined : ((value['loras'] as Array<any>).map(VideoLoraNameToJSON)),
         'negative_prompt': value['negativePrompt'],

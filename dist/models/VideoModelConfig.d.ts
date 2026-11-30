@@ -78,6 +78,12 @@ export interface VideoModelConfig {
     modsAvailable: boolean;
     /**
      *
+     * @type {number}
+     * @memberof VideoModelConfig
+     */
+    maxMods?: number;
+    /**
+     *
      * @type {boolean}
      * @memberof VideoModelConfig
      */
@@ -88,6 +94,12 @@ export interface VideoModelConfig {
      * @memberof VideoModelConfig
      */
     multishotSupported: boolean;
+    /**
+     *
+     * @type {number}
+     * @memberof VideoModelConfig
+     */
+    maxShots?: number;
     /**
      *
      * @type {boolean}
