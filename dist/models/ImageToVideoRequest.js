@@ -19,7 +19,6 @@ exports.ImageToVideoRequestFromJSON = ImageToVideoRequestFromJSON;
 exports.ImageToVideoRequestFromJSONTyped = ImageToVideoRequestFromJSONTyped;
 exports.ImageToVideoRequestToJSON = ImageToVideoRequestToJSON;
 exports.ImageToVideoRequestToJSONTyped = ImageToVideoRequestToJSONTyped;
-const VideoPictureDetails_1 = require("./VideoPictureDetails");
 const VideoShot_1 = require("./VideoShot");
 const VideoReference_1 = require("./VideoReference");
 const VideoAspectRatio_1 = require("./VideoAspectRatio");
@@ -84,7 +83,7 @@ function ImageToVideoRequestFromJSONTyped(json, ignoreDiscriminator) {
         'requestId': json['request_id'],
         'chatbotId': json['chatbot_id'],
         'inputImageId': json['input_image_id'],
-        'inputImage': json['input_image'] == null ? undefined : (0, VideoPictureDetails_1.VideoPictureDetailsFromJSON)(json['input_image']),
+        'inputImageMention': json['input_image_mention'] == null ? undefined : json['input_image_mention'],
         'references': json['references'] == null ? undefined : (json['references'].map(VideoReference_1.VideoReferenceFromJSON)),
         'resolution': json['resolution'],
         'loras': json['loras'] == null ? undefined : (json['loras'].map(VideoLoraName_1.VideoLoraNameFromJSON)),
@@ -114,7 +113,7 @@ function ImageToVideoRequestToJSONTyped(value, ignoreDiscriminator = false) {
         'request_id': value['requestId'],
         'chatbot_id': value['chatbotId'],
         'input_image_id': value['inputImageId'],
-        'input_image': (0, VideoPictureDetails_1.VideoPictureDetailsToJSON)(value['inputImage']),
+        'input_image_mention': value['inputImageMention'],
         'references': value['references'] == null ? undefined : (value['references'].map(VideoReference_1.VideoReferenceToJSON)),
         'resolution': value['resolution'],
         'loras': value['loras'] == null ? undefined : (value['loras'].map(VideoLoraName_1.VideoLoraNameToJSON)),

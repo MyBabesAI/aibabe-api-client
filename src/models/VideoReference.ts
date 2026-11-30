@@ -20,13 +20,6 @@ import {
     VideoReferenceTypeToJSON,
     VideoReferenceTypeToJSONTyped,
 } from './VideoReferenceType';
-import type { VideoReferenceRole } from './VideoReferenceRole';
-import {
-    VideoReferenceRoleFromJSON,
-    VideoReferenceRoleFromJSONTyped,
-    VideoReferenceRoleToJSON,
-    VideoReferenceRoleToJSONTyped,
-} from './VideoReferenceRole';
 
 /**
  * One thing a clip renders from beyond its input picture: a picture, a character or the member's persona.
@@ -34,24 +27,6 @@ import {
  * @interface VideoReference
  */
 export interface VideoReference {
-    /**
-     * 
-     * @type {string}
-     * @memberof VideoReference
-     */
-    mention?: string | null;
-    /**
-     * 
-     * @type {VideoReferenceRole}
-     * @memberof VideoReference
-     */
-    role?: VideoReferenceRole | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof VideoReference
-     */
-    label?: string | null;
     /**
      * 
      * @type {VideoReferenceType}
@@ -64,6 +39,12 @@ export interface VideoReference {
      * @memberof VideoReference
      */
     id: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof VideoReference
+     */
+    mention?: string | null;
 }
 
 
@@ -87,11 +68,9 @@ export function VideoReferenceFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'mention': json['mention'] == null ? undefined : json['mention'],
-        'role': json['role'] == null ? undefined : VideoReferenceRoleFromJSON(json['role']),
-        'label': json['label'] == null ? undefined : json['label'],
         'type': VideoReferenceTypeFromJSON(json['type']),
         'id': json['id'],
+        'mention': json['mention'] == null ? undefined : json['mention'],
     };
 }
 
@@ -106,11 +85,9 @@ export function VideoReferenceToJSONTyped(value?: VideoReference | null, ignoreD
 
     return {
         
-        'mention': value['mention'],
-        'role': VideoReferenceRoleToJSON(value['role']),
-        'label': value['label'],
         'type': VideoReferenceTypeToJSON(value['type']),
         'id': value['id'],
+        'mention': value['mention'],
     };
 }
 

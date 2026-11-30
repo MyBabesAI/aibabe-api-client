@@ -206,7 +206,6 @@ export declare const ExceptionCode: {
     readonly SeedanceResolutionNotSupported: "seedance_resolution_not_supported";
     readonly SeedanceInputNotSupported: "seedance_input_not_supported";
     readonly VideoReferenceInvalid: "video_reference_invalid";
-    readonly VideoReferenceRoleRepeated: "video_reference_role_repeated";
     readonly VideoMentionWithoutPicture: "video_mention_without_picture";
     readonly VideoCharacterFamilyMismatch: "video_character_family_mismatch";
     readonly VideoPersonaNeedsPortrait: "video_persona_needs_portrait";

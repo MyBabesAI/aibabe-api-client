@@ -683,7 +683,6 @@ __exportStar(require("./VideoMod"), exports);
 __exportStar(require("./VideoModCategory"), exports);
 __exportStar(require("./VideoModelConfig"), exports);
 __exportStar(require("./VideoMultishotTemplateView"), exports);
-__exportStar(require("./VideoPictureDetails"), exports);
 __exportStar(require("./VideoPreset"), exports);
 __exportStar(require("./VideoPresetCategory"), exports);
 __exportStar(require("./VideoPricingModel"), exports);

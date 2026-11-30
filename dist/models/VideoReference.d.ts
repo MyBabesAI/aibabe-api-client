@@ -10,31 +10,12 @@
  * Do not edit the class manually.
  */
 import type { VideoReferenceType } from './VideoReferenceType';
-import type { VideoReferenceRole } from './VideoReferenceRole';
 /**
  * One thing a clip renders from beyond its input picture: a picture, a character or the member's persona.
  * @export
  * @interface VideoReference
  */
 export interface VideoReference {
-    /**
-     *
-     * @type {string}
-     * @memberof VideoReference
-     */
-    mention?: string | null;
-    /**
-     *
-     * @type {VideoReferenceRole}
-     * @memberof VideoReference
-     */
-    role?: VideoReferenceRole | null;
-    /**
-     *
-     * @type {string}
-     * @memberof VideoReference
-     */
-    label?: string | null;
     /**
      *
      * @type {VideoReferenceType}
@@ -47,6 +28,12 @@ export interface VideoReference {
      * @memberof VideoReference
      */
     id: string;
+    /**
+     *
+     * @type {string}
+     * @memberof VideoReference
+     */
+    mention?: string | null;
 }
 /**
  * Check if a given object implements the VideoReference interface.

@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { VideoPictureDetails } from './VideoPictureDetails';
-import {
-    VideoPictureDetailsFromJSON,
-    VideoPictureDetailsFromJSONTyped,
-    VideoPictureDetailsToJSON,
-    VideoPictureDetailsToJSONTyped,
-} from './VideoPictureDetails';
 import type { VideoShot } from './VideoShot';
 import {
     VideoShotFromJSON,
@@ -99,10 +92,10 @@ export interface ImageToVideoRequest {
     inputImageId: string;
     /**
      * 
-     * @type {VideoPictureDetails}
+     * @type {string}
      * @memberof ImageToVideoRequest
      */
-    inputImage?: VideoPictureDetails | null;
+    inputImageMention?: string | null;
     /**
      * 
      * @type {Array<VideoReference>}
@@ -238,7 +231,7 @@ export function ImageToVideoRequestFromJSONTyped(json: any, ignoreDiscriminator:
         'requestId': json['request_id'],
         'chatbotId': json['chatbot_id'],
         'inputImageId': json['input_image_id'],
-        'inputImage': json['input_image'] == null ? undefined : VideoPictureDetailsFromJSON(json['input_image']),
+        'inputImageMention': json['input_image_mention'] == null ? undefined : json['input_image_mention'],
         'references': json['references'] == null ? undefined : ((json['references'] as Array<any>).map(VideoReferenceFromJSON)),
         'resolution': json['resolution'],
         'loras': json['loras'] == null ? undefined : ((json['loras'] as Array<any>).map(VideoLoraNameFromJSON)),
@@ -272,7 +265,7 @@ export function ImageToVideoRequestToJSONTyped(value?: ImageToVideoRequest | nul
         'request_id': value['requestId'],
         'chatbot_id': value['chatbotId'],
         'input_image_id': value['inputImageId'],
-        'input_image': VideoPictureDetailsToJSON(value['inputImage']),
+        'input_image_mention': value['inputImageMention'],
         'references': value['references'] == null ? undefined : ((value['references'] as Array<any>).map(VideoReferenceToJSON)),
         'resolution': value['resolution'],
         'loras': value['loras'] == null ? undefined : ((value['loras'] as Array<any>).map(VideoLoraNameToJSON)),

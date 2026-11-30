@@ -665,7 +665,6 @@ export * from './VideoMod';
 export * from './VideoModCategory';
 export * from './VideoModelConfig';
 export * from './VideoMultishotTemplateView';
-export * from './VideoPictureDetails';
 export * from './VideoPreset';
 export * from './VideoPresetCategory';
 export * from './VideoPricingModel';

@@ -702,7 +702,6 @@ src/models/VideoMod.ts
 src/models/VideoModCategory.ts
 src/models/VideoModelConfig.ts
 src/models/VideoMultishotTemplateView.ts
-src/models/VideoPictureDetails.ts
 src/models/VideoPreset.ts
 src/models/VideoPresetCategory.ts
 src/models/VideoPricingModel.ts

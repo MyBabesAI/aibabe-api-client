@@ -9,7 +9,6 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { VideoPictureDetails } from './VideoPictureDetails';
 import type { VideoShot } from './VideoShot';
 import type { VideoReference } from './VideoReference';
 import type { VideoAspectRatio } from './VideoAspectRatio';
@@ -64,10 +63,10 @@ export interface ImageToVideoRequest {
     inputImageId: string;
     /**
      *
-     * @type {VideoPictureDetails}
+     * @type {string}
      * @memberof ImageToVideoRequest
      */
-    inputImage?: VideoPictureDetails | null;
+    inputImageMention?: string | null;
     /**
      *
      * @type {Array<VideoReference>}

@@ -19,7 +19,6 @@ exports.VideoReferenceFromJSONTyped = VideoReferenceFromJSONTyped;
 exports.VideoReferenceToJSON = VideoReferenceToJSON;
 exports.VideoReferenceToJSONTyped = VideoReferenceToJSONTyped;
 const VideoReferenceType_1 = require("./VideoReferenceType");
-const VideoReferenceRole_1 = require("./VideoReferenceRole");
 /**
  * Check if a given object implements the VideoReference interface.
  */
@@ -38,11 +37,9 @@ function VideoReferenceFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'mention': json['mention'] == null ? undefined : json['mention'],
-        'role': json['role'] == null ? undefined : (0, VideoReferenceRole_1.VideoReferenceRoleFromJSON)(json['role']),
-        'label': json['label'] == null ? undefined : json['label'],
         'type': (0, VideoReferenceType_1.VideoReferenceTypeFromJSON)(json['type']),
         'id': json['id'],
+        'mention': json['mention'] == null ? undefined : json['mention'],
     };
 }
 function VideoReferenceToJSON(json) {
@@ -53,11 +50,9 @@ function VideoReferenceToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'mention': value['mention'],
-        'role': (0, VideoReferenceRole_1.VideoReferenceRoleToJSON)(value['role']),
-        'label': value['label'],
         'type': (0, VideoReferenceType_1.VideoReferenceTypeToJSON)(value['type']),
         'id': value['id'],
+        'mention': value['mention'],
     };
 }
 //# sourceMappingURL=VideoReference.js.map

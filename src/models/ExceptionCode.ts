@@ -210,7 +210,6 @@ export const ExceptionCode = {
     SeedanceResolutionNotSupported: 'seedance_resolution_not_supported',
     SeedanceInputNotSupported: 'seedance_input_not_supported',
     VideoReferenceInvalid: 'video_reference_invalid',
-    VideoReferenceRoleRepeated: 'video_reference_role_repeated',
     VideoMentionWithoutPicture: 'video_mention_without_picture',
     VideoCharacterFamilyMismatch: 'video_character_family_mismatch',
     VideoPersonaNeedsPortrait: 'video_persona_needs_portrait',
