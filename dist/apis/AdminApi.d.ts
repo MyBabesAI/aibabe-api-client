@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AdminAdjustTokensRequest, AdminAdjustTokensResponse, AdminAgeEstimation, AdminAnnouncementRequest, AdminAnnouncementResponse, AdminAwardBadgeRequest, AdminBadgeResponse, AdminCreatePromotionRequest, AdminMarkTransactionRefundedRequest, AdminMarkTransactionRefundedResponse, AdminModeratedImagesResponse, AdminPricingGroupRevisionsResponse, AdminPricingGroupsResponse, AdminPromotionListResponse, AdminPromotionResponse, AdminSavePricingGroupRevisionsRequest, AdminTokenHistoryResponse, AdminUpdatePromotionRequest, AdminUserFeatureFlagsResponse, AdminUserJourneysResponse, ArtStyle, AuraSubcategory, BadgeCategory, BadgeTimePeriod, BlacklistRequest, BlacklistResponse, ChatbotType, ConfigRefreshRequest, ConfigRefreshResponse, ContentType, DownscaleRequest, GetChatbotListResponse, GetConversationMessagesResponse, GetGalleryResponse, GetQualityControlImage, GetQualityControlRequest, GiftCodeType, OwnerFilter, PostType, PutAdminUserFeatureFlagsRequest, ScoreCategory, SortFilter, SubscriptionStatus, UserInfoResponse, UserJourneyEventType, UserJourneyResponse, VisibilityFilter } from '../models/index';
+import type { AdminAdjustTokensRequest, AdminAdjustTokensResponse, AdminAgeEstimation, AdminAnnouncementRequest, AdminAnnouncementResponse, AdminAwardBadgeRequest, AdminBadgeResponse, AdminCreatePromotionRequest, AdminMarkTransactionRefundedRequest, AdminMarkTransactionRefundedResponse, AdminModeratedImagesResponse, AdminPricingGroupRevisionsResponse, AdminPricingGroupsResponse, AdminPromotionListResponse, AdminPromotionResponse, AdminSavePricingGroupRevisionsRequest, AdminTokenHistoryResponse, AdminUpdatePromotionRequest, AdminUserFeatureFlagsResponse, AdminUserJourneysResponse, ArtStyle, AuraSubcategory, BadgeCategory, BadgeTimePeriod, BlacklistReason, BlacklistRequest, BlacklistResponse, BlacklistTarget, ChatbotType, ConfigRefreshRequest, ConfigRefreshResponse, ContentType, DownscaleRequest, GetChatbotListResponse, GetConversationMessagesResponse, GetGalleryResponse, GetQualityControlImage, GetQualityControlRequest, GiftCodeType, OwnerFilter, PostType, PutAdminUserFeatureFlagsRequest, ReportCasesResponse, ReportOverview, ReportReopenRequest, ReportResolution, ReportResolveRequest, ReportResolveResponse, ReportReviewSort, ReportReviewStatus, ScoreCategory, SortFilter, SubscriptionStatus, UserInfoResponse, UserJourneyEventType, UserJourneyResponse, VisibilityFilter } from '../models/index';
 export interface AddTokensAdminAddTokensPutRequest {
     email: string;
     tokens: number;
@@ -27,6 +27,9 @@ export interface AgeCheckPictureAdminModerationAgeCheckPicturePictureIdPostReque
 }
 export interface AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest {
     chatbotId: string;
+}
+export interface AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest {
+    pictureId: string;
 }
 export interface BlacklistContentAdminBlacklistContentTypeContentIdPatchRequest {
     contentType: ContentType;
@@ -140,6 +143,18 @@ export interface GetUserJourneysAdminUserJourneysGetRequest {
 export interface ImpersonateAdminImpersonateEmailPostRequest {
     email: string;
 }
+export interface ListReportCasesAdminReportsGetRequest {
+    status?: ReportReviewStatus;
+    sort?: ReportReviewSort;
+    subjectType?: BlacklistTarget | null;
+    reason?: BlacklistReason | null;
+    resolution?: ReportResolution | null;
+    reportedFrom?: Date | null;
+    reportedTo?: Date | null;
+    reporter?: string | null;
+    limit?: number;
+    offset?: number;
+}
 export interface MarkTransactionRefundedAdminTransactionTransactionIdRefundedPostRequest {
     transactionId: string;
     adminMarkTransactionRefundedRequest: AdminMarkTransactionRefundedRequest;
@@ -153,6 +168,12 @@ export interface PutUserFeatureFlagsAdminUserEmailFeatureFlagsPutRequest {
 }
 export interface RefreshConfigAdminConfigRefreshPostRequest {
     configRefreshRequest?: ConfigRefreshRequest;
+}
+export interface ReopenReportCaseAdminReportsReopenPostRequest {
+    reportReopenRequest: ReportReopenRequest;
+}
+export interface ResolveReportCaseAdminReportsResolvePostRequest {
+    reportResolveRequest: ReportResolveRequest;
 }
 export interface SavePricingGroupRevisionsAdminPricingPostRequest {
     adminSavePricingGroupRevisionsRequest: AdminSavePricingGroupRevisionsRequest;
@@ -235,6 +256,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      * Age Check Profile Picture
      */
     ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation>;
+    /**
+     * **A report starts this check on its own; this is for the pictures it missed (older reports, no image server up).**
+     * Run the apparent-age check on a reported picture now
+     */
+    ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRaw(requestParameters: AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminAgeEstimation>>;
+    /**
+     * **A report starts this check on its own; this is for the pictures it missed (older reports, no image server up).**
+     * Run the apparent-age check on a reported picture now
+     */
+    ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPost(requestParameters: AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation>;
     /**
      * Blacklist Content
      */
@@ -344,6 +375,14 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     getQualityControlImagesAdminImageQualityControlPost(requestParameters: GetQualityControlImagesAdminImageQualityControlPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<GetQualityControlImage>>;
     /**
+     * How much is waiting for review and how the last week went
+     */
+    getReportOverviewAdminReportsOverviewGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportOverview>>;
+    /**
+     * How much is waiting for review and how the last week went
+     */
+    getReportOverviewAdminReportsOverviewGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportOverview>;
+    /**
      * Get Token Balance
      */
     getTokenBalanceAdminTokenBalanceEmailGetRaw(requestParameters: GetTokenBalanceAdminTokenBalanceEmailGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<number>>;
@@ -426,6 +465,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     listPromotionsAdminPromotionGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminPromotionListResponse>;
     /**
+     * **Editors and admins. A case is the reports of one item (content or profile) that wait, or were resolved, together.**
+     * What users reported, one case per reported item
+     */
+    listReportCasesAdminReportsGetRaw(requestParameters: ListReportCasesAdminReportsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportCasesResponse>>;
+    /**
+     * **Editors and admins. A case is the reports of one item (content or profile) that wait, or were resolved, together.**
+     * What users reported, one case per reported item
+     */
+    listReportCasesAdminReportsGet(requestParameters?: ListReportCasesAdminReportsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportCasesResponse>;
+    /**
      * Support flags a paid transaction as refunded after returning the money at the processor. Idempotent; only sets `transaction.refunded`, the status stays paid and tokens/subscription are handled separately.
      * Mark Transaction Refunded
      */
@@ -462,6 +511,14 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     refreshConfigAdminConfigRefreshPost(requestParameters?: RefreshConfigAdminConfigRefreshPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfigRefreshResponse>;
     /**
+     * Put a resolved case back in the queue
+     */
+    reopenReportCaseAdminReportsReopenPostRaw(requestParameters: ReopenReportCaseAdminReportsReopenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportResolveResponse>>;
+    /**
+     * Put a resolved case back in the queue
+     */
+    reopenReportCaseAdminReportsReopenPost(requestParameters: ReopenReportCaseAdminReportsReopenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportResolveResponse>;
+    /**
      * Reset User Claimables
      */
     resetUserClaimablesAdminUserResetClaimablesPostRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
@@ -469,6 +526,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      * Reset User Claimables
      */
     resetUserClaimablesAdminUserResetClaimablesPost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
+    /**
+     * **Answers every open report of the item at once. Blacklisting goes through the blacklist itself (card, notification, cascade).**
+     * Blacklist a reported item or ignore its reports
+     */
+    resolveReportCaseAdminReportsResolvePostRaw(requestParameters: ResolveReportCaseAdminReportsResolvePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportResolveResponse>>;
+    /**
+     * **Answers every open report of the item at once. Blacklisting goes through the blacklist itself (card, notification, cascade).**
+     * Blacklist a reported item or ignore its reports
+     */
+    resolveReportCaseAdminReportsResolvePost(requestParameters: ResolveReportCaseAdminReportsResolvePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportResolveResponse>;
     /**
      * Save Pricing Group Revisions
      */
