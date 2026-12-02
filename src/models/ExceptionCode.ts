@@ -187,6 +187,7 @@ export const ExceptionCode = {
     VideoUploadImageFailed: 'video_upload_image_failed',
     VideoSizeNotSupported: 'video_size_not_supported',
     VideoEditorDisabled: 'video_editor_disabled',
+    VideoEditorRequiresPremium: 'video_editor_requires_premium',
     VideoEditorUploadInvalid: 'video_editor_upload_invalid',
     VideoEditorUploadMissing: 'video_editor_upload_missing',
     VideoEditorProjectInvalid: 'video_editor_project_invalid',
