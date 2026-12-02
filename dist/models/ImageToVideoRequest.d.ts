@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { VideoShot } from './VideoShot';
+import type { VideoReference } from './VideoReference';
 import type { VideoAspectRatio } from './VideoAspectRatio';
 import type { VideoLoraName } from './VideoLoraName';
 /**
@@ -60,6 +61,18 @@ export interface ImageToVideoRequest {
      * @memberof ImageToVideoRequest
      */
     inputImageId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof ImageToVideoRequest
+     */
+    inputImageMention?: string | null;
+    /**
+     *
+     * @type {Array<VideoReference>}
+     * @memberof ImageToVideoRequest
+     */
+    references?: Array<VideoReference>;
     /**
      *
      * @type {string}
@@ -131,7 +144,6 @@ export interface ImageToVideoRequest {
  * @export
  */
 export declare const ImageToVideoRequestModelEnum: {
-    readonly Wan22I2V: "WAN_22_I2V";
     readonly Wan27I2V: "WAN_27_I2V";
     readonly Wan30I2V: "WAN_30_I2V";
     readonly Wan30ProI2V: "WAN_30_PRO_I2V";
