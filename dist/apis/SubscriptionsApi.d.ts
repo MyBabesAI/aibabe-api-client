@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { BillingReconciliationResponse, CancelSubscriptionRequest, GetPricesResponse, GetSaleOffersResponse, PostAcceptOfferRequest, PostAcceptOfferResponse, PostCheckoutResponse, PostCheckoutSessionRequest, PostFastForwardSubscriptionRequest, PostFastForwardSubscriptionResponse, PostResumeSubscriptionResponse, PostSaleOfferEventRequest, PutAdminSaleOfferRequest, RedeemGiftCodeRequest, RedeemGiftCodeResponse, SaleOfferResponse, TokenReconciliationResponse } from '../models/index';
+import type { BillingReconciliationResponse, CancelSubscriptionRequest, GetPricesResponse, GetSaleOffersResponse, PostAcceptOfferRequest, PostAcceptOfferResponse, PostCheckoutResponse, PostCheckoutSessionRequest, PostFastForwardSubscriptionRequest, PostFastForwardSubscriptionResponse, PostResumeSubscriptionResponse, PostSaleOfferEventRequest, PutAdminPlanRequest, PutAdminPlanResponse, PutAdminSaleOfferRequest, RedeemGiftCodeRequest, RedeemGiftCodeResponse, SaleOfferResponse, TokenReconciliationResponse } from '../models/index';
 export interface AcceptOfferSubscriptionOfferAcceptPostRequest {
     postAcceptOfferRequest: PostAcceptOfferRequest;
 }
@@ -66,6 +66,9 @@ export interface RedeemCodeSubscriptionGiftCodeRedeeemPostRequest {
 }
 export interface SaleOfferEventSubscriptionOffersEventsPostRequest {
     postSaleOfferEventRequest: PostSaleOfferEventRequest;
+}
+export interface SetAdminPlanSubscriptionAdminPlanPutRequest {
+    putAdminPlanRequest: PutAdminPlanRequest;
 }
 /**
  *
@@ -255,5 +258,15 @@ export declare class SubscriptionsApi extends runtime.BaseAPI {
      * Sale Offers
      */
     saleOffersSubscriptionOffersGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetSaleOffersResponse>;
+    /**
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production.
+     * Set Admin Plan
+     */
+    setAdminPlanSubscriptionAdminPlanPutRaw(requestParameters: SetAdminPlanSubscriptionAdminPlanPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PutAdminPlanResponse>>;
+    /**
+     * Admins only, own account only: make the account a free, trial, Premium, Ultra or cancelled one, to test what each plan gets. 403 admin_plan_switch_unavailable in production.
+     * Set Admin Plan
+     */
+    setAdminPlanSubscriptionAdminPlanPut(requestParameters: SetAdminPlanSubscriptionAdminPlanPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PutAdminPlanResponse>;
 }
 //# sourceMappingURL=SubscriptionsApi.d.ts.map

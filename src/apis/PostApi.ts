@@ -28,6 +28,7 @@ import type {
   PostSharePublishRequest,
   PostShareTagsResponse,
   PostType,
+  ShareReviewStatusResponse,
 } from '../models/index';
 import {
     BlacklistRequestFromJSON,
@@ -56,6 +57,8 @@ import {
     PostShareTagsResponseToJSON,
     PostTypeFromJSON,
     PostTypeToJSON,
+    ShareReviewStatusResponseFromJSON,
+    ShareReviewStatusResponseToJSON,
 } from '../models/index';
 
 export interface BlacklistPostPostBlacklistPostIdPatchRequest {
@@ -94,6 +97,11 @@ export interface GetPostPostPostIdGetRequest {
     postId: string;
 }
 
+export interface GetShareReviewStatusPostShareContentIdReviewGetRequest {
+    contentId: string;
+    sharableContentType: ContentType | null;
+}
+
 export interface GetTagsPostShareContentIdTagsPostRequest {
     contentId: string;
     postShareGetTagsRequest: PostShareGetTagsRequest;
@@ -115,7 +123,7 @@ export interface PatchPostTitlePostPostIdTitlePatchRequest {
 }
 
 export interface ReportContentPostReportContentTypeContentIdPostRequest {
-    contentType: ContentType;
+    contentType: ContentType | null;
     contentId: string;
     postReportRequest: PostReportRequest;
 }
@@ -435,6 +443,52 @@ export class PostApi extends runtime.BaseAPI {
      */
     async getPostPostPostIdGet(requestParameters: GetPostPostPostIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDetailedPostsResponse> {
         const response = await this.getPostPostPostIdGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Whether the caller\'s share of a picture, video or character waits for a review, went out or was refused.
+     * Get Share Review Status
+     */
+    async getShareReviewStatusPostShareContentIdReviewGetRaw(requestParameters: GetShareReviewStatusPostShareContentIdReviewGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ShareReviewStatusResponse>> {
+        if (requestParameters['contentId'] == null) {
+            throw new runtime.RequiredError(
+                'contentId',
+                'Required parameter "contentId" was null or undefined when calling getShareReviewStatusPostShareContentIdReviewGet().'
+            );
+        }
+
+        if (requestParameters['sharableContentType'] == null) {
+            throw new runtime.RequiredError(
+                'sharableContentType',
+                'Required parameter "sharableContentType" was null or undefined when calling getShareReviewStatusPostShareContentIdReviewGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['sharableContentType'] != null) {
+            queryParameters['sharable_content_type'] = requestParameters['sharableContentType'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/post/share/{content_id}/review`.replace(`{${"content_id"}}`, encodeURIComponent(String(requestParameters['contentId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ShareReviewStatusResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Whether the caller\'s share of a picture, video or character waits for a review, went out or was refused.
+     * Get Share Review Status
+     */
+    async getShareReviewStatusPostShareContentIdReviewGet(requestParameters: GetShareReviewStatusPostShareContentIdReviewGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ShareReviewStatusResponse> {
+        const response = await this.getShareReviewStatusPostShareContentIdReviewGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
