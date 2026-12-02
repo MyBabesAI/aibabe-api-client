@@ -39,10 +39,8 @@ import type {
   AuraSubcategory,
   BadgeCategory,
   BadgeTimePeriod,
-  BlacklistReason,
   BlacklistRequest,
   BlacklistResponse,
-  BlacklistTarget,
   ChatbotType,
   ConfigRefreshRequest,
   ConfigRefreshResponse,
@@ -58,14 +56,6 @@ import type {
   OwnerFilter,
   PostType,
   PutAdminUserFeatureFlagsRequest,
-  ReportCasesResponse,
-  ReportOverview,
-  ReportReopenRequest,
-  ReportResolution,
-  ReportResolveRequest,
-  ReportResolveResponse,
-  ReportReviewSort,
-  ReportReviewStatus,
   ScoreCategory,
   SortFilter,
   SubscriptionStatus,
@@ -123,14 +113,10 @@ import {
     BadgeCategoryToJSON,
     BadgeTimePeriodFromJSON,
     BadgeTimePeriodToJSON,
-    BlacklistReasonFromJSON,
-    BlacklistReasonToJSON,
     BlacklistRequestFromJSON,
     BlacklistRequestToJSON,
     BlacklistResponseFromJSON,
     BlacklistResponseToJSON,
-    BlacklistTargetFromJSON,
-    BlacklistTargetToJSON,
     ChatbotTypeFromJSON,
     ChatbotTypeToJSON,
     ConfigRefreshRequestFromJSON,
@@ -161,22 +147,6 @@ import {
     PostTypeToJSON,
     PutAdminUserFeatureFlagsRequestFromJSON,
     PutAdminUserFeatureFlagsRequestToJSON,
-    ReportCasesResponseFromJSON,
-    ReportCasesResponseToJSON,
-    ReportOverviewFromJSON,
-    ReportOverviewToJSON,
-    ReportReopenRequestFromJSON,
-    ReportReopenRequestToJSON,
-    ReportResolutionFromJSON,
-    ReportResolutionToJSON,
-    ReportResolveRequestFromJSON,
-    ReportResolveRequestToJSON,
-    ReportResolveResponseFromJSON,
-    ReportResolveResponseToJSON,
-    ReportReviewSortFromJSON,
-    ReportReviewSortToJSON,
-    ReportReviewStatusFromJSON,
-    ReportReviewStatusToJSON,
     ScoreCategoryFromJSON,
     ScoreCategoryToJSON,
     SortFilterFromJSON,
@@ -213,10 +183,6 @@ export interface AgeCheckPictureAdminModerationAgeCheckPicturePictureIdPostReque
 
 export interface AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest {
     chatbotId: string;
-}
-
-export interface AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest {
-    pictureId: string;
 }
 
 export interface BlacklistContentAdminBlacklistContentTypeContentIdPatchRequest {
@@ -350,19 +316,6 @@ export interface ImpersonateAdminImpersonateEmailPostRequest {
     email: string;
 }
 
-export interface ListReportCasesAdminReportsGetRequest {
-    status?: ReportReviewStatus;
-    sort?: ReportReviewSort;
-    subjectType?: BlacklistTarget | null;
-    reason?: BlacklistReason | null;
-    resolution?: ReportResolution | null;
-    reportedFrom?: Date | null;
-    reportedTo?: Date | null;
-    reporter?: string | null;
-    limit?: number;
-    offset?: number;
-}
-
 export interface MarkTransactionRefundedAdminTransactionTransactionIdRefundedPostRequest {
     transactionId: string;
     adminMarkTransactionRefundedRequest: AdminMarkTransactionRefundedRequest;
@@ -379,14 +332,6 @@ export interface PutUserFeatureFlagsAdminUserEmailFeatureFlagsPutRequest {
 
 export interface RefreshConfigAdminConfigRefreshPostRequest {
     configRefreshRequest?: ConfigRefreshRequest;
-}
-
-export interface ReopenReportCaseAdminReportsReopenPostRequest {
-    reportReopenRequest: ReportReopenRequest;
-}
-
-export interface ResolveReportCaseAdminReportsResolvePostRequest {
-    reportResolveRequest: ReportResolveRequest;
 }
 
 export interface SavePricingGroupRevisionsAdminPricingPostRequest {
@@ -645,41 +590,6 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation> {
         const response = await this.ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * **A report starts this check on its own; this is for the pictures it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported picture now
-     */
-    async ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRaw(requestParameters: AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminAgeEstimation>> {
-        if (requestParameters['pictureId'] == null) {
-            throw new runtime.RequiredError(
-                'pictureId',
-                'Required parameter "pictureId" was null or undefined when calling ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPost().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        const response = await this.request({
-            path: `/admin/reports/age-check/picture/{picture_id}`.replace(`{${"picture_id"}}`, encodeURIComponent(String(requestParameters['pictureId']))),
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AdminAgeEstimationFromJSON(jsonValue));
-    }
-
-    /**
-     * **A report starts this check on its own; this is for the pictures it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported picture now
-     */
-    async ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPost(requestParameters: AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation> {
-        const response = await this.ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1320,32 +1230,6 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
-     * How much is waiting for review and how the last week went
-     */
-    async getReportOverviewAdminReportsOverviewGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportOverview>> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        const response = await this.request({
-            path: `/admin/reports/overview`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ReportOverviewFromJSON(jsonValue));
-    }
-
-    /**
-     * How much is waiting for review and how the last week went
-     */
-    async getReportOverviewAdminReportsOverviewGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportOverview> {
-        const response = await this.getReportOverviewAdminReportsOverviewGetRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
      * Get Token Balance
      */
     async getTokenBalanceAdminTokenBalanceEmailGetRaw(requestParameters: GetTokenBalanceAdminTokenBalanceEmailGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<number>> {
@@ -1761,74 +1645,6 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
-     * **Editors and admins. A case is the reports of one item (content or profile) that wait, or were resolved, together.**
-     * What users reported, one case per reported item
-     */
-    async listReportCasesAdminReportsGetRaw(requestParameters: ListReportCasesAdminReportsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportCasesResponse>> {
-        const queryParameters: any = {};
-
-        if (requestParameters['status'] != null) {
-            queryParameters['status'] = requestParameters['status'];
-        }
-
-        if (requestParameters['sort'] != null) {
-            queryParameters['sort'] = requestParameters['sort'];
-        }
-
-        if (requestParameters['subjectType'] != null) {
-            queryParameters['subject_type'] = requestParameters['subjectType'];
-        }
-
-        if (requestParameters['reason'] != null) {
-            queryParameters['reason'] = requestParameters['reason'];
-        }
-
-        if (requestParameters['resolution'] != null) {
-            queryParameters['resolution'] = requestParameters['resolution'];
-        }
-
-        if (requestParameters['reportedFrom'] != null) {
-            queryParameters['reported_from'] = (requestParameters['reportedFrom'] as any).toISOString();
-        }
-
-        if (requestParameters['reportedTo'] != null) {
-            queryParameters['reported_to'] = (requestParameters['reportedTo'] as any).toISOString();
-        }
-
-        if (requestParameters['reporter'] != null) {
-            queryParameters['reporter'] = requestParameters['reporter'];
-        }
-
-        if (requestParameters['limit'] != null) {
-            queryParameters['limit'] = requestParameters['limit'];
-        }
-
-        if (requestParameters['offset'] != null) {
-            queryParameters['offset'] = requestParameters['offset'];
-        }
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        const response = await this.request({
-            path: `/admin/reports`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ReportCasesResponseFromJSON(jsonValue));
-    }
-
-    /**
-     * **Editors and admins. A case is the reports of one item (content or profile) that wait, or were resolved, together.**
-     * What users reported, one case per reported item
-     */
-    async listReportCasesAdminReportsGet(requestParameters: ListReportCasesAdminReportsGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportCasesResponse> {
-        const response = await this.listReportCasesAdminReportsGetRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
      * Support flags a paid transaction as refunded after returning the money at the processor. Idempotent; only sets `transaction.refunded`, the status stays paid and tokens/subscription are handled separately.
      * Mark Transaction Refunded
      */
@@ -1988,42 +1804,6 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
-     * Put a resolved case back in the queue
-     */
-    async reopenReportCaseAdminReportsReopenPostRaw(requestParameters: ReopenReportCaseAdminReportsReopenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportResolveResponse>> {
-        if (requestParameters['reportReopenRequest'] == null) {
-            throw new runtime.RequiredError(
-                'reportReopenRequest',
-                'Required parameter "reportReopenRequest" was null or undefined when calling reopenReportCaseAdminReportsReopenPost().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        const response = await this.request({
-            path: `/admin/reports/reopen`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: ReportReopenRequestToJSON(requestParameters['reportReopenRequest']),
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ReportResolveResponseFromJSON(jsonValue));
-    }
-
-    /**
-     * Put a resolved case back in the queue
-     */
-    async reopenReportCaseAdminReportsReopenPost(requestParameters: ReopenReportCaseAdminReportsReopenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportResolveResponse> {
-        const response = await this.reopenReportCaseAdminReportsReopenPostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
      * Reset User Claimables
      */
     async resetUserClaimablesAdminUserResetClaimablesPostRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
@@ -2050,44 +1830,6 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async resetUserClaimablesAdminUserResetClaimablesPost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
         const response = await this.resetUserClaimablesAdminUserResetClaimablesPostRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * **Answers every open report of the item at once. Blacklisting goes through the blacklist itself (card, notification, cascade).**
-     * Blacklist a reported item or ignore its reports
-     */
-    async resolveReportCaseAdminReportsResolvePostRaw(requestParameters: ResolveReportCaseAdminReportsResolvePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReportResolveResponse>> {
-        if (requestParameters['reportResolveRequest'] == null) {
-            throw new runtime.RequiredError(
-                'reportResolveRequest',
-                'Required parameter "reportResolveRequest" was null or undefined when calling resolveReportCaseAdminReportsResolvePost().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        const response = await this.request({
-            path: `/admin/reports/resolve`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: ReportResolveRequestToJSON(requestParameters['reportResolveRequest']),
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ReportResolveResponseFromJSON(jsonValue));
-    }
-
-    /**
-     * **Answers every open report of the item at once. Blacklisting goes through the blacklist itself (card, notification, cascade).**
-     * Blacklist a reported item or ignore its reports
-     */
-    async resolveReportCaseAdminReportsResolvePost(requestParameters: ResolveReportCaseAdminReportsResolvePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReportResolveResponse> {
-        const response = await this.resolveReportCaseAdminReportsResolvePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
