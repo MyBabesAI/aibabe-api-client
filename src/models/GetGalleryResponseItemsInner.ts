@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ShareReviewStatus } from './ShareReviewStatus';
+import {
+    ShareReviewStatusFromJSON,
+    ShareReviewStatusFromJSONTyped,
+    ShareReviewStatusToJSON,
+    ShareReviewStatusToJSONTyped,
+} from './ShareReviewStatus';
 import type { StoryCounts } from './StoryCounts';
 import {
     StoryCountsFromJSON,
@@ -188,6 +195,12 @@ export interface GetGalleryResponseItemsInner {
      * @memberof GetGalleryResponseItemsInner
      */
     postDetails?: PostDetails;
+    /**
+     * 
+     * @type {ShareReviewStatus}
+     * @memberof GetGalleryResponseItemsInner
+     */
+    shareReviewStatus?: ShareReviewStatus;
     /**
      * 
      * @type {boolean}
@@ -421,6 +434,7 @@ export function GetGalleryResponseItemsInnerFromJSONTyped(json: any, ignoreDiscr
         'createdAt': (new Date(json['created_at'])),
         'chatbot': ChatbotPreviewFromJSON(json['chatbot']),
         'postDetails': json['post_details'] == null ? undefined : PostDetailsFromJSON(json['post_details']),
+        'shareReviewStatus': json['share_review_status'] == null ? undefined : ShareReviewStatusFromJSON(json['share_review_status']),
         'isOriginal': json['is_original'] == null ? undefined : json['is_original'],
         'owner': json['owner'] == null ? undefined : PublicUserPreviewWithFollowFromJSON(json['owner']),
         'eta': json['eta'],
@@ -472,6 +486,7 @@ export function GetGalleryResponseItemsInnerToJSONTyped(value?: GetGalleryRespon
         'created_at': ((value['createdAt']).toISOString()),
         'chatbot': ChatbotPreviewToJSON(value['chatbot']),
         'post_details': PostDetailsToJSON(value['postDetails']),
+        'share_review_status': ShareReviewStatusToJSON(value['shareReviewStatus']),
         'is_original': value['isOriginal'],
         'owner': PublicUserPreviewWithFollowToJSON(value['owner']),
         'eta': value['eta'],

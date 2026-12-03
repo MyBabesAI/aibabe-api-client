@@ -20,6 +20,7 @@ exports.GeneratedVideosFromJSONTyped = GeneratedVideosFromJSONTyped;
 exports.GeneratedVideosToJSON = GeneratedVideosToJSON;
 exports.GeneratedVideosToJSONTyped = GeneratedVideosToJSONTyped;
 const PublicUserPreviewWithFollow_1 = require("./PublicUserPreviewWithFollow");
+const ShareReviewStatus_1 = require("./ShareReviewStatus");
 const BlacklistCard_1 = require("./BlacklistCard");
 const ChatbotPreview_1 = require("./ChatbotPreview");
 const PostDetails_1 = require("./PostDetails");
@@ -75,6 +76,7 @@ function GeneratedVideosFromJSONTyped(json, ignoreDiscriminator) {
         'createdAt': (new Date(json['created_at'])),
         'chatbot': (0, ChatbotPreview_1.ChatbotPreviewFromJSON)(json['chatbot']),
         'postDetails': json['post_details'] == null ? undefined : (0, PostDetails_1.PostDetailsFromJSON)(json['post_details']),
+        'shareReviewStatus': json['share_review_status'] == null ? undefined : (0, ShareReviewStatus_1.ShareReviewStatusFromJSON)(json['share_review_status']),
         'isOriginal': json['is_original'] == null ? undefined : json['is_original'],
         'owner': json['owner'] == null ? undefined : (0, PublicUserPreviewWithFollow_1.PublicUserPreviewWithFollowFromJSON)(json['owner']),
         'eta': json['eta'],
@@ -104,6 +106,7 @@ function GeneratedVideosToJSONTyped(value, ignoreDiscriminator = false) {
         'created_at': ((value['createdAt']).toISOString()),
         'chatbot': (0, ChatbotPreview_1.ChatbotPreviewToJSON)(value['chatbot']),
         'post_details': (0, PostDetails_1.PostDetailsToJSON)(value['postDetails']),
+        'share_review_status': (0, ShareReviewStatus_1.ShareReviewStatusToJSON)(value['shareReviewStatus']),
         'is_original': value['isOriginal'],
         'owner': (0, PublicUserPreviewWithFollow_1.PublicUserPreviewWithFollowToJSON)(value['owner']),
         'eta': value['eta'],

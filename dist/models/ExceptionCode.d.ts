@@ -288,6 +288,10 @@ export declare const ExceptionCode: {
     readonly ShareImageNonOwnedForbidden: "share_image_non_owned_forbidden";
     readonly ShareCharacterNonOwnedForbidden: "share_character_non_owned_forbidden";
     readonly ShareMediaNotFinished: "share_media_not_finished";
+    readonly ShareRejected: "share_rejected";
+    readonly ShareReviewRequired: "share_review_required";
+    readonly ShareReviewNotFound: "share_review_not_found";
+    readonly ShareReviewAlreadyDecided: "share_review_already_decided";
     readonly CharacterNotFound: "character_not_found";
     readonly InvalidPlanId: "invalid_plan_id";
     readonly InvalidAddonId: "invalid_addon_id";

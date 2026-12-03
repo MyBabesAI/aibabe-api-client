@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { FollowersGroupNotification } from './FollowersGroupNotification';
-import {
-    FollowersGroupNotificationFromJSON,
-    FollowersGroupNotificationFromJSONTyped,
-    FollowersGroupNotificationToJSON,
-    FollowersGroupNotificationToJSONTyped,
-} from './FollowersGroupNotification';
 import type { PublicUserPreview } from './PublicUserPreview';
 import {
     PublicUserPreviewFromJSON,
@@ -27,13 +20,6 @@ import {
     PublicUserPreviewToJSON,
     PublicUserPreviewToJSONTyped,
 } from './PublicUserPreview';
-import type { BlacklistCard } from './BlacklistCard';
-import {
-    BlacklistCardFromJSON,
-    BlacklistCardFromJSONTyped,
-    BlacklistCardToJSON,
-    BlacklistCardToJSONTyped,
-} from './BlacklistCard';
 import type { EpisodeUnlockNotification } from './EpisodeUnlockNotification';
 import {
     EpisodeUnlockNotificationFromJSON,
@@ -41,13 +27,13 @@ import {
     EpisodeUnlockNotificationToJSON,
     EpisodeUnlockNotificationToJSONTyped,
 } from './EpisodeUnlockNotification';
-import type { PostType } from './PostType';
+import type { ContentType } from './ContentType';
 import {
-    PostTypeFromJSON,
-    PostTypeFromJSONTyped,
-    PostTypeToJSON,
-    PostTypeToJSONTyped,
-} from './PostType';
+    ContentTypeFromJSON,
+    ContentTypeFromJSONTyped,
+    ContentTypeToJSON,
+    ContentTypeToJSONTyped,
+} from './ContentType';
 import type { AnnouncementNotification } from './AnnouncementNotification';
 import {
     AnnouncementNotificationFromJSON,
@@ -62,20 +48,6 @@ import {
     DonationsGroupNotificationToJSON,
     DonationsGroupNotificationToJSONTyped,
 } from './DonationsGroupNotification';
-import type { BadgeAwardedNotification } from './BadgeAwardedNotification';
-import {
-    BadgeAwardedNotificationFromJSON,
-    BadgeAwardedNotificationFromJSONTyped,
-    BadgeAwardedNotificationToJSON,
-    BadgeAwardedNotificationToJSONTyped,
-} from './BadgeAwardedNotification';
-import type { FeedGroupNotification } from './FeedGroupNotification';
-import {
-    FeedGroupNotificationFromJSON,
-    FeedGroupNotificationFromJSONTyped,
-    FeedGroupNotificationToJSON,
-    FeedGroupNotificationToJSONTyped,
-} from './FeedGroupNotification';
 import type { GalleryTab } from './GalleryTab';
 import {
     GalleryTabFromJSON,
@@ -83,13 +55,6 @@ import {
     GalleryTabToJSON,
     GalleryTabToJSONTyped,
 } from './GalleryTab';
-import type { LikePostNotification } from './LikePostNotification';
-import {
-    LikePostNotificationFromJSON,
-    LikePostNotificationFromJSONTyped,
-    LikePostNotificationToJSON,
-    LikePostNotificationToJSONTyped,
-} from './LikePostNotification';
 import type { WallPost } from './WallPost';
 import {
     WallPostFromJSON,
@@ -97,20 +62,13 @@ import {
     WallPostToJSON,
     WallPostToJSONTyped,
 } from './WallPost';
-import type { BadgeAwardsPaidNotification } from './BadgeAwardsPaidNotification';
+import type { ShareReviewNotification } from './ShareReviewNotification';
 import {
-    BadgeAwardsPaidNotificationFromJSON,
-    BadgeAwardsPaidNotificationFromJSONTyped,
-    BadgeAwardsPaidNotificationToJSON,
-    BadgeAwardsPaidNotificationToJSONTyped,
-} from './BadgeAwardsPaidNotification';
-import type { LikedPostNotification } from './LikedPostNotification';
-import {
-    LikedPostNotificationFromJSON,
-    LikedPostNotificationFromJSONTyped,
-    LikedPostNotificationToJSON,
-    LikedPostNotificationToJSONTyped,
-} from './LikedPostNotification';
+    ShareReviewNotificationFromJSON,
+    ShareReviewNotificationFromJSONTyped,
+    ShareReviewNotificationToJSON,
+    ShareReviewNotificationToJSONTyped,
+} from './ShareReviewNotification';
 import type { BlacklistTarget } from './BlacklistTarget';
 import {
     BlacklistTargetFromJSON,
@@ -125,27 +83,6 @@ import {
     EventResultTypeToJSON,
     EventResultTypeToJSONTyped,
 } from './EventResultType';
-import type { BlacklistWarningNotification } from './BlacklistWarningNotification';
-import {
-    BlacklistWarningNotificationFromJSON,
-    BlacklistWarningNotificationFromJSONTyped,
-    BlacklistWarningNotificationToJSON,
-    BlacklistWarningNotificationToJSONTyped,
-} from './BlacklistWarningNotification';
-import type { BadgeNotification } from './BadgeNotification';
-import {
-    BadgeNotificationFromJSON,
-    BadgeNotificationFromJSONTyped,
-    BadgeNotificationToJSON,
-    BadgeNotificationToJSONTyped,
-} from './BadgeNotification';
-import type { NotificationType } from './NotificationType';
-import {
-    NotificationTypeFromJSON,
-    NotificationTypeFromJSONTyped,
-    NotificationTypeToJSON,
-    NotificationTypeToJSONTyped,
-} from './NotificationType';
 import type { BadgeModel } from './BadgeModel';
 import {
     BadgeModelFromJSON,
@@ -167,13 +104,6 @@ import {
     NewEventNotificationToJSON,
     NewEventNotificationToJSONTyped,
 } from './NewEventNotification';
-import type { EventEndedNotification } from './EventEndedNotification';
-import {
-    EventEndedNotificationFromJSON,
-    EventEndedNotificationFromJSONTyped,
-    EventEndedNotificationToJSON,
-    EventEndedNotificationToJSONTyped,
-} from './EventEndedNotification';
 import type { EventResultNotification } from './EventResultNotification';
 import {
     EventResultNotificationFromJSON,
@@ -181,6 +111,90 @@ import {
     EventResultNotificationToJSON,
     EventResultNotificationToJSONTyped,
 } from './EventResultNotification';
+import type { FollowersGroupNotification } from './FollowersGroupNotification';
+import {
+    FollowersGroupNotificationFromJSON,
+    FollowersGroupNotificationFromJSONTyped,
+    FollowersGroupNotificationToJSON,
+    FollowersGroupNotificationToJSONTyped,
+} from './FollowersGroupNotification';
+import type { BlacklistCard } from './BlacklistCard';
+import {
+    BlacklistCardFromJSON,
+    BlacklistCardFromJSONTyped,
+    BlacklistCardToJSON,
+    BlacklistCardToJSONTyped,
+} from './BlacklistCard';
+import type { PostType } from './PostType';
+import {
+    PostTypeFromJSON,
+    PostTypeFromJSONTyped,
+    PostTypeToJSON,
+    PostTypeToJSONTyped,
+} from './PostType';
+import type { BadgeAwardedNotification } from './BadgeAwardedNotification';
+import {
+    BadgeAwardedNotificationFromJSON,
+    BadgeAwardedNotificationFromJSONTyped,
+    BadgeAwardedNotificationToJSON,
+    BadgeAwardedNotificationToJSONTyped,
+} from './BadgeAwardedNotification';
+import type { FeedGroupNotification } from './FeedGroupNotification';
+import {
+    FeedGroupNotificationFromJSON,
+    FeedGroupNotificationFromJSONTyped,
+    FeedGroupNotificationToJSON,
+    FeedGroupNotificationToJSONTyped,
+} from './FeedGroupNotification';
+import type { LikePostNotification } from './LikePostNotification';
+import {
+    LikePostNotificationFromJSON,
+    LikePostNotificationFromJSONTyped,
+    LikePostNotificationToJSON,
+    LikePostNotificationToJSONTyped,
+} from './LikePostNotification';
+import type { BadgeAwardsPaidNotification } from './BadgeAwardsPaidNotification';
+import {
+    BadgeAwardsPaidNotificationFromJSON,
+    BadgeAwardsPaidNotificationFromJSONTyped,
+    BadgeAwardsPaidNotificationToJSON,
+    BadgeAwardsPaidNotificationToJSONTyped,
+} from './BadgeAwardsPaidNotification';
+import type { LikedPostNotification } from './LikedPostNotification';
+import {
+    LikedPostNotificationFromJSON,
+    LikedPostNotificationFromJSONTyped,
+    LikedPostNotificationToJSON,
+    LikedPostNotificationToJSONTyped,
+} from './LikedPostNotification';
+import type { BlacklistWarningNotification } from './BlacklistWarningNotification';
+import {
+    BlacklistWarningNotificationFromJSON,
+    BlacklistWarningNotificationFromJSONTyped,
+    BlacklistWarningNotificationToJSON,
+    BlacklistWarningNotificationToJSONTyped,
+} from './BlacklistWarningNotification';
+import type { BadgeNotification } from './BadgeNotification';
+import {
+    BadgeNotificationFromJSON,
+    BadgeNotificationFromJSONTyped,
+    BadgeNotificationToJSON,
+    BadgeNotificationToJSONTyped,
+} from './BadgeNotification';
+import type { NotificationType } from './NotificationType';
+import {
+    NotificationTypeFromJSON,
+    NotificationTypeFromJSONTyped,
+    NotificationTypeToJSON,
+    NotificationTypeToJSONTyped,
+} from './NotificationType';
+import type { EventEndedNotification } from './EventEndedNotification';
+import {
+    EventEndedNotificationFromJSON,
+    EventEndedNotificationFromJSONTyped,
+    EventEndedNotificationToJSON,
+    EventEndedNotificationToJSONTyped,
+} from './EventEndedNotification';
 
 /**
  * 
@@ -193,7 +207,7 @@ export interface NotificationResponseNotificationsInner {
      * @type {NotificationType}
      * @memberof NotificationResponseNotificationsInner
      */
-    notificationType?: NotificationType;
+    notificationType: NotificationType;
     /**
      * 
      * @type {Date}
@@ -374,6 +388,36 @@ export interface NotificationResponseNotificationsInner {
      * @memberof NotificationResponseNotificationsInner
      */
     url?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    shareReviewId: string;
+    /**
+     * 
+     * @type {ContentType}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    contentType: ContentType;
+    /**
+     * 
+     * @type {string}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    contentId: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    mediaUrl?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    postId?: string;
 }
 
 
@@ -382,6 +426,7 @@ export interface NotificationResponseNotificationsInner {
  * Check if a given object implements the NotificationResponseNotificationsInner interface.
  */
 export function instanceOfNotificationResponseNotificationsInner(value: object): value is NotificationResponseNotificationsInner {
+    if (!('notificationType' in value) || value['notificationType'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('total' in value) || value['total'] === undefined) return false;
     if (!('unseen' in value) || value['unseen'] === undefined) return false;
@@ -405,6 +450,9 @@ export function instanceOfNotificationResponseNotificationsInner(value: object):
     if (!('galleryTab' in value) || value['galleryTab'] === undefined) return false;
     if (!('card' in value) || value['card'] === undefined) return false;
     if (!('title' in value) || value['title'] === undefined) return false;
+    if (!('shareReviewId' in value) || value['shareReviewId'] === undefined) return false;
+    if (!('contentType' in value) || value['contentType'] === undefined) return false;
+    if (!('contentId' in value) || value['contentId'] === undefined) return false;
     return true;
 }
 
@@ -418,7 +466,7 @@ export function NotificationResponseNotificationsInnerFromJSONTyped(json: any, i
     }
     return {
         
-        'notificationType': json['notification_type'] == null ? undefined : NotificationTypeFromJSON(json['notification_type']),
+        'notificationType': NotificationTypeFromJSON(json['notification_type']),
         'createdAt': (new Date(json['created_at'])),
         'total': json['total'],
         'unseen': json['unseen'],
@@ -449,6 +497,11 @@ export function NotificationResponseNotificationsInnerFromJSONTyped(json: any, i
         'title': json['title'],
         'body': json['body'] == null ? undefined : json['body'],
         'url': json['url'] == null ? undefined : json['url'],
+        'shareReviewId': json['share_review_id'],
+        'contentType': ContentTypeFromJSON(json['content_type']),
+        'contentId': json['content_id'],
+        'mediaUrl': json['media_url'] == null ? undefined : json['media_url'],
+        'postId': json['post_id'] == null ? undefined : json['post_id'],
     };
 }
 
@@ -494,6 +547,11 @@ export function NotificationResponseNotificationsInnerToJSONTyped(value?: Notifi
         'title': value['title'],
         'body': value['body'],
         'url': value['url'],
+        'share_review_id': value['shareReviewId'],
+        'content_type': ContentTypeToJSON(value['contentType']),
+        'content_id': value['contentId'],
+        'media_url': value['mediaUrl'],
+        'post_id': value['postId'],
     };
 }
 

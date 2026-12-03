@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { ShareStatus } from './ShareStatus';
 /**
  *
  * @export
@@ -17,10 +18,16 @@
 export interface PostPublishResponse {
     /**
      *
+     * @type {ShareStatus}
+     * @memberof PostPublishResponse
+     */
+    status: ShareStatus;
+    /**
+     *
      * @type {string}
      * @memberof PostPublishResponse
      */
-    postId: string;
+    postId: string | null;
 }
 /**
  * Check if a given object implements the PostPublishResponse interface.

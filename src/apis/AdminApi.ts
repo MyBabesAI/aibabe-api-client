@@ -31,6 +31,8 @@ import type {
   AdminPromotionListResponse,
   AdminPromotionResponse,
   AdminSavePricingGroupRevisionsRequest,
+  AdminShareReviewDecision,
+  AdminShareReviewsResponse,
   AdminTokenHistoryResponse,
   AdminUpdatePromotionRequest,
   AdminUserFeatureFlagsResponse,
@@ -57,6 +59,7 @@ import type {
   PostType,
   PutAdminUserFeatureFlagsRequest,
   ScoreCategory,
+  ShareReviewStatus,
   SortFilter,
   SubscriptionStatus,
   UserInfoResponse,
@@ -97,6 +100,10 @@ import {
     AdminPromotionResponseToJSON,
     AdminSavePricingGroupRevisionsRequestFromJSON,
     AdminSavePricingGroupRevisionsRequestToJSON,
+    AdminShareReviewDecisionFromJSON,
+    AdminShareReviewDecisionToJSON,
+    AdminShareReviewsResponseFromJSON,
+    AdminShareReviewsResponseToJSON,
     AdminTokenHistoryResponseFromJSON,
     AdminTokenHistoryResponseToJSON,
     AdminUpdatePromotionRequestFromJSON,
@@ -149,6 +156,8 @@ import {
     PutAdminUserFeatureFlagsRequestToJSON,
     ScoreCategoryFromJSON,
     ScoreCategoryToJSON,
+    ShareReviewStatusFromJSON,
+    ShareReviewStatusToJSON,
     SortFilterFromJSON,
     SortFilterToJSON,
     SubscriptionStatusFromJSON,
@@ -183,6 +192,10 @@ export interface AgeCheckPictureAdminModerationAgeCheckPicturePictureIdPostReque
 
 export interface AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest {
     chatbotId: string;
+}
+
+export interface AllowShareAdminShareReviewReviewIdAllowPostRequest {
+    reviewId: string;
 }
 
 export interface BlacklistContentAdminBlacklistContentTypeContentIdPatchRequest {
@@ -224,6 +237,10 @@ export interface DeleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRequest
     announcementId: string;
 }
 
+export interface DisallowShareAdminShareReviewReviewIdDisallowPostRequest {
+    reviewId: string;
+}
+
 export interface DownscaleAdminDownscalePostRequest {
     downscaleRequest: DownscaleRequest;
 }
@@ -258,6 +275,14 @@ export interface GetQualityControlConversationAdminChatQualityControlConversatio
 
 export interface GetQualityControlImagesAdminImageQualityControlPostRequest {
     getQualityControlRequest: GetQualityControlRequest;
+}
+
+export interface GetShareReviewsAdminShareReviewGetRequest {
+    status?: ShareReviewStatus;
+    contentType?: ContentType | null;
+    userId?: string | null;
+    paginationToken?: string | null;
+    limit?: number;
 }
 
 export interface GetTokenBalanceAdminTokenBalanceEmailGetRequest {
@@ -594,6 +619,41 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
+     * Publish a held share as its owner\'s post and tell them.
+     * Allow Share
+     */
+    async allowShareAdminShareReviewReviewIdAllowPostRaw(requestParameters: AllowShareAdminShareReviewReviewIdAllowPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminShareReviewDecision>> {
+        if (requestParameters['reviewId'] == null) {
+            throw new runtime.RequiredError(
+                'reviewId',
+                'Required parameter "reviewId" was null or undefined when calling allowShareAdminShareReviewReviewIdAllowPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/share-review/{review_id}/allow`.replace(`{${"review_id"}}`, encodeURIComponent(String(requestParameters['reviewId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdminShareReviewDecisionFromJSON(jsonValue));
+    }
+
+    /**
+     * Publish a held share as its owner\'s post and tell them.
+     * Allow Share
+     */
+    async allowShareAdminShareReviewReviewIdAllowPost(requestParameters: AllowShareAdminShareReviewReviewIdAllowPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminShareReviewDecision> {
+        const response = await this.allowShareAdminShareReviewReviewIdAllowPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Blacklist Content
      */
     async blacklistContentAdminBlacklistContentTypeContentIdPatchRaw(requestParameters: BlacklistContentAdminBlacklistContentTypeContentIdPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BlacklistResponse>> {
@@ -881,6 +941,41 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async deleteAnnouncementAdminAnnouncementsAnnouncementIdDelete(requestParameters: DeleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Refuse a held share for good and tell its owner.
+     * Disallow Share
+     */
+    async disallowShareAdminShareReviewReviewIdDisallowPostRaw(requestParameters: DisallowShareAdminShareReviewReviewIdDisallowPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminShareReviewDecision>> {
+        if (requestParameters['reviewId'] == null) {
+            throw new runtime.RequiredError(
+                'reviewId',
+                'Required parameter "reviewId" was null or undefined when calling disallowShareAdminShareReviewReviewIdDisallowPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/share-review/{review_id}/disallow`.replace(`{${"review_id"}}`, encodeURIComponent(String(requestParameters['reviewId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdminShareReviewDecisionFromJSON(jsonValue));
+    }
+
+    /**
+     * Refuse a held share for good and tell its owner.
+     * Disallow Share
+     */
+    async disallowShareAdminShareReviewReviewIdDisallowPost(requestParameters: DisallowShareAdminShareReviewReviewIdDisallowPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminShareReviewDecision> {
+        const response = await this.disallowShareAdminShareReviewReviewIdDisallowPostRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
     /**
@@ -1226,6 +1321,54 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async getQualityControlImagesAdminImageQualityControlPost(requestParameters: GetQualityControlImagesAdminImageQualityControlPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<GetQualityControlImage>> {
         const response = await this.getQualityControlImagesAdminImageQualityControlPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Held shares of one status, the longest-waiting first.
+     * Get Share Reviews
+     */
+    async getShareReviewsAdminShareReviewGetRaw(requestParameters: GetShareReviewsAdminShareReviewGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminShareReviewsResponse>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['status'] != null) {
+            queryParameters['status'] = requestParameters['status'];
+        }
+
+        if (requestParameters['contentType'] != null) {
+            queryParameters['content_type'] = requestParameters['contentType'];
+        }
+
+        if (requestParameters['userId'] != null) {
+            queryParameters['user_id'] = requestParameters['userId'];
+        }
+
+        if (requestParameters['paginationToken'] != null) {
+            queryParameters['pagination_token'] = requestParameters['paginationToken'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/share-review`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdminShareReviewsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Held shares of one status, the longest-waiting first.
+     * Get Share Reviews
+     */
+    async getShareReviewsAdminShareReviewGet(requestParameters: GetShareReviewsAdminShareReviewGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminShareReviewsResponse> {
+        const response = await this.getShareReviewsAdminShareReviewGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

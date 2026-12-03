@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ShareStatus } from './ShareStatus';
+import {
+    ShareStatusFromJSON,
+    ShareStatusFromJSONTyped,
+    ShareStatusToJSON,
+    ShareStatusToJSONTyped,
+} from './ShareStatus';
+
 /**
  * 
  * @export
@@ -21,16 +29,25 @@ import { mapValues } from '../runtime';
 export interface PostPublishResponse {
     /**
      * 
+     * @type {ShareStatus}
+     * @memberof PostPublishResponse
+     */
+    status: ShareStatus;
+    /**
+     * 
      * @type {string}
      * @memberof PostPublishResponse
      */
-    postId: string;
+    postId: string | null;
 }
+
+
 
 /**
  * Check if a given object implements the PostPublishResponse interface.
  */
 export function instanceOfPostPublishResponse(value: object): value is PostPublishResponse {
+    if (!('status' in value) || value['status'] === undefined) return false;
     if (!('postId' in value) || value['postId'] === undefined) return false;
     return true;
 }
@@ -45,6 +62,7 @@ export function PostPublishResponseFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
+        'status': ShareStatusFromJSON(json['status']),
         'postId': json['post_id'],
     };
 }
@@ -60,6 +78,7 @@ export function PostPublishResponseToJSONTyped(value?: PostPublishResponse | nul
 
     return {
         
+        'status': ShareStatusToJSON(value['status']),
         'post_id': value['postId'],
     };
 }

@@ -20,6 +20,13 @@ import {
     PublicUserPreviewWithFollowToJSON,
     PublicUserPreviewWithFollowToJSONTyped,
 } from './PublicUserPreviewWithFollow';
+import type { ShareReviewStatus } from './ShareReviewStatus';
+import {
+    ShareReviewStatusFromJSON,
+    ShareReviewStatusFromJSONTyped,
+    ShareReviewStatusToJSON,
+    ShareReviewStatusToJSONTyped,
+} from './ShareReviewStatus';
 import type { BlacklistCard } from './BlacklistCard';
 import {
     BlacklistCardFromJSON,
@@ -104,6 +111,12 @@ export interface GeneratedVideos {
      * @memberof GeneratedVideos
      */
     postDetails?: PostDetails | null;
+    /**
+     * 
+     * @type {ShareReviewStatus}
+     * @memberof GeneratedVideos
+     */
+    shareReviewStatus?: ShareReviewStatus | null;
     /**
      * 
      * @type {boolean}
@@ -224,6 +237,7 @@ export function GeneratedVideosFromJSONTyped(json: any, ignoreDiscriminator: boo
         'createdAt': (new Date(json['created_at'])),
         'chatbot': ChatbotPreviewFromJSON(json['chatbot']),
         'postDetails': json['post_details'] == null ? undefined : PostDetailsFromJSON(json['post_details']),
+        'shareReviewStatus': json['share_review_status'] == null ? undefined : ShareReviewStatusFromJSON(json['share_review_status']),
         'isOriginal': json['is_original'] == null ? undefined : json['is_original'],
         'owner': json['owner'] == null ? undefined : PublicUserPreviewWithFollowFromJSON(json['owner']),
         'eta': json['eta'],
@@ -257,6 +271,7 @@ export function GeneratedVideosToJSONTyped(value?: GeneratedVideos | null, ignor
         'created_at': ((value['createdAt']).toISOString()),
         'chatbot': ChatbotPreviewToJSON(value['chatbot']),
         'post_details': PostDetailsToJSON(value['postDetails']),
+        'share_review_status': ShareReviewStatusToJSON(value['shareReviewStatus']),
         'is_original': value['isOriginal'],
         'owner': PublicUserPreviewWithFollowToJSON(value['owner']),
         'eta': value['eta'],

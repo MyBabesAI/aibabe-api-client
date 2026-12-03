@@ -70,6 +70,10 @@ src/models/AdminSavePricingGroupRevisionsRequestPricingGroup.ts
 src/models/AdminSavePricingGroupRevisionsRequestTokenUsageGroup.ts
 src/models/AdminSaveTokenUsageGroupRequest.ts
 src/models/AdminSeedanceModel.ts
+src/models/AdminShareReview.ts
+src/models/AdminShareReviewDecision.ts
+src/models/AdminShareReviewPicture.ts
+src/models/AdminShareReviewsResponse.ts
 src/models/AdminTokenHistoryResponse.ts
 src/models/AdminTokenUsageGroupResponse.ts
 src/models/AdminTokenUsageResponse.ts
@@ -539,6 +543,11 @@ src/models/SendCustomMemoracekRequest.ts
 src/models/SendMemoracekRequest.ts
 src/models/ServiceTokenResponse.ts
 src/models/SexualOrientation.ts
+src/models/ShareReviewNotification.ts
+src/models/ShareReviewReason.ts
+src/models/ShareReviewStatus.ts
+src/models/ShareReviewStatusResponse.ts
+src/models/ShareStatus.ts
 src/models/SortFilter.ts
 src/models/SoundEffectResponse.ts
 src/models/SoundEffectsRequest.ts

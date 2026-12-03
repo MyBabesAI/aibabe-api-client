@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { ShareReviewStatus } from './ShareReviewStatus';
 import type { StoryCounts } from './StoryCounts';
 import type { BlacklistCard } from './BlacklistCard';
 import type { ArtStyle } from './ArtStyle';
@@ -72,6 +73,12 @@ export interface GetGalleryResponseItemsInner {
      * @memberof GetGalleryResponseItemsInner
      */
     postDetails?: PostDetails;
+    /**
+     *
+     * @type {ShareReviewStatus}
+     * @memberof GetGalleryResponseItemsInner
+     */
+    shareReviewStatus?: ShareReviewStatus;
     /**
      *
      * @type {boolean}

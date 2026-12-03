@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AdminAdjustTokensRequest, AdminAdjustTokensResponse, AdminAgeEstimation, AdminAnnouncementRequest, AdminAnnouncementResponse, AdminAwardBadgeRequest, AdminBadgeResponse, AdminCreatePromotionRequest, AdminMarkTransactionRefundedRequest, AdminMarkTransactionRefundedResponse, AdminModeratedImagesResponse, AdminPricingGroupRevisionsResponse, AdminPricingGroupsResponse, AdminPromotionListResponse, AdminPromotionResponse, AdminSavePricingGroupRevisionsRequest, AdminTokenHistoryResponse, AdminUpdatePromotionRequest, AdminUserFeatureFlagsResponse, AdminUserJourneysResponse, ArtStyle, AuraSubcategory, BadgeCategory, BadgeTimePeriod, BlacklistRequest, BlacklistResponse, ChatbotType, ConfigRefreshRequest, ConfigRefreshResponse, ContentType, DownscaleRequest, GetChatbotListResponse, GetConversationMessagesResponse, GetGalleryResponse, GetQualityControlImage, GetQualityControlRequest, GiftCodeType, OwnerFilter, PostType, PutAdminUserFeatureFlagsRequest, ScoreCategory, SortFilter, SubscriptionStatus, UserInfoResponse, UserJourneyEventType, UserJourneyResponse, VisibilityFilter } from '../models/index';
+import type { AdminAdjustTokensRequest, AdminAdjustTokensResponse, AdminAgeEstimation, AdminAnnouncementRequest, AdminAnnouncementResponse, AdminAwardBadgeRequest, AdminBadgeResponse, AdminCreatePromotionRequest, AdminMarkTransactionRefundedRequest, AdminMarkTransactionRefundedResponse, AdminModeratedImagesResponse, AdminPricingGroupRevisionsResponse, AdminPricingGroupsResponse, AdminPromotionListResponse, AdminPromotionResponse, AdminSavePricingGroupRevisionsRequest, AdminShareReviewDecision, AdminShareReviewsResponse, AdminTokenHistoryResponse, AdminUpdatePromotionRequest, AdminUserFeatureFlagsResponse, AdminUserJourneysResponse, ArtStyle, AuraSubcategory, BadgeCategory, BadgeTimePeriod, BlacklistRequest, BlacklistResponse, ChatbotType, ConfigRefreshRequest, ConfigRefreshResponse, ContentType, DownscaleRequest, GetChatbotListResponse, GetConversationMessagesResponse, GetGalleryResponse, GetQualityControlImage, GetQualityControlRequest, GiftCodeType, OwnerFilter, PostType, PutAdminUserFeatureFlagsRequest, ScoreCategory, ShareReviewStatus, SortFilter, SubscriptionStatus, UserInfoResponse, UserJourneyEventType, UserJourneyResponse, VisibilityFilter } from '../models/index';
 export interface AddTokensAdminAddTokensPutRequest {
     email: string;
     tokens: number;
@@ -27,6 +27,9 @@ export interface AgeCheckPictureAdminModerationAgeCheckPicturePictureIdPostReque
 }
 export interface AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest {
     chatbotId: string;
+}
+export interface AllowShareAdminShareReviewReviewIdAllowPostRequest {
+    reviewId: string;
 }
 export interface BlacklistContentAdminBlacklistContentTypeContentIdPatchRequest {
     contentType: ContentType;
@@ -62,6 +65,9 @@ export interface CreatePromotionAdminPromotionPostRequest {
 export interface DeleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRequest {
     announcementId: string;
 }
+export interface DisallowShareAdminShareReviewReviewIdDisallowPostRequest {
+    reviewId: string;
+}
 export interface DownscaleAdminDownscalePostRequest {
     downscaleRequest: DownscaleRequest;
 }
@@ -91,6 +97,13 @@ export interface GetQualityControlConversationAdminChatQualityControlConversatio
 }
 export interface GetQualityControlImagesAdminImageQualityControlPostRequest {
     getQualityControlRequest: GetQualityControlRequest;
+}
+export interface GetShareReviewsAdminShareReviewGetRequest {
+    status?: ShareReviewStatus;
+    contentType?: ContentType | null;
+    userId?: string | null;
+    paginationToken?: string | null;
+    limit?: number;
 }
 export interface GetTokenBalanceAdminTokenBalanceEmailGetRequest {
     email: string;
@@ -236,6 +249,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation>;
     /**
+     * Publish a held share as its owner\'s post and tell them.
+     * Allow Share
+     */
+    allowShareAdminShareReviewReviewIdAllowPostRaw(requestParameters: AllowShareAdminShareReviewReviewIdAllowPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminShareReviewDecision>>;
+    /**
+     * Publish a held share as its owner\'s post and tell them.
+     * Allow Share
+     */
+    allowShareAdminShareReviewReviewIdAllowPost(requestParameters: AllowShareAdminShareReviewReviewIdAllowPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminShareReviewDecision>;
+    /**
      * Blacklist Content
      */
     blacklistContentAdminBlacklistContentTypeContentIdPatchRaw(requestParameters: BlacklistContentAdminBlacklistContentTypeContentIdPatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BlacklistResponse>>;
@@ -275,6 +298,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      * Delete Announcement
      */
     deleteAnnouncementAdminAnnouncementsAnnouncementIdDelete(requestParameters: DeleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
+    /**
+     * Refuse a held share for good and tell its owner.
+     * Disallow Share
+     */
+    disallowShareAdminShareReviewReviewIdDisallowPostRaw(requestParameters: DisallowShareAdminShareReviewReviewIdDisallowPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminShareReviewDecision>>;
+    /**
+     * Refuse a held share for good and tell its owner.
+     * Disallow Share
+     */
+    disallowShareAdminShareReviewReviewIdDisallowPost(requestParameters: DisallowShareAdminShareReviewReviewIdDisallowPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminShareReviewDecision>;
     /**
      * Downscale
      */
@@ -343,6 +376,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      * Get Quality Control Images
      */
     getQualityControlImagesAdminImageQualityControlPost(requestParameters: GetQualityControlImagesAdminImageQualityControlPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<GetQualityControlImage>>;
+    /**
+     * Held shares of one status, the longest-waiting first.
+     * Get Share Reviews
+     */
+    getShareReviewsAdminShareReviewGetRaw(requestParameters: GetShareReviewsAdminShareReviewGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminShareReviewsResponse>>;
+    /**
+     * Held shares of one status, the longest-waiting first.
+     * Get Share Reviews
+     */
+    getShareReviewsAdminShareReviewGet(requestParameters?: GetShareReviewsAdminShareReviewGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminShareReviewsResponse>;
     /**
      * Get Token Balance
      */

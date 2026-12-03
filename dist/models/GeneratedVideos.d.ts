@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { PublicUserPreviewWithFollow } from './PublicUserPreviewWithFollow';
+import type { ShareReviewStatus } from './ShareReviewStatus';
 import type { BlacklistCard } from './BlacklistCard';
 import type { ChatbotPreview } from './ChatbotPreview';
 import type { PostDetails } from './PostDetails';
@@ -63,6 +64,12 @@ export interface GeneratedVideos {
      * @memberof GeneratedVideos
      */
     postDetails?: PostDetails | null;
+    /**
+     *
+     * @type {ShareReviewStatus}
+     * @memberof GeneratedVideos
+     */
+    shareReviewStatus?: ShareReviewStatus | null;
     /**
      *
      * @type {boolean}
