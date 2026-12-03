@@ -20,6 +20,20 @@ import {
     PublicUserPreviewWithFollowToJSON,
     PublicUserPreviewWithFollowToJSONTyped,
 } from './PublicUserPreviewWithFollow';
+import type { ShareReviewStatus } from './ShareReviewStatus';
+import {
+    ShareReviewStatusFromJSON,
+    ShareReviewStatusFromJSONTyped,
+    ShareReviewStatusToJSON,
+    ShareReviewStatusToJSONTyped,
+} from './ShareReviewStatus';
+import type { CastMember } from './CastMember';
+import {
+    CastMemberFromJSON,
+    CastMemberFromJSONTyped,
+    CastMemberToJSON,
+    CastMemberToJSONTyped,
+} from './CastMember';
 import type { BlacklistCard } from './BlacklistCard';
 import {
     BlacklistCardFromJSON,
@@ -113,6 +127,12 @@ export interface GeneratedImages {
     postDetails?: PostDetails | null;
     /**
      * 
+     * @type {ShareReviewStatus}
+     * @memberof GeneratedImages
+     */
+    shareReviewStatus?: ShareReviewStatus | null;
+    /**
+     * 
      * @type {boolean}
      * @memberof GeneratedImages
      */
@@ -171,6 +191,18 @@ export interface GeneratedImages {
      * @memberof GeneratedImages
      */
     ageEstimation?: AdminAgeEstimation | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GeneratedImages
+     */
+    moderationCharged?: boolean | null;
+    /**
+     * 
+     * @type {Array<CastMember>}
+     * @memberof GeneratedImages
+     */
+    characters?: Array<CastMember>;
 }
 
 
@@ -218,6 +250,7 @@ export function GeneratedImagesFromJSONTyped(json: any, ignoreDiscriminator: boo
         'createdAt': (new Date(json['created_at'])),
         'chatbot': ChatbotPreviewFromJSON(json['chatbot']),
         'postDetails': json['post_details'] == null ? undefined : PostDetailsFromJSON(json['post_details']),
+        'shareReviewStatus': json['share_review_status'] == null ? undefined : ShareReviewStatusFromJSON(json['share_review_status']),
         'isOriginal': json['is_original'] == null ? undefined : json['is_original'],
         'owner': json['owner'] == null ? undefined : PublicUserPreviewWithFollowFromJSON(json['owner']),
         'eta': json['eta'],
@@ -228,14 +261,16 @@ export function GeneratedImagesFromJSONTyped(json: any, ignoreDiscriminator: boo
         'width': json['width'] == null ? undefined : json['width'],
         'height': json['height'] == null ? undefined : json['height'],
         'ageEstimation': json['age_estimation'] == null ? undefined : AdminAgeEstimationFromJSON(json['age_estimation']),
+        'moderationCharged': json['moderation_charged'] == null ? undefined : json['moderation_charged'],
+        'characters': json['characters'] == null ? undefined : ((json['characters'] as Array<any>).map(CastMemberFromJSON)),
     };
 }
 
-  export function GeneratedImagesToJSON(json: any): GeneratedImages {
-      return GeneratedImagesToJSONTyped(json, false);
-  }
+export function GeneratedImagesToJSON(json: any): GeneratedImages {
+    return GeneratedImagesToJSONTyped(json, false);
+}
 
-  export function GeneratedImagesToJSONTyped(value?: GeneratedImages | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratedImagesToJSONTyped(value?: GeneratedImages | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -249,6 +284,7 @@ export function GeneratedImagesFromJSONTyped(json: any, ignoreDiscriminator: boo
         'created_at': ((value['createdAt']).toISOString()),
         'chatbot': ChatbotPreviewToJSON(value['chatbot']),
         'post_details': PostDetailsToJSON(value['postDetails']),
+        'share_review_status': ShareReviewStatusToJSON(value['shareReviewStatus']),
         'is_original': value['isOriginal'],
         'owner': PublicUserPreviewWithFollowToJSON(value['owner']),
         'eta': value['eta'],
@@ -259,6 +295,8 @@ export function GeneratedImagesFromJSONTyped(json: any, ignoreDiscriminator: boo
         'width': value['width'],
         'height': value['height'],
         'age_estimation': AdminAgeEstimationToJSON(value['ageEstimation']),
+        'moderation_charged': value['moderationCharged'],
+        'characters': value['characters'] == null ? undefined : ((value['characters'] as Array<any>).map(CastMemberToJSON)),
     };
 }
 

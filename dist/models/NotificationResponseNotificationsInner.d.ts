@@ -10,15 +10,16 @@
  * Do not edit the class manually.
  */
 import type { PublicUserPreview } from './PublicUserPreview';
-import type { BlacklistCard } from './BlacklistCard';
-import type { PostType } from './PostType';
+import type { ContentType } from './ContentType';
 import type { GalleryTab } from './GalleryTab';
 import type { WallPost } from './WallPost';
 import type { BlacklistTarget } from './BlacklistTarget';
 import type { EventResultType } from './EventResultType';
-import type { NotificationType } from './NotificationType';
 import type { BadgeModel } from './BadgeModel';
 import type { NotificationKindCount } from './NotificationKindCount';
+import type { BlacklistCard } from './BlacklistCard';
+import type { PostType } from './PostType';
+import type { NotificationType } from './NotificationType';
 /**
  *
  * @export
@@ -30,7 +31,7 @@ export interface NotificationResponseNotificationsInner {
      * @type {NotificationType}
      * @memberof NotificationResponseNotificationsInner
      */
-    notificationType?: NotificationType;
+    notificationType: NotificationType;
     /**
      *
      * @type {Date}
@@ -211,6 +212,36 @@ export interface NotificationResponseNotificationsInner {
      * @memberof NotificationResponseNotificationsInner
      */
     url?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    shareReviewId: string;
+    /**
+     *
+     * @type {ContentType}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    contentType: ContentType;
+    /**
+     *
+     * @type {string}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    contentId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    mediaUrl?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof NotificationResponseNotificationsInner
+     */
+    postId?: string;
 }
 /**
  * Check if a given object implements the NotificationResponseNotificationsInner interface.

@@ -196,6 +196,10 @@ export interface RateEpisodeStoryCreatorEpisodesEpisodeIdRatingPostRequest {
     storyCreatorRateEpisodeRequest: StoryCreatorRateEpisodeRequest;
 }
 
+export interface ResetActorToPersonaStoryCreatorActorsActorIdPersonaPostRequest {
+    actorId: string;
+}
+
 export interface SaveEpisodeStoryCreatorEpisodesEpisodeIdPutRequest {
     episodeId: string;
     storyCreatorSaveEpisodeRequest: StoryCreatorSaveEpisodeRequest;
@@ -980,6 +984,41 @@ export class StoryCreatorApi extends runtime.BaseAPI {
      */
     async rateEpisodeStoryCreatorEpisodesEpisodeIdRatingPost(requestParameters: RateEpisodeStoryCreatorEpisodesEpisodeIdRatingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryCreatorEpisodeResponse> {
         const response = await this.rateEpisodeStoryCreatorEpisodesEpisodeIdRatingPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * **Puts the creator\'s persona back on the story\'s user actor: display name, avatar and image tags. The voice stays. 404 persona_not_found without a persona, 400 for any other role.**
+     * Reset the user actor to the creator\'s persona
+     */
+    async resetActorToPersonaStoryCreatorActorsActorIdPersonaPostRaw(requestParameters: ResetActorToPersonaStoryCreatorActorsActorIdPersonaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryCreatorActorResponse>> {
+        if (requestParameters['actorId'] == null) {
+            throw new runtime.RequiredError(
+                'actorId',
+                'Required parameter "actorId" was null or undefined when calling resetActorToPersonaStoryCreatorActorsActorIdPersonaPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/story-creator/actors/{actor_id}/persona`.replace(`{${"actor_id"}}`, encodeURIComponent(String(requestParameters['actorId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StoryCreatorActorResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * **Puts the creator\'s persona back on the story\'s user actor: display name, avatar and image tags. The voice stays. 404 persona_not_found without a persona, 400 for any other role.**
+     * Reset the user actor to the creator\'s persona
+     */
+    async resetActorToPersonaStoryCreatorActorsActorIdPersonaPost(requestParameters: ResetActorToPersonaStoryCreatorActorsActorIdPersonaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryCreatorActorResponse> {
+        const response = await this.resetActorToPersonaStoryCreatorActorsActorIdPersonaPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

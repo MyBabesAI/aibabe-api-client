@@ -20,6 +20,8 @@ exports.GeneratedImagesFromJSONTyped = GeneratedImagesFromJSONTyped;
 exports.GeneratedImagesToJSON = GeneratedImagesToJSON;
 exports.GeneratedImagesToJSONTyped = GeneratedImagesToJSONTyped;
 const PublicUserPreviewWithFollow_1 = require("./PublicUserPreviewWithFollow");
+const ShareReviewStatus_1 = require("./ShareReviewStatus");
+const CastMember_1 = require("./CastMember");
 const BlacklistCard_1 = require("./BlacklistCard");
 const ArtStyle_1 = require("./ArtStyle");
 const ChatbotPreview_1 = require("./ChatbotPreview");
@@ -74,6 +76,7 @@ function GeneratedImagesFromJSONTyped(json, ignoreDiscriminator) {
         'createdAt': (new Date(json['created_at'])),
         'chatbot': (0, ChatbotPreview_1.ChatbotPreviewFromJSON)(json['chatbot']),
         'postDetails': json['post_details'] == null ? undefined : (0, PostDetails_1.PostDetailsFromJSON)(json['post_details']),
+        'shareReviewStatus': json['share_review_status'] == null ? undefined : (0, ShareReviewStatus_1.ShareReviewStatusFromJSON)(json['share_review_status']),
         'isOriginal': json['is_original'] == null ? undefined : json['is_original'],
         'owner': json['owner'] == null ? undefined : (0, PublicUserPreviewWithFollow_1.PublicUserPreviewWithFollowFromJSON)(json['owner']),
         'eta': json['eta'],
@@ -84,6 +87,8 @@ function GeneratedImagesFromJSONTyped(json, ignoreDiscriminator) {
         'width': json['width'] == null ? undefined : json['width'],
         'height': json['height'] == null ? undefined : json['height'],
         'ageEstimation': json['age_estimation'] == null ? undefined : (0, AdminAgeEstimation_1.AdminAgeEstimationFromJSON)(json['age_estimation']),
+        'moderationCharged': json['moderation_charged'] == null ? undefined : json['moderation_charged'],
+        'characters': json['characters'] == null ? undefined : (json['characters'].map(CastMember_1.CastMemberFromJSON)),
     };
 }
 function GeneratedImagesToJSON(json) {
@@ -101,6 +106,7 @@ function GeneratedImagesToJSONTyped(value, ignoreDiscriminator = false) {
         'created_at': ((value['createdAt']).toISOString()),
         'chatbot': (0, ChatbotPreview_1.ChatbotPreviewToJSON)(value['chatbot']),
         'post_details': (0, PostDetails_1.PostDetailsToJSON)(value['postDetails']),
+        'share_review_status': (0, ShareReviewStatus_1.ShareReviewStatusToJSON)(value['shareReviewStatus']),
         'is_original': value['isOriginal'],
         'owner': (0, PublicUserPreviewWithFollow_1.PublicUserPreviewWithFollowToJSON)(value['owner']),
         'eta': value['eta'],
@@ -111,6 +117,8 @@ function GeneratedImagesToJSONTyped(value, ignoreDiscriminator = false) {
         'width': value['width'],
         'height': value['height'],
         'age_estimation': (0, AdminAgeEstimation_1.AdminAgeEstimationToJSON)(value['ageEstimation']),
+        'moderation_charged': value['moderationCharged'],
+        'characters': value['characters'] == null ? undefined : (value['characters'].map(CastMember_1.CastMemberToJSON)),
     };
 }
 //# sourceMappingURL=GeneratedImages.js.map

@@ -19,19 +19,22 @@ exports.NotificationResponseNotificationsInnerFromJSONTyped = NotificationRespon
 exports.NotificationResponseNotificationsInnerToJSON = NotificationResponseNotificationsInnerToJSON;
 exports.NotificationResponseNotificationsInnerToJSONTyped = NotificationResponseNotificationsInnerToJSONTyped;
 const PublicUserPreview_1 = require("./PublicUserPreview");
-const BlacklistCard_1 = require("./BlacklistCard");
-const PostType_1 = require("./PostType");
+const ContentType_1 = require("./ContentType");
 const GalleryTab_1 = require("./GalleryTab");
 const WallPost_1 = require("./WallPost");
 const BlacklistTarget_1 = require("./BlacklistTarget");
 const EventResultType_1 = require("./EventResultType");
-const NotificationType_1 = require("./NotificationType");
 const BadgeModel_1 = require("./BadgeModel");
 const NotificationKindCount_1 = require("./NotificationKindCount");
+const BlacklistCard_1 = require("./BlacklistCard");
+const PostType_1 = require("./PostType");
+const NotificationType_1 = require("./NotificationType");
 /**
  * Check if a given object implements the NotificationResponseNotificationsInner interface.
  */
 function instanceOfNotificationResponseNotificationsInner(value) {
+    if (!('notificationType' in value) || value['notificationType'] === undefined)
+        return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined)
         return false;
     if (!('total' in value) || value['total'] === undefined)
@@ -78,6 +81,12 @@ function instanceOfNotificationResponseNotificationsInner(value) {
         return false;
     if (!('title' in value) || value['title'] === undefined)
         return false;
+    if (!('shareReviewId' in value) || value['shareReviewId'] === undefined)
+        return false;
+    if (!('contentType' in value) || value['contentType'] === undefined)
+        return false;
+    if (!('contentId' in value) || value['contentId'] === undefined)
+        return false;
     return true;
 }
 function NotificationResponseNotificationsInnerFromJSON(json) {
@@ -88,7 +97,7 @@ function NotificationResponseNotificationsInnerFromJSONTyped(json, ignoreDiscrim
         return json;
     }
     return {
-        'notificationType': json['notification_type'] == null ? undefined : (0, NotificationType_1.NotificationTypeFromJSON)(json['notification_type']),
+        'notificationType': (0, NotificationType_1.NotificationTypeFromJSON)(json['notification_type']),
         'createdAt': (new Date(json['created_at'])),
         'total': json['total'],
         'unseen': json['unseen'],
@@ -119,6 +128,11 @@ function NotificationResponseNotificationsInnerFromJSONTyped(json, ignoreDiscrim
         'title': json['title'],
         'body': json['body'] == null ? undefined : json['body'],
         'url': json['url'] == null ? undefined : json['url'],
+        'shareReviewId': json['share_review_id'],
+        'contentType': (0, ContentType_1.ContentTypeFromJSON)(json['content_type']),
+        'contentId': json['content_id'],
+        'mediaUrl': json['media_url'] == null ? undefined : json['media_url'],
+        'postId': json['post_id'] == null ? undefined : json['post_id'],
     };
 }
 function NotificationResponseNotificationsInnerToJSON(json) {
@@ -160,6 +174,11 @@ function NotificationResponseNotificationsInnerToJSONTyped(value, ignoreDiscrimi
         'title': value['title'],
         'body': value['body'],
         'url': value['url'],
+        'share_review_id': value['shareReviewId'],
+        'content_type': (0, ContentType_1.ContentTypeToJSON)(value['contentType']),
+        'content_id': value['contentId'],
+        'media_url': value['mediaUrl'],
+        'post_id': value['postId'],
     };
 }
 //# sourceMappingURL=NotificationResponseNotificationsInner.js.map
