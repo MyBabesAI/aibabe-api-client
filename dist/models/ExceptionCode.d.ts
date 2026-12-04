@@ -275,8 +275,6 @@ export declare const ExceptionCode: {
     readonly PostNotFound: "post_not_found";
     readonly PostNotFoundOrNotAuthorized: "post_not_found_or_not_authorized";
     readonly PostReportContentMissing: "post_report_content_missing";
-    readonly ReportNotFound: "report_not_found";
-    readonly ReportSubjectNotFound: "report_subject_not_found";
     readonly ActorNotFound: "actor_not_found";
     readonly ActorCannotBeDeleted: "actor_cannot_be_deleted";
     readonly PanelNotFound: "panel_not_found";
