@@ -18,10 +18,13 @@ exports.PostPublishResponseFromJSON = PostPublishResponseFromJSON;
 exports.PostPublishResponseFromJSONTyped = PostPublishResponseFromJSONTyped;
 exports.PostPublishResponseToJSON = PostPublishResponseToJSON;
 exports.PostPublishResponseToJSONTyped = PostPublishResponseToJSONTyped;
+const ShareStatus_1 = require("./ShareStatus");
 /**
  * Check if a given object implements the PostPublishResponse interface.
  */
 function instanceOfPostPublishResponse(value) {
+    if (!('status' in value) || value['status'] === undefined)
+        return false;
     if (!('postId' in value) || value['postId'] === undefined)
         return false;
     return true;
@@ -34,6 +37,7 @@ function PostPublishResponseFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'status': (0, ShareStatus_1.ShareStatusFromJSON)(json['status']),
         'postId': json['post_id'],
     };
 }
@@ -45,6 +49,7 @@ function PostPublishResponseToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'status': (0, ShareStatus_1.ShareStatusToJSON)(value['status']),
         'post_id': value['postId'],
     };
 }

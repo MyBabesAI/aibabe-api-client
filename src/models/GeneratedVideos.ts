@@ -20,6 +20,13 @@ import {
     PublicUserPreviewWithFollowToJSON,
     PublicUserPreviewWithFollowToJSONTyped,
 } from './PublicUserPreviewWithFollow';
+import type { ShareReviewStatus } from './ShareReviewStatus';
+import {
+    ShareReviewStatusFromJSON,
+    ShareReviewStatusFromJSONTyped,
+    ShareReviewStatusToJSON,
+    ShareReviewStatusToJSONTyped,
+} from './ShareReviewStatus';
 import type { BlacklistCard } from './BlacklistCard';
 import {
     BlacklistCardFromJSON,
@@ -41,6 +48,13 @@ import {
     PostDetailsToJSON,
     PostDetailsToJSONTyped,
 } from './PostDetails';
+import type { ImageToVideoModel } from './ImageToVideoModel';
+import {
+    ImageToVideoModelFromJSON,
+    ImageToVideoModelFromJSONTyped,
+    ImageToVideoModelToJSON,
+    ImageToVideoModelToJSONTyped,
+} from './ImageToVideoModel';
 import type { VideoGenerationStatus } from './VideoGenerationStatus';
 import {
     VideoGenerationStatusFromJSON,
@@ -97,6 +111,12 @@ export interface GeneratedVideos {
      * @memberof GeneratedVideos
      */
     postDetails?: PostDetails | null;
+    /**
+     * 
+     * @type {ShareReviewStatus}
+     * @memberof GeneratedVideos
+     */
+    shareReviewStatus?: ShareReviewStatus | null;
     /**
      * 
      * @type {boolean}
@@ -157,6 +177,18 @@ export interface GeneratedVideos {
      * @memberof GeneratedVideos
      */
     originalImageUrl: string | null;
+    /**
+     * 
+     * @type {ImageToVideoModel}
+     * @memberof GeneratedVideos
+     */
+    model?: ImageToVideoModel | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof GeneratedVideos
+     */
+    hasRecipe?: boolean;
 }
 
 
@@ -205,6 +237,7 @@ export function GeneratedVideosFromJSONTyped(json: any, ignoreDiscriminator: boo
         'createdAt': (new Date(json['created_at'])),
         'chatbot': ChatbotPreviewFromJSON(json['chatbot']),
         'postDetails': json['post_details'] == null ? undefined : PostDetailsFromJSON(json['post_details']),
+        'shareReviewStatus': json['share_review_status'] == null ? undefined : ShareReviewStatusFromJSON(json['share_review_status']),
         'isOriginal': json['is_original'] == null ? undefined : json['is_original'],
         'owner': json['owner'] == null ? undefined : PublicUserPreviewWithFollowFromJSON(json['owner']),
         'eta': json['eta'],
@@ -215,14 +248,16 @@ export function GeneratedVideosFromJSONTyped(json: any, ignoreDiscriminator: boo
         'height': json['height'] == null ? undefined : json['height'],
         'originalImageId': json['original_image_id'],
         'originalImageUrl': json['original_image_url'],
+        'model': json['model'] == null ? undefined : ImageToVideoModelFromJSON(json['model']),
+        'hasRecipe': json['has_recipe'] == null ? undefined : json['has_recipe'],
     };
 }
 
-  export function GeneratedVideosToJSON(json: any): GeneratedVideos {
-      return GeneratedVideosToJSONTyped(json, false);
-  }
+export function GeneratedVideosToJSON(json: any): GeneratedVideos {
+    return GeneratedVideosToJSONTyped(json, false);
+}
 
-  export function GeneratedVideosToJSONTyped(value?: GeneratedVideos | null, ignoreDiscriminator: boolean = false): any {
+export function GeneratedVideosToJSONTyped(value?: GeneratedVideos | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -236,6 +271,7 @@ export function GeneratedVideosFromJSONTyped(json: any, ignoreDiscriminator: boo
         'created_at': ((value['createdAt']).toISOString()),
         'chatbot': ChatbotPreviewToJSON(value['chatbot']),
         'post_details': PostDetailsToJSON(value['postDetails']),
+        'share_review_status': ShareReviewStatusToJSON(value['shareReviewStatus']),
         'is_original': value['isOriginal'],
         'owner': PublicUserPreviewWithFollowToJSON(value['owner']),
         'eta': value['eta'],
@@ -246,6 +282,8 @@ export function GeneratedVideosFromJSONTyped(json: any, ignoreDiscriminator: boo
         'height': value['height'],
         'original_image_id': value['originalImageId'],
         'original_image_url': value['originalImageUrl'],
+        'model': ImageToVideoModelToJSON(value['model']),
+        'has_recipe': value['hasRecipe'],
     };
 }
 

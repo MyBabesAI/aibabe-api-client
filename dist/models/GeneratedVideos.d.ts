@@ -10,9 +10,11 @@
  * Do not edit the class manually.
  */
 import type { PublicUserPreviewWithFollow } from './PublicUserPreviewWithFollow';
+import type { ShareReviewStatus } from './ShareReviewStatus';
 import type { BlacklistCard } from './BlacklistCard';
 import type { ChatbotPreview } from './ChatbotPreview';
 import type { PostDetails } from './PostDetails';
+import type { ImageToVideoModel } from './ImageToVideoModel';
 import type { VideoGenerationStatus } from './VideoGenerationStatus';
 /**
  *
@@ -62,6 +64,12 @@ export interface GeneratedVideos {
      * @memberof GeneratedVideos
      */
     postDetails?: PostDetails | null;
+    /**
+     *
+     * @type {ShareReviewStatus}
+     * @memberof GeneratedVideos
+     */
+    shareReviewStatus?: ShareReviewStatus | null;
     /**
      *
      * @type {boolean}
@@ -122,6 +130,18 @@ export interface GeneratedVideos {
      * @memberof GeneratedVideos
      */
     originalImageUrl: string | null;
+    /**
+     *
+     * @type {ImageToVideoModel}
+     * @memberof GeneratedVideos
+     */
+    model?: ImageToVideoModel | null;
+    /**
+     *
+     * @type {boolean}
+     * @memberof GeneratedVideos
+     */
+    hasRecipe?: boolean;
 }
 /**
  * @export

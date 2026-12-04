@@ -81,6 +81,9 @@ export interface RateEpisodeStoryCreatorEpisodesEpisodeIdRatingPostRequest {
     episodeId: string;
     storyCreatorRateEpisodeRequest: StoryCreatorRateEpisodeRequest;
 }
+export interface ResetActorToPersonaStoryCreatorActorsActorIdPersonaPostRequest {
+    actorId: string;
+}
 export interface SaveEpisodeStoryCreatorEpisodesEpisodeIdPutRequest {
     episodeId: string;
     storyCreatorSaveEpisodeRequest: StoryCreatorSaveEpisodeRequest;
@@ -274,6 +277,16 @@ export declare class StoryCreatorApi extends runtime.BaseAPI {
      * Rate Episode
      */
     rateEpisodeStoryCreatorEpisodesEpisodeIdRatingPost(requestParameters: RateEpisodeStoryCreatorEpisodesEpisodeIdRatingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryCreatorEpisodeResponse>;
+    /**
+     * **Puts the creator\'s persona back on the story\'s user actor: display name, avatar and image tags. The voice stays. 404 persona_not_found without a persona, 400 for any other role.**
+     * Reset the user actor to the creator\'s persona
+     */
+    resetActorToPersonaStoryCreatorActorsActorIdPersonaPostRaw(requestParameters: ResetActorToPersonaStoryCreatorActorsActorIdPersonaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryCreatorActorResponse>>;
+    /**
+     * **Puts the creator\'s persona back on the story\'s user actor: display name, avatar and image tags. The voice stays. 404 persona_not_found without a persona, 400 for any other role.**
+     * Reset the user actor to the creator\'s persona
+     */
+    resetActorToPersonaStoryCreatorActorsActorIdPersonaPost(requestParameters: ResetActorToPersonaStoryCreatorActorsActorIdPersonaPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryCreatorActorResponse>;
     /**
      * Save Episode
      */

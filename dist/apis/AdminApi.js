@@ -218,6 +218,32 @@ class AdminApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * Publish a held share as its owner\'s post and tell them.
+     * Allow Share
+     */
+    async allowShareAdminShareReviewReviewIdAllowPostRaw(requestParameters, initOverrides) {
+        if (requestParameters['reviewId'] == null) {
+            throw new runtime.RequiredError('reviewId', 'Required parameter "reviewId" was null or undefined when calling allowShareAdminShareReviewReviewIdAllowPost().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/admin/share-review/{review_id}/allow`.replace(`{${"review_id"}}`, encodeURIComponent(String(requestParameters['reviewId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AdminShareReviewDecisionFromJSON)(jsonValue));
+    }
+    /**
+     * Publish a held share as its owner\'s post and tell them.
+     * Allow Share
+     */
+    async allowShareAdminShareReviewReviewIdAllowPost(requestParameters, initOverrides) {
+        const response = await this.allowShareAdminShareReviewReviewIdAllowPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * Blacklist Content
      */
     async blacklistContentAdminBlacklistContentTypeContentIdPatchRaw(requestParameters, initOverrides) {
@@ -423,6 +449,32 @@ class AdminApi extends runtime.BaseAPI {
      */
     async deleteAnnouncementAdminAnnouncementsAnnouncementIdDelete(requestParameters, initOverrides) {
         await this.deleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRaw(requestParameters, initOverrides);
+    }
+    /**
+     * Refuse a held share for good and tell its owner.
+     * Disallow Share
+     */
+    async disallowShareAdminShareReviewReviewIdDisallowPostRaw(requestParameters, initOverrides) {
+        if (requestParameters['reviewId'] == null) {
+            throw new runtime.RequiredError('reviewId', 'Required parameter "reviewId" was null or undefined when calling disallowShareAdminShareReviewReviewIdDisallowPost().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/admin/share-review/{review_id}/disallow`.replace(`{${"review_id"}}`, encodeURIComponent(String(requestParameters['reviewId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AdminShareReviewDecisionFromJSON)(jsonValue));
+    }
+    /**
+     * Refuse a held share for good and tell its owner.
+     * Disallow Share
+     */
+    async disallowShareAdminShareReviewReviewIdDisallowPost(requestParameters, initOverrides) {
+        const response = await this.disallowShareAdminShareReviewReviewIdDisallowPostRaw(requestParameters, initOverrides);
+        return await response.value();
     }
     /**
      * Downscale
@@ -689,6 +741,44 @@ class AdminApi extends runtime.BaseAPI {
      */
     async getQualityControlImagesAdminImageQualityControlPost(requestParameters, initOverrides) {
         const response = await this.getQualityControlImagesAdminImageQualityControlPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * Held shares of one status, the longest-waiting first.
+     * Get Share Reviews
+     */
+    async getShareReviewsAdminShareReviewGetRaw(requestParameters, initOverrides) {
+        const queryParameters = {};
+        if (requestParameters['status'] != null) {
+            queryParameters['status'] = requestParameters['status'];
+        }
+        if (requestParameters['contentType'] != null) {
+            queryParameters['content_type'] = requestParameters['contentType'];
+        }
+        if (requestParameters['userId'] != null) {
+            queryParameters['user_id'] = requestParameters['userId'];
+        }
+        if (requestParameters['paginationToken'] != null) {
+            queryParameters['pagination_token'] = requestParameters['paginationToken'];
+        }
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/admin/share-review`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AdminShareReviewsResponseFromJSON)(jsonValue));
+    }
+    /**
+     * Held shares of one status, the longest-waiting first.
+     * Get Share Reviews
+     */
+    async getShareReviewsAdminShareReviewGet(requestParameters = {}, initOverrides) {
+        const response = await this.getShareReviewsAdminShareReviewGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
