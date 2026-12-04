@@ -409,7 +409,10 @@ export const ExceptionCode = {
     ConversationPersonaNameOverused: 'conversation_persona_name_overused',
     ConversationNameTaken: 'conversation_name_taken',
     ConversationNameRequired: 'conversation_name_required',
-    BillingReconciliationInProgress: 'billing_reconciliation_in_progress'
+    BillingReconciliationInProgress: 'billing_reconciliation_in_progress',
+    LunaNotEnabled: 'luna_not_enabled',
+    LunaUnavailable: 'luna_unavailable',
+    LunaThreadNotFound: 'luna_thread_not_found'
 } as const;
 export type ExceptionCode = typeof ExceptionCode[keyof typeof ExceptionCode];
 

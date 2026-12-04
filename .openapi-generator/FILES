@@ -17,6 +17,7 @@ src/apis/GalleryApi.ts
 src/apis/HeartbeatApi.ts
 src/apis/ImageApi.ts
 src/apis/LeaderboardsApi.ts
+src/apis/LunaApi.ts
 src/apis/NotificationApi.ts
 src/apis/PostApi.ts
 src/apis/PromotionApi.ts
@@ -345,6 +346,11 @@ src/models/LiveRoleplaySeedMessage.ts
 src/models/LiveRoleplaySessionResponse.ts
 src/models/LoraLevel.ts
 src/models/LoraName.ts
+src/models/LunaMessageView.ts
+src/models/LunaRole.ts
+src/models/LunaThreadDetailResponse.ts
+src/models/LunaThreadListResponse.ts
+src/models/LunaThreadResponse.ts
 src/models/MarketingCampaignName.ts
 src/models/MediaOrigin.ts
 src/models/MemoracekType.ts
@@ -444,6 +450,8 @@ src/models/PostInstancesDBVastAiListResponse.ts
 src/models/PostLiveRoleplayRequest.ts
 src/models/PostLiveRoleplayResponse.ts
 src/models/PostLogin.ts
+src/models/PostLunaMessageRequest.ts
+src/models/PostLunaMessageResponse.ts
 src/models/PostMigrateStyleRequest.ts
 src/models/PostMigrateStyleResponse.ts
 src/models/PostPasswordReset.ts

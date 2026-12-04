@@ -21,6 +21,7 @@ export declare const TokenTransactionReason: {
     readonly VoiceGeneration: "voice_generation";
     readonly VideoGeneration: "video_generation";
     readonly StoryChat: "story_chat";
+    readonly LunaMessage: "luna_message";
     readonly GameAdventure: "game_adventure";
     readonly GameAdventureEpisodePurchase: "game_adventure_episode_purchase";
     readonly StoryEpisodePurchase: "story_episode_purchase";

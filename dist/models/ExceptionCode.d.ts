@@ -406,6 +406,9 @@ export declare const ExceptionCode: {
     readonly ConversationNameTaken: "conversation_name_taken";
     readonly ConversationNameRequired: "conversation_name_required";
     readonly BillingReconciliationInProgress: "billing_reconciliation_in_progress";
+    readonly LunaNotEnabled: "luna_not_enabled";
+    readonly LunaUnavailable: "luna_unavailable";
+    readonly LunaThreadNotFound: "luna_thread_not_found";
 };
 export type ExceptionCode = typeof ExceptionCode[keyof typeof ExceptionCode];
 export declare function instanceOfExceptionCode(value: any): boolean;

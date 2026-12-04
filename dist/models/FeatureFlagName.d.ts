@@ -20,6 +20,7 @@ export declare const FeatureFlagName: {
     readonly Rapyd: "RAPYD";
     readonly ChatTester: "CHAT_TESTER";
     readonly MimoDefaultChat: "MIMO_DEFAULT_CHAT";
+    readonly Luna: "LUNA";
 };
 export type FeatureFlagName = typeof FeatureFlagName[keyof typeof FeatureFlagName];
 export declare function instanceOfFeatureFlagName(value: any): boolean;

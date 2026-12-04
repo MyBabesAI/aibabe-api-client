@@ -12,6 +12,7 @@ export * from './GalleryApi';
 export * from './HeartbeatApi';
 export * from './ImageApi';
 export * from './LeaderboardsApi';
+export * from './LunaApi';
 export * from './NotificationApi';
 export * from './PostApi';
 export * from './PromotionApi';

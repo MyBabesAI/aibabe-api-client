@@ -25,6 +25,7 @@ export const TokenTransactionReason = {
     VoiceGeneration: 'voice_generation',
     VideoGeneration: 'video_generation',
     StoryChat: 'story_chat',
+    LunaMessage: 'luna_message',
     GameAdventure: 'game_adventure',
     GameAdventureEpisodePurchase: 'game_adventure_episode_purchase',
     StoryEpisodePurchase: 'story_episode_purchase',

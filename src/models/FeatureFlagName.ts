@@ -23,7 +23,8 @@ export const FeatureFlagName = {
     Qwen3: 'QWEN3',
     Rapyd: 'RAPYD',
     ChatTester: 'CHAT_TESTER',
-    MimoDefaultChat: 'MIMO_DEFAULT_CHAT'
+    MimoDefaultChat: 'MIMO_DEFAULT_CHAT',
+    Luna: 'LUNA'
 } as const;
 export type FeatureFlagName = typeof FeatureFlagName[keyof typeof FeatureFlagName];
 
