@@ -218,32 +218,6 @@ class AdminApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * **A report starts this check on its own; this is for the pictures it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported picture now
-     */
-    async ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRaw(requestParameters, initOverrides) {
-        if (requestParameters['pictureId'] == null) {
-            throw new runtime.RequiredError('pictureId', 'Required parameter "pictureId" was null or undefined when calling ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPost().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        const response = await this.request({
-            path: `/admin/reports/age-check/picture/{picture_id}`.replace(`{${"picture_id"}}`, encodeURIComponent(String(requestParameters['pictureId']))),
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AdminAgeEstimationFromJSON)(jsonValue));
-    }
-    /**
-     * **A report starts this check on its own; this is for the pictures it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported picture now
-     */
-    async ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPost(requestParameters, initOverrides) {
-        const response = await this.ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
      * Publish a held share as its owner\'s post and tell them.
      * Allow Share
      */
@@ -770,27 +744,6 @@ class AdminApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * How much is waiting for review and how the last week went
-     */
-    async getReportOverviewAdminReportsOverviewGetRaw(initOverrides) {
-        const queryParameters = {};
-        const headerParameters = {};
-        const response = await this.request({
-            path: `/admin/reports/overview`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ReportOverviewFromJSON)(jsonValue));
-    }
-    /**
-     * How much is waiting for review and how the last week went
-     */
-    async getReportOverviewAdminReportsOverviewGet(initOverrides) {
-        const response = await this.getReportOverviewAdminReportsOverviewGetRaw(initOverrides);
-        return await response.value();
-    }
-    /**
      * Held shares of one status, the longest-waiting first.
      * Get Share Reviews
      */
@@ -1142,59 +1095,6 @@ class AdminApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * **Editors and admins. A case is the reports of one item (content or profile) that wait, or were resolved, together.**
-     * What users reported, one case per reported item
-     */
-    async listReportCasesAdminReportsGetRaw(requestParameters, initOverrides) {
-        const queryParameters = {};
-        if (requestParameters['status'] != null) {
-            queryParameters['status'] = requestParameters['status'];
-        }
-        if (requestParameters['sort'] != null) {
-            queryParameters['sort'] = requestParameters['sort'];
-        }
-        if (requestParameters['subjectType'] != null) {
-            queryParameters['subject_type'] = requestParameters['subjectType'];
-        }
-        if (requestParameters['reason'] != null) {
-            queryParameters['reason'] = requestParameters['reason'];
-        }
-        if (requestParameters['resolution'] != null) {
-            queryParameters['resolution'] = requestParameters['resolution'];
-        }
-        if (requestParameters['reportedFrom'] != null) {
-            queryParameters['reported_from'] = requestParameters['reportedFrom'].toISOString();
-        }
-        if (requestParameters['reportedTo'] != null) {
-            queryParameters['reported_to'] = requestParameters['reportedTo'].toISOString();
-        }
-        if (requestParameters['reporter'] != null) {
-            queryParameters['reporter'] = requestParameters['reporter'];
-        }
-        if (requestParameters['limit'] != null) {
-            queryParameters['limit'] = requestParameters['limit'];
-        }
-        if (requestParameters['offset'] != null) {
-            queryParameters['offset'] = requestParameters['offset'];
-        }
-        const headerParameters = {};
-        const response = await this.request({
-            path: `/admin/reports`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ReportCasesResponseFromJSON)(jsonValue));
-    }
-    /**
-     * **Editors and admins. A case is the reports of one item (content or profile) that wait, or were resolved, together.**
-     * What users reported, one case per reported item
-     */
-    async listReportCasesAdminReportsGet(requestParameters = {}, initOverrides) {
-        const response = await this.listReportCasesAdminReportsGetRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
      * Support flags a paid transaction as refunded after returning the money at the processor. Idempotent; only sets `transaction.refunded`, the status stays paid and tokens/subscription are handled separately.
      * Mark Transaction Refunded
      */
@@ -1311,32 +1211,6 @@ class AdminApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Put a resolved case back in the queue
-     */
-    async reopenReportCaseAdminReportsReopenPostRaw(requestParameters, initOverrides) {
-        if (requestParameters['reportReopenRequest'] == null) {
-            throw new runtime.RequiredError('reportReopenRequest', 'Required parameter "reportReopenRequest" was null or undefined when calling reopenReportCaseAdminReportsReopenPost().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        headerParameters['Content-Type'] = 'application/json';
-        const response = await this.request({
-            path: `/admin/reports/reopen`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: (0, index_1.ReportReopenRequestToJSON)(requestParameters['reportReopenRequest']),
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ReportResolveResponseFromJSON)(jsonValue));
-    }
-    /**
-     * Put a resolved case back in the queue
-     */
-    async reopenReportCaseAdminReportsReopenPost(requestParameters, initOverrides) {
-        const response = await this.reopenReportCaseAdminReportsReopenPostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
      * Reset User Claimables
      */
     async resetUserClaimablesAdminUserResetClaimablesPostRaw(initOverrides) {
@@ -1360,34 +1234,6 @@ class AdminApi extends runtime.BaseAPI {
      */
     async resetUserClaimablesAdminUserResetClaimablesPost(initOverrides) {
         const response = await this.resetUserClaimablesAdminUserResetClaimablesPostRaw(initOverrides);
-        return await response.value();
-    }
-    /**
-     * **Answers every open report of the item at once. Blacklisting goes through the blacklist itself (card, notification, cascade).**
-     * Blacklist a reported item or ignore its reports
-     */
-    async resolveReportCaseAdminReportsResolvePostRaw(requestParameters, initOverrides) {
-        if (requestParameters['reportResolveRequest'] == null) {
-            throw new runtime.RequiredError('reportResolveRequest', 'Required parameter "reportResolveRequest" was null or undefined when calling resolveReportCaseAdminReportsResolvePost().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        headerParameters['Content-Type'] = 'application/json';
-        const response = await this.request({
-            path: `/admin/reports/resolve`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: (0, index_1.ReportResolveRequestToJSON)(requestParameters['reportResolveRequest']),
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ReportResolveResponseFromJSON)(jsonValue));
-    }
-    /**
-     * **Answers every open report of the item at once. Blacklisting goes through the blacklist itself (card, notification, cascade).**
-     * Blacklist a reported item or ignore its reports
-     */
-    async resolveReportCaseAdminReportsResolvePost(requestParameters, initOverrides) {
-        const response = await this.resolveReportCaseAdminReportsResolvePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**

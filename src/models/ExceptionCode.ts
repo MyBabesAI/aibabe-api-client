@@ -279,8 +279,6 @@ export const ExceptionCode = {
     PostNotFound: 'post_not_found',
     PostNotFoundOrNotAuthorized: 'post_not_found_or_not_authorized',
     PostReportContentMissing: 'post_report_content_missing',
-    ReportNotFound: 'report_not_found',
-    ReportSubjectNotFound: 'report_subject_not_found',
     ActorNotFound: 'actor_not_found',
     ActorCannotBeDeleted: 'actor_cannot_be_deleted',
     PanelNotFound: 'panel_not_found',
