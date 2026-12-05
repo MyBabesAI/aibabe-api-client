@@ -43,6 +43,7 @@ function PlanResultItemViewFromJSONTyped(json, ignoreDiscriminator) {
         'status': json['status'],
         'width': json['width'] == null ? undefined : json['width'],
         'height': json['height'] == null ? undefined : json['height'],
+        'poster': json['poster'] == null ? undefined : json['poster'],
     };
 }
 function PlanResultItemViewToJSON(json) {
@@ -58,6 +59,7 @@ function PlanResultItemViewToJSONTyped(value, ignoreDiscriminator = false) {
         'status': value['status'],
         'width': value['width'],
         'height': value['height'],
+        'poster': value['poster'],
     };
 }
 //# sourceMappingURL=PlanResultItemView.js.map

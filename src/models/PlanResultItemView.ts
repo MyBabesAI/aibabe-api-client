@@ -49,6 +49,12 @@ export interface PlanResultItemView {
      * @memberof PlanResultItemView
      */
     height?: number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof PlanResultItemView
+     */
+    poster?: string | null;
 }
 
 /**
@@ -76,6 +82,7 @@ export function PlanResultItemViewFromJSONTyped(json: any, ignoreDiscriminator: 
         'status': json['status'],
         'width': json['width'] == null ? undefined : json['width'],
         'height': json['height'] == null ? undefined : json['height'],
+        'poster': json['poster'] == null ? undefined : json['poster'],
     };
 }
 
@@ -95,6 +102,7 @@ export function PlanResultItemViewToJSONTyped(value?: PlanResultItemView | null,
         'status': value['status'],
         'width': value['width'],
         'height': value['height'],
+        'poster': value['poster'],
     };
 }
 

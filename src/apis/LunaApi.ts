@@ -16,6 +16,7 @@
 import * as runtime from '../runtime';
 import type {
   HTTPValidationError,
+  LunaPlanSourceView,
   LunaPlanView,
   LunaQuoteResponse,
   LunaThreadDetailResponse,
@@ -29,6 +30,8 @@ import type {
 import {
     HTTPValidationErrorFromJSON,
     HTTPValidationErrorToJSON,
+    LunaPlanSourceViewFromJSON,
+    LunaPlanSourceViewToJSON,
     LunaPlanViewFromJSON,
     LunaPlanViewToJSON,
     LunaQuoteResponseFromJSON,
@@ -55,6 +58,10 @@ export interface DeleteThreadLunaThreadsThreadIdDeleteRequest {
 
 export interface GetThreadLunaThreadsThreadIdGetRequest {
     threadId: string;
+}
+
+export interface PlanSourceLunaPlansPlanIdSourceGetRequest {
+    planId: string;
 }
 
 export interface PlanStartedLunaPlansPlanIdStartedPostRequest {
@@ -196,6 +203,41 @@ export class LunaApi extends runtime.BaseAPI {
      */
     async listThreadsLunaThreadsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaThreadListResponse> {
         const response = await this.listThreadsLunaThreadsGetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * **For the card of a plan that starts from something the member already has (a clip from a picture, a longer clip, fixing a part of a picture): that picture or clip, with a link to show it. 404 when the plan starts from nothing or the picture or clip is not the member\'s own finished one**
+     * The picture or clip one of Luna\'s plans starts from
+     */
+    async planSourceLunaPlansPlanIdSourceGetRaw(requestParameters: PlanSourceLunaPlansPlanIdSourceGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LunaPlanSourceView>> {
+        if (requestParameters['planId'] == null) {
+            throw new runtime.RequiredError(
+                'planId',
+                'Required parameter "planId" was null or undefined when calling planSourceLunaPlansPlanIdSourceGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/luna/plans/{plan_id}/source`.replace(`{${"plan_id"}}`, encodeURIComponent(String(requestParameters['planId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LunaPlanSourceViewFromJSON(jsonValue));
+    }
+
+    /**
+     * **For the card of a plan that starts from something the member already has (a clip from a picture, a longer clip, fixing a part of a picture): that picture or clip, with a link to show it. 404 when the plan starts from nothing or the picture or clip is not the member\'s own finished one**
+     * The picture or clip one of Luna\'s plans starts from
+     */
+    async planSourceLunaPlansPlanIdSourceGet(requestParameters: PlanSourceLunaPlansPlanIdSourceGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaPlanSourceView> {
+        const response = await this.planSourceLunaPlansPlanIdSourceGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

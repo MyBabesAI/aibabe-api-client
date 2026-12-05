@@ -45,6 +45,12 @@ export interface PlanResultItemView {
      * @memberof PlanResultItemView
      */
     height?: number | null;
+    /**
+     *
+     * @type {string}
+     * @memberof PlanResultItemView
+     */
+    poster?: string | null;
 }
 /**
  * Check if a given object implements the PlanResultItemView interface.

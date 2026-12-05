@@ -347,6 +347,7 @@ src/models/LiveRoleplaySessionResponse.ts
 src/models/LoraLevel.ts
 src/models/LoraName.ts
 src/models/LunaMessageView.ts
+src/models/LunaPlanSourceView.ts
 src/models/LunaPlanStatus.ts
 src/models/LunaPlanView.ts
 src/models/LunaQuoteResponse.ts
@@ -407,6 +408,7 @@ src/models/PlanLineView.ts
 src/models/PlanReferenceCapsValue.ts
 src/models/PlanResultItemView.ts
 src/models/PlanResultView.ts
+src/models/PlanSourceKind.ts
 src/models/PostAcceptOfferRequest.ts
 src/models/PostAcceptOfferResponse.ts
 src/models/PostAdvancedCharacterBuilderSuggestionPayload.ts

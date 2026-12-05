@@ -149,6 +149,32 @@ class LunaApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * **For the card of a plan that starts from something the member already has (a clip from a picture, a longer clip, fixing a part of a picture): that picture or clip, with a link to show it. 404 when the plan starts from nothing or the picture or clip is not the member\'s own finished one**
+     * The picture or clip one of Luna\'s plans starts from
+     */
+    async planSourceLunaPlansPlanIdSourceGetRaw(requestParameters, initOverrides) {
+        if (requestParameters['planId'] == null) {
+            throw new runtime.RequiredError('planId', 'Required parameter "planId" was null or undefined when calling planSourceLunaPlansPlanIdSourceGet().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/luna/plans/{plan_id}/source`.replace(`{${"plan_id"}}`, encodeURIComponent(String(requestParameters['planId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LunaPlanSourceViewFromJSON)(jsonValue));
+    }
+    /**
+     * **For the card of a plan that starts from something the member already has (a clip from a picture, a longer clip, fixing a part of a picture): that picture or clip, with a link to show it. 404 when the plan starts from nothing or the picture or clip is not the member\'s own finished one**
+     * The picture or clip one of Luna\'s plans starts from
+     */
+    async planSourceLunaPlansPlanIdSourceGet(requestParameters, initOverrides) {
+        const response = await this.planSourceLunaPlansPlanIdSourceGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * **Called by the frontend right after it sent a confirmed plan to the generator (for a picture, `POST /imagen/generate/...`), with the `request_id` it used. The plan becomes `making`; from then on the thread returns the plan with `result`: what the generation produced so far, and `made` or `not_made` once it has ended. A plan that is not waiting any more is returned unchanged**
      * Tell Luna a plan was handed to its generator
      */

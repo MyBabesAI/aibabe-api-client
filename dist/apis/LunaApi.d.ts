@@ -10,12 +10,15 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { LunaPlanView, LunaQuoteResponse, LunaThreadDetailResponse, LunaThreadListResponse, LunaThreadResponse, PostLunaMessageRequest, PostLunaMessageResponse, PostLunaPlanStartedRequest, PostLunaQuoteRequest } from '../models/index';
+import type { LunaPlanSourceView, LunaPlanView, LunaQuoteResponse, LunaThreadDetailResponse, LunaThreadListResponse, LunaThreadResponse, PostLunaMessageRequest, PostLunaMessageResponse, PostLunaPlanStartedRequest, PostLunaQuoteRequest } from '../models/index';
 export interface DeleteThreadLunaThreadsThreadIdDeleteRequest {
     threadId: string;
 }
 export interface GetThreadLunaThreadsThreadIdGetRequest {
     threadId: string;
+}
+export interface PlanSourceLunaPlansPlanIdSourceGetRequest {
+    planId: string;
 }
 export interface PlanStartedLunaPlansPlanIdStartedPostRequest {
     planId: string;
@@ -70,6 +73,16 @@ export declare class LunaApi extends runtime.BaseAPI {
      * The member\'s conversations with Luna
      */
     listThreadsLunaThreadsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaThreadListResponse>;
+    /**
+     * **For the card of a plan that starts from something the member already has (a clip from a picture, a longer clip, fixing a part of a picture): that picture or clip, with a link to show it. 404 when the plan starts from nothing or the picture or clip is not the member\'s own finished one**
+     * The picture or clip one of Luna\'s plans starts from
+     */
+    planSourceLunaPlansPlanIdSourceGetRaw(requestParameters: PlanSourceLunaPlansPlanIdSourceGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LunaPlanSourceView>>;
+    /**
+     * **For the card of a plan that starts from something the member already has (a clip from a picture, a longer clip, fixing a part of a picture): that picture or clip, with a link to show it. 404 when the plan starts from nothing or the picture or clip is not the member\'s own finished one**
+     * The picture or clip one of Luna\'s plans starts from
+     */
+    planSourceLunaPlansPlanIdSourceGet(requestParameters: PlanSourceLunaPlansPlanIdSourceGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaPlanSourceView>;
     /**
      * **Called by the frontend right after it sent a confirmed plan to the generator (for a picture, `POST /imagen/generate/...`), with the `request_id` it used. The plan becomes `making`; from then on the thread returns the plan with `result`: what the generation produced so far, and `made` or `not_made` once it has ended. A plan that is not waiting any more is returned unchanged**
      * Tell Luna a plan was handed to its generator
