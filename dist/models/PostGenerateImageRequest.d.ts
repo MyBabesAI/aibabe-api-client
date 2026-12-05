@@ -56,6 +56,12 @@ export interface PostGenerateImageRequest {
     loras?: Array<LoraName> | null;
     /**
      *
+     * @type {boolean}
+     * @memberof PostGenerateImageRequest
+     */
+    enhancePrompt?: boolean;
+    /**
+     *
      * @type {ImageAspectRatio}
      * @memberof PostGenerateImageRequest
      */

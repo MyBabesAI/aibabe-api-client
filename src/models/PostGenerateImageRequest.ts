@@ -79,6 +79,12 @@ export interface PostGenerateImageRequest {
     loras?: Array<LoraName> | null;
     /**
      * 
+     * @type {boolean}
+     * @memberof PostGenerateImageRequest
+     */
+    enhancePrompt?: boolean;
+    /**
+     * 
      * @type {ImageAspectRatio}
      * @memberof PostGenerateImageRequest
      */
@@ -126,6 +132,7 @@ export function PostGenerateImageRequestFromJSONTyped(json: any, ignoreDiscrimin
         'requestId': json['request_id'],
         'numberOfImages': json['number_of_images'],
         'loras': json['loras'] == null ? undefined : ((json['loras'] as Array<any>).map(LoraNameFromJSON)),
+        'enhancePrompt': json['enhance_prompt'] == null ? undefined : json['enhance_prompt'],
         'aspectRatio': json['aspect_ratio'] == null ? undefined : ImageAspectRatioFromJSON(json['aspect_ratio']),
         'originalImageId': json['original_image_id'] == null ? undefined : json['original_image_id'],
         'loraLevels': json['lora_levels'] == null ? undefined : (mapValues(json['lora_levels'], LoraLevelFromJSON)),
@@ -149,6 +156,7 @@ export function PostGenerateImageRequestToJSONTyped(value?: PostGenerateImageReq
         'request_id': value['requestId'],
         'number_of_images': value['numberOfImages'],
         'loras': value['loras'] == null ? undefined : ((value['loras'] as Array<any>).map(LoraNameToJSON)),
+        'enhance_prompt': value['enhancePrompt'],
         'aspect_ratio': ImageAspectRatioToJSON(value['aspectRatio']),
         'original_image_id': value['originalImageId'],
         'lora_levels': value['loraLevels'] == null ? undefined : (mapValues(value['loraLevels'], LoraLevelToJSON)),
