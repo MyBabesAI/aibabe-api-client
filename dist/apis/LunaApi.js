@@ -149,6 +149,37 @@ class LunaApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * **Called by the frontend right after it sent a confirmed plan to the generator (for a picture, `POST /imagen/generate/...`), with the `request_id` it used. The plan becomes `making`; from then on the thread returns the plan with `result`: what the generation produced so far, and `made` or `not_made` once it has ended. A plan that is not waiting any more is returned unchanged**
+     * Tell Luna a plan was handed to its generator
+     */
+    async planStartedLunaPlansPlanIdStartedPostRaw(requestParameters, initOverrides) {
+        if (requestParameters['planId'] == null) {
+            throw new runtime.RequiredError('planId', 'Required parameter "planId" was null or undefined when calling planStartedLunaPlansPlanIdStartedPost().');
+        }
+        if (requestParameters['postLunaPlanStartedRequest'] == null) {
+            throw new runtime.RequiredError('postLunaPlanStartedRequest', 'Required parameter "postLunaPlanStartedRequest" was null or undefined when calling planStartedLunaPlansPlanIdStartedPost().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        const response = await this.request({
+            path: `/luna/plans/{plan_id}/started`.replace(`{${"plan_id"}}`, encodeURIComponent(String(requestParameters['planId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.PostLunaPlanStartedRequestToJSON)(requestParameters['postLunaPlanStartedRequest']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LunaPlanViewFromJSON)(jsonValue));
+    }
+    /**
+     * **Called by the frontend right after it sent a confirmed plan to the generator (for a picture, `POST /imagen/generate/...`), with the `request_id` it used. The plan becomes `making`; from then on the thread returns the plan with `result`: what the generation produced so far, and `made` or `not_made` once it has ended. A plan that is not waiting any more is returned unchanged**
+     * Tell Luna a plan was handed to its generator
+     */
+    async planStartedLunaPlansPlanIdStartedPost(requestParameters, initOverrides) {
+        const response = await this.planStartedLunaPlansPlanIdStartedPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * **Called when the member presses «Make it», before the plan is sent to its generator: the plan\'s price for this member right now and any reason it cannot be made (`refusals`). `price_changed` is true when the price differs from the one the card showed. Makes nothing and spends nothing**
      * Price and check one of Luna\'s plans again
      */

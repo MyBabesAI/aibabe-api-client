@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { RefusalView } from './RefusalView';
+import type { PlanResultView } from './PlanResultView';
 import type { LunaPlanStatus } from './LunaPlanStatus';
 import type { PlanLineView } from './PlanLineView';
 /**
@@ -86,6 +87,12 @@ export interface LunaPlanView {
      * @memberof LunaPlanView
      */
     refusals: Array<RefusalView>;
+    /**
+     *
+     * @type {PlanResultView}
+     * @memberof LunaPlanView
+     */
+    result?: PlanResultView | null;
 }
 /**
  * Check if a given object implements the LunaPlanView interface.

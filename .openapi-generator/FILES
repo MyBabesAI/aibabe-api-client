@@ -405,6 +405,8 @@ src/models/PersonaAppearance.ts
 src/models/PingRequest.ts
 src/models/PlanLineView.ts
 src/models/PlanReferenceCapsValue.ts
+src/models/PlanResultItemView.ts
+src/models/PlanResultView.ts
 src/models/PostAcceptOfferRequest.ts
 src/models/PostAcceptOfferResponse.ts
 src/models/PostAdvancedCharacterBuilderSuggestionPayload.ts
@@ -457,6 +459,7 @@ src/models/PostLiveRoleplayResponse.ts
 src/models/PostLogin.ts
 src/models/PostLunaMessageRequest.ts
 src/models/PostLunaMessageResponse.ts
+src/models/PostLunaPlanStartedRequest.ts
 src/models/PostLunaQuoteRequest.ts
 src/models/PostMigrateStyleRequest.ts
 src/models/PostMigrateStyleResponse.ts

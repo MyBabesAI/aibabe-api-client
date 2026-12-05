@@ -16,17 +16,21 @@
 import * as runtime from '../runtime';
 import type {
   HTTPValidationError,
+  LunaPlanView,
   LunaQuoteResponse,
   LunaThreadDetailResponse,
   LunaThreadListResponse,
   LunaThreadResponse,
   PostLunaMessageRequest,
   PostLunaMessageResponse,
+  PostLunaPlanStartedRequest,
   PostLunaQuoteRequest,
 } from '../models/index';
 import {
     HTTPValidationErrorFromJSON,
     HTTPValidationErrorToJSON,
+    LunaPlanViewFromJSON,
+    LunaPlanViewToJSON,
     LunaQuoteResponseFromJSON,
     LunaQuoteResponseToJSON,
     LunaThreadDetailResponseFromJSON,
@@ -39,6 +43,8 @@ import {
     PostLunaMessageRequestToJSON,
     PostLunaMessageResponseFromJSON,
     PostLunaMessageResponseToJSON,
+    PostLunaPlanStartedRequestFromJSON,
+    PostLunaPlanStartedRequestToJSON,
     PostLunaQuoteRequestFromJSON,
     PostLunaQuoteRequestToJSON,
 } from '../models/index';
@@ -49,6 +55,11 @@ export interface DeleteThreadLunaThreadsThreadIdDeleteRequest {
 
 export interface GetThreadLunaThreadsThreadIdGetRequest {
     threadId: string;
+}
+
+export interface PlanStartedLunaPlansPlanIdStartedPostRequest {
+    planId: string;
+    postLunaPlanStartedRequest: PostLunaPlanStartedRequest;
 }
 
 export interface QuoteLunaQuotePostRequest {
@@ -185,6 +196,51 @@ export class LunaApi extends runtime.BaseAPI {
      */
     async listThreadsLunaThreadsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaThreadListResponse> {
         const response = await this.listThreadsLunaThreadsGetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * **Called by the frontend right after it sent a confirmed plan to the generator (for a picture, `POST /imagen/generate/...`), with the `request_id` it used. The plan becomes `making`; from then on the thread returns the plan with `result`: what the generation produced so far, and `made` or `not_made` once it has ended. A plan that is not waiting any more is returned unchanged**
+     * Tell Luna a plan was handed to its generator
+     */
+    async planStartedLunaPlansPlanIdStartedPostRaw(requestParameters: PlanStartedLunaPlansPlanIdStartedPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LunaPlanView>> {
+        if (requestParameters['planId'] == null) {
+            throw new runtime.RequiredError(
+                'planId',
+                'Required parameter "planId" was null or undefined when calling planStartedLunaPlansPlanIdStartedPost().'
+            );
+        }
+
+        if (requestParameters['postLunaPlanStartedRequest'] == null) {
+            throw new runtime.RequiredError(
+                'postLunaPlanStartedRequest',
+                'Required parameter "postLunaPlanStartedRequest" was null or undefined when calling planStartedLunaPlansPlanIdStartedPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/luna/plans/{plan_id}/started`.replace(`{${"plan_id"}}`, encodeURIComponent(String(requestParameters['planId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PostLunaPlanStartedRequestToJSON(requestParameters['postLunaPlanStartedRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LunaPlanViewFromJSON(jsonValue));
+    }
+
+    /**
+     * **Called by the frontend right after it sent a confirmed plan to the generator (for a picture, `POST /imagen/generate/...`), with the `request_id` it used. The plan becomes `making`; from then on the thread returns the plan with `result`: what the generation produced so far, and `made` or `not_made` once it has ended. A plan that is not waiting any more is returned unchanged**
+     * Tell Luna a plan was handed to its generator
+     */
+    async planStartedLunaPlansPlanIdStartedPost(requestParameters: PlanStartedLunaPlansPlanIdStartedPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaPlanView> {
+        const response = await this.planStartedLunaPlansPlanIdStartedPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

@@ -19,6 +19,7 @@ exports.LunaPlanViewFromJSONTyped = LunaPlanViewFromJSONTyped;
 exports.LunaPlanViewToJSON = LunaPlanViewToJSON;
 exports.LunaPlanViewToJSONTyped = LunaPlanViewToJSONTyped;
 const RefusalView_1 = require("./RefusalView");
+const PlanResultView_1 = require("./PlanResultView");
 const LunaPlanStatus_1 = require("./LunaPlanStatus");
 const PlanLineView_1 = require("./PlanLineView");
 /**
@@ -66,6 +67,7 @@ function LunaPlanViewFromJSONTyped(json, ignoreDiscriminator) {
         'originalTokens': json['original_tokens'],
         'quotedAt': (new Date(json['quoted_at'])),
         'refusals': (json['refusals'].map(RefusalView_1.RefusalViewFromJSON)),
+        'result': json['result'] == null ? undefined : (0, PlanResultView_1.PlanResultViewFromJSON)(json['result']),
     };
 }
 function LunaPlanViewToJSON(json) {
@@ -87,6 +89,7 @@ function LunaPlanViewToJSONTyped(value, ignoreDiscriminator = false) {
         'original_tokens': value['originalTokens'],
         'quoted_at': ((value['quotedAt']).toISOString()),
         'refusals': (value['refusals'].map(RefusalView_1.RefusalViewToJSON)),
+        'result': (0, PlanResultView_1.PlanResultViewToJSON)(value['result']),
     };
 }
 //# sourceMappingURL=LunaPlanView.js.map

@@ -10,12 +10,16 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { LunaQuoteResponse, LunaThreadDetailResponse, LunaThreadListResponse, LunaThreadResponse, PostLunaMessageRequest, PostLunaMessageResponse, PostLunaQuoteRequest } from '../models/index';
+import type { LunaPlanView, LunaQuoteResponse, LunaThreadDetailResponse, LunaThreadListResponse, LunaThreadResponse, PostLunaMessageRequest, PostLunaMessageResponse, PostLunaPlanStartedRequest, PostLunaQuoteRequest } from '../models/index';
 export interface DeleteThreadLunaThreadsThreadIdDeleteRequest {
     threadId: string;
 }
 export interface GetThreadLunaThreadsThreadIdGetRequest {
     threadId: string;
+}
+export interface PlanStartedLunaPlansPlanIdStartedPostRequest {
+    planId: string;
+    postLunaPlanStartedRequest: PostLunaPlanStartedRequest;
 }
 export interface QuoteLunaQuotePostRequest {
     postLunaQuoteRequest: PostLunaQuoteRequest;
@@ -66,6 +70,16 @@ export declare class LunaApi extends runtime.BaseAPI {
      * The member\'s conversations with Luna
      */
     listThreadsLunaThreadsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaThreadListResponse>;
+    /**
+     * **Called by the frontend right after it sent a confirmed plan to the generator (for a picture, `POST /imagen/generate/...`), with the `request_id` it used. The plan becomes `making`; from then on the thread returns the plan with `result`: what the generation produced so far, and `made` or `not_made` once it has ended. A plan that is not waiting any more is returned unchanged**
+     * Tell Luna a plan was handed to its generator
+     */
+    planStartedLunaPlansPlanIdStartedPostRaw(requestParameters: PlanStartedLunaPlansPlanIdStartedPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LunaPlanView>>;
+    /**
+     * **Called by the frontend right after it sent a confirmed plan to the generator (for a picture, `POST /imagen/generate/...`), with the `request_id` it used. The plan becomes `making`; from then on the thread returns the plan with `result`: what the generation produced so far, and `made` or `not_made` once it has ended. A plan that is not waiting any more is returned unchanged**
+     * Tell Luna a plan was handed to its generator
+     */
+    planStartedLunaPlansPlanIdStartedPost(requestParameters: PlanStartedLunaPlansPlanIdStartedPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaPlanView>;
     /**
      * **Called when the member presses «Make it», before the plan is sent to its generator: the plan\'s price for this member right now and any reason it cannot be made (`refusals`). `price_changed` is true when the price differs from the one the card showed. Makes nothing and spends nothing**
      * Price and check one of Luna\'s plans again

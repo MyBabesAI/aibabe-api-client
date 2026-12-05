@@ -20,6 +20,13 @@ import {
     RefusalViewToJSON,
     RefusalViewToJSONTyped,
 } from './RefusalView';
+import type { PlanResultView } from './PlanResultView';
+import {
+    PlanResultViewFromJSON,
+    PlanResultViewFromJSONTyped,
+    PlanResultViewToJSON,
+    PlanResultViewToJSONTyped,
+} from './PlanResultView';
 import type { LunaPlanStatus } from './LunaPlanStatus';
 import {
     LunaPlanStatusFromJSON,
@@ -107,6 +114,12 @@ export interface LunaPlanView {
      * @memberof LunaPlanView
      */
     refusals: Array<RefusalView>;
+    /**
+     * 
+     * @type {PlanResultView}
+     * @memberof LunaPlanView
+     */
+    result?: PlanResultView | null;
 }
 
 
@@ -149,6 +162,7 @@ export function LunaPlanViewFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'originalTokens': json['original_tokens'],
         'quotedAt': (new Date(json['quoted_at'])),
         'refusals': ((json['refusals'] as Array<any>).map(RefusalViewFromJSON)),
+        'result': json['result'] == null ? undefined : PlanResultViewFromJSON(json['result']),
     };
 }
 
@@ -174,6 +188,7 @@ export function LunaPlanViewToJSONTyped(value?: LunaPlanView | null, ignoreDiscr
         'original_tokens': value['originalTokens'],
         'quoted_at': ((value['quotedAt']).toISOString()),
         'refusals': ((value['refusals'] as Array<any>).map(RefusalViewToJSON)),
+        'result': PlanResultViewToJSON(value['result']),
     };
 }
 
