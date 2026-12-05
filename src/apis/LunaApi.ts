@@ -22,6 +22,7 @@ import type {
   LunaThreadDetailResponse,
   LunaThreadListResponse,
   LunaThreadResponse,
+  PlanSourceKind,
   PostLunaMessageRequest,
   PostLunaMessageResponse,
   PostLunaPlanStartedRequest,
@@ -42,6 +43,8 @@ import {
     LunaThreadListResponseToJSON,
     LunaThreadResponseFromJSON,
     LunaThreadResponseToJSON,
+    PlanSourceKindFromJSON,
+    PlanSourceKindToJSON,
     PostLunaMessageRequestFromJSON,
     PostLunaMessageRequestToJSON,
     PostLunaMessageResponseFromJSON,
@@ -76,6 +79,11 @@ export interface QuoteLunaQuotePostRequest {
 export interface SendMessageLunaThreadsThreadIdMessagesPostRequest {
     threadId: string;
     postLunaMessageRequest: PostLunaMessageRequest;
+}
+
+export interface SourceLunaSourcesKindSourceIdGetRequest {
+    kind: PlanSourceKind;
+    sourceId: string;
 }
 
 /**
@@ -366,6 +374,48 @@ export class LunaApi extends runtime.BaseAPI {
      */
     async sendMessageLunaThreadsThreadIdMessagesPost(requestParameters: SendMessageLunaThreadsThreadIdMessagesPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostLunaMessageResponse> {
         const response = await this.sendMessageLunaThreadsThreadIdMessagesPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * **The member\'s own finished picture (`kind` picture) or clip (`kind` clip), with a link to show it: for a message that names one (`about` of `POST /luna/threads/{thread_id}/messages`, and the `attachment` block of a stored message). 404 when it is not the member\'s own finished one**
+     * One of the member\'s pictures or clips, as Luna shows it
+     */
+    async sourceLunaSourcesKindSourceIdGetRaw(requestParameters: SourceLunaSourcesKindSourceIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LunaPlanSourceView>> {
+        if (requestParameters['kind'] == null) {
+            throw new runtime.RequiredError(
+                'kind',
+                'Required parameter "kind" was null or undefined when calling sourceLunaSourcesKindSourceIdGet().'
+            );
+        }
+
+        if (requestParameters['sourceId'] == null) {
+            throw new runtime.RequiredError(
+                'sourceId',
+                'Required parameter "sourceId" was null or undefined when calling sourceLunaSourcesKindSourceIdGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/luna/sources/{kind}/{source_id}`.replace(`{${"kind"}}`, encodeURIComponent(String(requestParameters['kind']))).replace(`{${"source_id"}}`, encodeURIComponent(String(requestParameters['sourceId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LunaPlanSourceViewFromJSON(jsonValue));
+    }
+
+    /**
+     * **The member\'s own finished picture (`kind` picture) or clip (`kind` clip), with a link to show it: for a message that names one (`about` of `POST /luna/threads/{thread_id}/messages`, and the `attachment` block of a stored message). 404 when it is not the member\'s own finished one**
+     * One of the member\'s pictures or clips, as Luna shows it
+     */
+    async sourceLunaSourcesKindSourceIdGet(requestParameters: SourceLunaSourcesKindSourceIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaPlanSourceView> {
+        const response = await this.sourceLunaSourcesKindSourceIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

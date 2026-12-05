@@ -264,6 +264,35 @@ class LunaApi extends runtime.BaseAPI {
         const response = await this.sendMessageLunaThreadsThreadIdMessagesPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
+    /**
+     * **The member\'s own finished picture (`kind` picture) or clip (`kind` clip), with a link to show it: for a message that names one (`about` of `POST /luna/threads/{thread_id}/messages`, and the `attachment` block of a stored message). 404 when it is not the member\'s own finished one**
+     * One of the member\'s pictures or clips, as Luna shows it
+     */
+    async sourceLunaSourcesKindSourceIdGetRaw(requestParameters, initOverrides) {
+        if (requestParameters['kind'] == null) {
+            throw new runtime.RequiredError('kind', 'Required parameter "kind" was null or undefined when calling sourceLunaSourcesKindSourceIdGet().');
+        }
+        if (requestParameters['sourceId'] == null) {
+            throw new runtime.RequiredError('sourceId', 'Required parameter "sourceId" was null or undefined when calling sourceLunaSourcesKindSourceIdGet().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/luna/sources/{kind}/{source_id}`.replace(`{${"kind"}}`, encodeURIComponent(String(requestParameters['kind']))).replace(`{${"source_id"}}`, encodeURIComponent(String(requestParameters['sourceId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LunaPlanSourceViewFromJSON)(jsonValue));
+    }
+    /**
+     * **The member\'s own finished picture (`kind` picture) or clip (`kind` clip), with a link to show it: for a message that names one (`about` of `POST /luna/threads/{thread_id}/messages`, and the `attachment` block of a stored message). 404 when it is not the member\'s own finished one**
+     * One of the member\'s pictures or clips, as Luna shows it
+     */
+    async sourceLunaSourcesKindSourceIdGet(requestParameters, initOverrides) {
+        const response = await this.sourceLunaSourcesKindSourceIdGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 }
 exports.LunaApi = LunaApi;
 //# sourceMappingURL=LunaApi.js.map

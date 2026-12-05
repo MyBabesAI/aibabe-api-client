@@ -414,6 +414,7 @@ export declare const ExceptionCode: {
     readonly LunaUnavailable: "luna_unavailable";
     readonly LunaThreadNotFound: "luna_thread_not_found";
     readonly LunaPlanNotFound: "luna_plan_not_found";
+    readonly LunaSourceNotFound: "luna_source_not_found";
 };
 export type ExceptionCode = typeof ExceptionCode[keyof typeof ExceptionCode];
 export declare function instanceOfExceptionCode(value: any): boolean;

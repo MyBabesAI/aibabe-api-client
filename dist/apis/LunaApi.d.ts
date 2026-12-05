@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { LunaPlanSourceView, LunaPlanView, LunaQuoteResponse, LunaThreadDetailResponse, LunaThreadListResponse, LunaThreadResponse, PostLunaMessageRequest, PostLunaMessageResponse, PostLunaPlanStartedRequest, PostLunaQuoteRequest } from '../models/index';
+import type { LunaPlanSourceView, LunaPlanView, LunaQuoteResponse, LunaThreadDetailResponse, LunaThreadListResponse, LunaThreadResponse, PlanSourceKind, PostLunaMessageRequest, PostLunaMessageResponse, PostLunaPlanStartedRequest, PostLunaQuoteRequest } from '../models/index';
 export interface DeleteThreadLunaThreadsThreadIdDeleteRequest {
     threadId: string;
 }
@@ -30,6 +30,10 @@ export interface QuoteLunaQuotePostRequest {
 export interface SendMessageLunaThreadsThreadIdMessagesPostRequest {
     threadId: string;
     postLunaMessageRequest: PostLunaMessageRequest;
+}
+export interface SourceLunaSourcesKindSourceIdGetRequest {
+    kind: PlanSourceKind;
+    sourceId: string;
 }
 /**
  *
@@ -113,5 +117,15 @@ export declare class LunaApi extends runtime.BaseAPI {
      * Send Luna a message
      */
     sendMessageLunaThreadsThreadIdMessagesPost(requestParameters: SendMessageLunaThreadsThreadIdMessagesPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostLunaMessageResponse>;
+    /**
+     * **The member\'s own finished picture (`kind` picture) or clip (`kind` clip), with a link to show it: for a message that names one (`about` of `POST /luna/threads/{thread_id}/messages`, and the `attachment` block of a stored message). 404 when it is not the member\'s own finished one**
+     * One of the member\'s pictures or clips, as Luna shows it
+     */
+    sourceLunaSourcesKindSourceIdGetRaw(requestParameters: SourceLunaSourcesKindSourceIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LunaPlanSourceView>>;
+    /**
+     * **The member\'s own finished picture (`kind` picture) or clip (`kind` clip), with a link to show it: for a message that names one (`about` of `POST /luna/threads/{thread_id}/messages`, and the `attachment` block of a stored message). 404 when it is not the member\'s own finished one**
+     * One of the member\'s pictures or clips, as Luna shows it
+     */
+    sourceLunaSourcesKindSourceIdGet(requestParameters: SourceLunaSourcesKindSourceIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaPlanSourceView>;
 }
 //# sourceMappingURL=LunaApi.d.ts.map

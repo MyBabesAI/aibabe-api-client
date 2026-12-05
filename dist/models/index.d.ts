@@ -308,6 +308,7 @@ export * from './LiveRoleplaySeedMessage';
 export * from './LiveRoleplaySessionResponse';
 export * from './LoraLevel';
 export * from './LoraName';
+export * from './LunaAttachment';
 export * from './LunaMessageView';
 export * from './LunaPlanSourceView';
 export * from './LunaPlanStatus';

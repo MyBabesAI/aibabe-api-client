@@ -346,6 +346,7 @@ src/models/LiveRoleplaySeedMessage.ts
 src/models/LiveRoleplaySessionResponse.ts
 src/models/LoraLevel.ts
 src/models/LoraName.ts
+src/models/LunaAttachment.ts
 src/models/LunaMessageView.ts
 src/models/LunaPlanSourceView.ts
 src/models/LunaPlanStatus.ts

@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { LunaAttachment } from './LunaAttachment';
 /**
  *
  * @export
@@ -27,6 +28,12 @@ export interface PostLunaMessageRequest {
      * @memberof PostLunaMessageRequest
      */
     content: string;
+    /**
+     *
+     * @type {LunaAttachment}
+     * @memberof PostLunaMessageRequest
+     */
+    about?: LunaAttachment | null;
 }
 /**
  * Check if a given object implements the PostLunaMessageRequest interface.

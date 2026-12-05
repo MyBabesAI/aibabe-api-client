@@ -326,6 +326,7 @@ __exportStar(require("./LiveRoleplaySeedMessage"), exports);
 __exportStar(require("./LiveRoleplaySessionResponse"), exports);
 __exportStar(require("./LoraLevel"), exports);
 __exportStar(require("./LoraName"), exports);
+__exportStar(require("./LunaAttachment"), exports);
 __exportStar(require("./LunaMessageView"), exports);
 __exportStar(require("./LunaPlanSourceView"), exports);
 __exportStar(require("./LunaPlanStatus"), exports);

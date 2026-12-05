@@ -18,6 +18,7 @@ exports.PostLunaMessageRequestFromJSON = PostLunaMessageRequestFromJSON;
 exports.PostLunaMessageRequestFromJSONTyped = PostLunaMessageRequestFromJSONTyped;
 exports.PostLunaMessageRequestToJSON = PostLunaMessageRequestToJSON;
 exports.PostLunaMessageRequestToJSONTyped = PostLunaMessageRequestToJSONTyped;
+const LunaAttachment_1 = require("./LunaAttachment");
 /**
  * Check if a given object implements the PostLunaMessageRequest interface.
  */
@@ -38,6 +39,7 @@ function PostLunaMessageRequestFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'requestId': json['request_id'],
         'content': json['content'],
+        'about': json['about'] == null ? undefined : (0, LunaAttachment_1.LunaAttachmentFromJSON)(json['about']),
     };
 }
 function PostLunaMessageRequestToJSON(json) {
@@ -50,6 +52,7 @@ function PostLunaMessageRequestToJSONTyped(value, ignoreDiscriminator = false) {
     return {
         'request_id': value['requestId'],
         'content': value['content'],
+        'about': (0, LunaAttachment_1.LunaAttachmentToJSON)(value['about']),
     };
 }
 //# sourceMappingURL=PostLunaMessageRequest.js.map

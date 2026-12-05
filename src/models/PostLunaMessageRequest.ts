@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { LunaAttachment } from './LunaAttachment';
+import {
+    LunaAttachmentFromJSON,
+    LunaAttachmentFromJSONTyped,
+    LunaAttachmentToJSON,
+    LunaAttachmentToJSONTyped,
+} from './LunaAttachment';
+
 /**
  * 
  * @export
@@ -31,6 +39,12 @@ export interface PostLunaMessageRequest {
      * @memberof PostLunaMessageRequest
      */
     content: string;
+    /**
+     * 
+     * @type {LunaAttachment}
+     * @memberof PostLunaMessageRequest
+     */
+    about?: LunaAttachment | null;
 }
 
 /**
@@ -54,6 +68,7 @@ export function PostLunaMessageRequestFromJSONTyped(json: any, ignoreDiscriminat
         
         'requestId': json['request_id'],
         'content': json['content'],
+        'about': json['about'] == null ? undefined : LunaAttachmentFromJSON(json['about']),
     };
 }
 
@@ -70,6 +85,7 @@ export function PostLunaMessageRequestToJSONTyped(value?: PostLunaMessageRequest
         
         'request_id': value['requestId'],
         'content': value['content'],
+        'about': LunaAttachmentToJSON(value['about']),
     };
 }
 

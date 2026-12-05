@@ -417,7 +417,8 @@ export const ExceptionCode = {
     LunaNotEnabled: 'luna_not_enabled',
     LunaUnavailable: 'luna_unavailable',
     LunaThreadNotFound: 'luna_thread_not_found',
-    LunaPlanNotFound: 'luna_plan_not_found'
+    LunaPlanNotFound: 'luna_plan_not_found',
+    LunaSourceNotFound: 'luna_source_not_found'
 } as const;
 export type ExceptionCode = typeof ExceptionCode[keyof typeof ExceptionCode];
 
