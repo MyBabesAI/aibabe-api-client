@@ -177,8 +177,10 @@ export declare const ExceptionCode: {
     readonly InvalidPictureType: "invalid_picture_type";
     readonly ImageNotFound: "image_not_found";
     readonly ImageNotOwned: "image_not_owned";
+    readonly ImageNotFinished: "image_not_finished";
     readonly VideoNotFound: "video_not_found";
     readonly VideoNotOwned: "video_not_owned";
+    readonly VideoNotFinished: "video_not_finished";
     readonly ImageOrVideoNotFound: "image_or_video_not_found";
     readonly VideoUploadImageFailed: "video_upload_image_failed";
     readonly VideoSizeNotSupported: "video_size_not_supported";
