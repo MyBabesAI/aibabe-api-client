@@ -347,6 +347,10 @@ src/models/LiveRoleplaySessionResponse.ts
 src/models/LoraLevel.ts
 src/models/LoraName.ts
 src/models/LunaMessageView.ts
+src/models/LunaPlanStatus.ts
+src/models/LunaPlanView.ts
+src/models/LunaQuoteResponse.ts
+src/models/LunaRefusalCode.ts
 src/models/LunaRole.ts
 src/models/LunaThreadDetailResponse.ts
 src/models/LunaThreadListResponse.ts
@@ -399,6 +403,7 @@ src/models/PercentOff.ts
 src/models/Persona.ts
 src/models/PersonaAppearance.ts
 src/models/PingRequest.ts
+src/models/PlanLineView.ts
 src/models/PlanReferenceCapsValue.ts
 src/models/PostAcceptOfferRequest.ts
 src/models/PostAcceptOfferResponse.ts
@@ -452,6 +457,7 @@ src/models/PostLiveRoleplayResponse.ts
 src/models/PostLogin.ts
 src/models/PostLunaMessageRequest.ts
 src/models/PostLunaMessageResponse.ts
+src/models/PostLunaQuoteRequest.ts
 src/models/PostMigrateStyleRequest.ts
 src/models/PostMigrateStyleResponse.ts
 src/models/PostPasswordReset.ts
@@ -520,6 +526,7 @@ src/models/RedeemGiftCodeResponse.ts
 src/models/ReferenceImage.ts
 src/models/ReferenceImageView.ts
 src/models/ReferenceTexts.ts
+src/models/RefusalView.ts
 src/models/RemainingFreeUsesResponse.ts
 src/models/RemixSlot.ts
 src/models/ReportCase.ts

@@ -420,7 +420,8 @@ exports.ExceptionCode = {
     BillingReconciliationInProgress: 'billing_reconciliation_in_progress',
     LunaNotEnabled: 'luna_not_enabled',
     LunaUnavailable: 'luna_unavailable',
-    LunaThreadNotFound: 'luna_thread_not_found'
+    LunaThreadNotFound: 'luna_thread_not_found',
+    LunaPlanNotFound: 'luna_plan_not_found'
 };
 function instanceOfExceptionCode(value) {
     for (const key in exports.ExceptionCode) {

@@ -10,12 +10,15 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { LunaThreadDetailResponse, LunaThreadListResponse, LunaThreadResponse, PostLunaMessageRequest, PostLunaMessageResponse } from '../models/index';
+import type { LunaQuoteResponse, LunaThreadDetailResponse, LunaThreadListResponse, LunaThreadResponse, PostLunaMessageRequest, PostLunaMessageResponse, PostLunaQuoteRequest } from '../models/index';
 export interface DeleteThreadLunaThreadsThreadIdDeleteRequest {
     threadId: string;
 }
 export interface GetThreadLunaThreadsThreadIdGetRequest {
     threadId: string;
+}
+export interface QuoteLunaQuotePostRequest {
+    postLunaQuoteRequest: PostLunaQuoteRequest;
 }
 export interface SendMessageLunaThreadsThreadIdMessagesPostRequest {
     threadId: string;
@@ -63,6 +66,16 @@ export declare class LunaApi extends runtime.BaseAPI {
      * The member\'s conversations with Luna
      */
     listThreadsLunaThreadsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaThreadListResponse>;
+    /**
+     * **Called when the member presses «Make it», before the plan is sent to its generator: the plan\'s price for this member right now and any reason it cannot be made (`refusals`). `price_changed` is true when the price differs from the one the card showed. Makes nothing and spends nothing**
+     * Price and check one of Luna\'s plans again
+     */
+    quoteLunaQuotePostRaw(requestParameters: QuoteLunaQuotePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LunaQuoteResponse>>;
+    /**
+     * **Called when the member presses «Make it», before the plan is sent to its generator: the plan\'s price for this member right now and any reason it cannot be made (`refusals`). `price_changed` is true when the price differs from the one the card showed. Makes nothing and spends nothing**
+     * Price and check one of Luna\'s plans again
+     */
+    quoteLunaQuotePost(requestParameters: QuoteLunaQuotePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaQuoteResponse>;
     /**
      * **Queues the message; Luna\'s answer arrives over the websocket: `luna_message` deltas of her words, then `luna_turn_end` with the stored message, or `luna_turn_failed`. Charged like one MiMo chat message once she has answered. 409 while she is still answering in this thread**
      * Send Luna a message

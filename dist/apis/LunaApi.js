@@ -149,6 +149,34 @@ class LunaApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * **Called when the member presses «Make it», before the plan is sent to its generator: the plan\'s price for this member right now and any reason it cannot be made (`refusals`). `price_changed` is true when the price differs from the one the card showed. Makes nothing and spends nothing**
+     * Price and check one of Luna\'s plans again
+     */
+    async quoteLunaQuotePostRaw(requestParameters, initOverrides) {
+        if (requestParameters['postLunaQuoteRequest'] == null) {
+            throw new runtime.RequiredError('postLunaQuoteRequest', 'Required parameter "postLunaQuoteRequest" was null or undefined when calling quoteLunaQuotePost().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        const response = await this.request({
+            path: `/luna/quote`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.PostLunaQuoteRequestToJSON)(requestParameters['postLunaQuoteRequest']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LunaQuoteResponseFromJSON)(jsonValue));
+    }
+    /**
+     * **Called when the member presses «Make it», before the plan is sent to its generator: the plan\'s price for this member right now and any reason it cannot be made (`refusals`). `price_changed` is true when the price differs from the one the card showed. Makes nothing and spends nothing**
+     * Price and check one of Luna\'s plans again
+     */
+    async quoteLunaQuotePost(requestParameters, initOverrides) {
+        const response = await this.quoteLunaQuotePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * **Queues the message; Luna\'s answer arrives over the websocket: `luna_message` deltas of her words, then `luna_turn_end` with the stored message, or `luna_turn_failed`. Charged like one MiMo chat message once she has answered. 409 while she is still answering in this thread**
      * Send Luna a message
      */

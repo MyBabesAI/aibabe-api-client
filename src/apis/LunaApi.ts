@@ -16,15 +16,19 @@
 import * as runtime from '../runtime';
 import type {
   HTTPValidationError,
+  LunaQuoteResponse,
   LunaThreadDetailResponse,
   LunaThreadListResponse,
   LunaThreadResponse,
   PostLunaMessageRequest,
   PostLunaMessageResponse,
+  PostLunaQuoteRequest,
 } from '../models/index';
 import {
     HTTPValidationErrorFromJSON,
     HTTPValidationErrorToJSON,
+    LunaQuoteResponseFromJSON,
+    LunaQuoteResponseToJSON,
     LunaThreadDetailResponseFromJSON,
     LunaThreadDetailResponseToJSON,
     LunaThreadListResponseFromJSON,
@@ -35,6 +39,8 @@ import {
     PostLunaMessageRequestToJSON,
     PostLunaMessageResponseFromJSON,
     PostLunaMessageResponseToJSON,
+    PostLunaQuoteRequestFromJSON,
+    PostLunaQuoteRequestToJSON,
 } from '../models/index';
 
 export interface DeleteThreadLunaThreadsThreadIdDeleteRequest {
@@ -43,6 +49,10 @@ export interface DeleteThreadLunaThreadsThreadIdDeleteRequest {
 
 export interface GetThreadLunaThreadsThreadIdGetRequest {
     threadId: string;
+}
+
+export interface QuoteLunaQuotePostRequest {
+    postLunaQuoteRequest: PostLunaQuoteRequest;
 }
 
 export interface SendMessageLunaThreadsThreadIdMessagesPostRequest {
@@ -175,6 +185,44 @@ export class LunaApi extends runtime.BaseAPI {
      */
     async listThreadsLunaThreadsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaThreadListResponse> {
         const response = await this.listThreadsLunaThreadsGetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * **Called when the member presses «Make it», before the plan is sent to its generator: the plan\'s price for this member right now and any reason it cannot be made (`refusals`). `price_changed` is true when the price differs from the one the card showed. Makes nothing and spends nothing**
+     * Price and check one of Luna\'s plans again
+     */
+    async quoteLunaQuotePostRaw(requestParameters: QuoteLunaQuotePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LunaQuoteResponse>> {
+        if (requestParameters['postLunaQuoteRequest'] == null) {
+            throw new runtime.RequiredError(
+                'postLunaQuoteRequest',
+                'Required parameter "postLunaQuoteRequest" was null or undefined when calling quoteLunaQuotePost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/luna/quote`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PostLunaQuoteRequestToJSON(requestParameters['postLunaQuoteRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LunaQuoteResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * **Called when the member presses «Make it», before the plan is sent to its generator: the plan\'s price for this member right now and any reason it cannot be made (`refusals`). `price_changed` is true when the price differs from the one the card showed. Makes nothing and spends nothing**
+     * Price and check one of Luna\'s plans again
+     */
+    async quoteLunaQuotePost(requestParameters: QuoteLunaQuotePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LunaQuoteResponse> {
+        const response = await this.quoteLunaQuotePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
