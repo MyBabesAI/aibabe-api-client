@@ -40,6 +40,7 @@ function PlanResultViewFromJSONTyped(json, ignoreDiscriminator) {
         'generationId': json['generation_id'],
         'items': (json['items'].map(PlanResultItemView_1.PlanResultItemViewFromJSON)),
         'failure': json['failure'] == null ? undefined : json['failure'],
+        'stage': json['stage'] == null ? undefined : json['stage'],
     };
 }
 function PlanResultViewToJSON(json) {
@@ -53,6 +54,7 @@ function PlanResultViewToJSONTyped(value, ignoreDiscriminator = false) {
         'generation_id': value['generationId'],
         'items': (value['items'].map(PlanResultItemView_1.PlanResultItemViewToJSON)),
         'failure': value['failure'],
+        'stage': value['stage'],
     };
 }
 //# sourceMappingURL=PlanResultView.js.map

@@ -34,6 +34,12 @@ export interface PlanResultView {
      * @memberof PlanResultView
      */
     failure?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof PlanResultView
+     */
+    stage?: string | null;
 }
 /**
  * Check if a given object implements the PlanResultView interface.

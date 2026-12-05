@@ -45,6 +45,12 @@ export interface PlanResultView {
      * @memberof PlanResultView
      */
     failure?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof PlanResultView
+     */
+    stage?: string | null;
 }
 
 /**
@@ -69,6 +75,7 @@ export function PlanResultViewFromJSONTyped(json: any, ignoreDiscriminator: bool
         'generationId': json['generation_id'],
         'items': ((json['items'] as Array<any>).map(PlanResultItemViewFromJSON)),
         'failure': json['failure'] == null ? undefined : json['failure'],
+        'stage': json['stage'] == null ? undefined : json['stage'],
     };
 }
 
@@ -86,6 +93,7 @@ export function PlanResultViewToJSONTyped(value?: PlanResultView | null, ignoreD
         'generation_id': value['generationId'],
         'items': ((value['items'] as Array<any>).map(PlanResultItemViewToJSON)),
         'failure': value['failure'],
+        'stage': value['stage'],
     };
 }
 
