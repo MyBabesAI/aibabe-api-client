@@ -19,6 +19,7 @@ exports.GetGalleryResponseItemsInnerFromJSON = GetGalleryResponseItemsInnerFromJ
 exports.GetGalleryResponseItemsInnerFromJSONTyped = GetGalleryResponseItemsInnerFromJSONTyped;
 exports.GetGalleryResponseItemsInnerToJSON = GetGalleryResponseItemsInnerToJSON;
 exports.GetGalleryResponseItemsInnerToJSONTyped = GetGalleryResponseItemsInnerToJSONTyped;
+const ShareReviewStatus_1 = require("./ShareReviewStatus");
 const StoryCounts_1 = require("./StoryCounts");
 const BlacklistCard_1 = require("./BlacklistCard");
 const ArtStyle_1 = require("./ArtStyle");
@@ -28,9 +29,11 @@ const AdminAgeEstimation_1 = require("./AdminAgeEstimation");
 const StoryCoverOrientation_1 = require("./StoryCoverOrientation");
 const VideoGenerationStatus_1 = require("./VideoGenerationStatus");
 const PublicUserPreviewWithFollow_1 = require("./PublicUserPreviewWithFollow");
+const CastMember_1 = require("./CastMember");
 const ChatbotPreview_1 = require("./ChatbotPreview");
 const StoryPlayState_1 = require("./StoryPlayState");
 const StoryChatDifficulty_1 = require("./StoryChatDifficulty");
+const ImageToVideoModel_1 = require("./ImageToVideoModel");
 const StoryRating_1 = require("./StoryRating");
 /**
  * @export
@@ -91,6 +94,7 @@ function GetGalleryResponseItemsInnerFromJSONTyped(json, ignoreDiscriminator) {
         'createdAt': (new Date(json['created_at'])),
         'chatbot': (0, ChatbotPreview_1.ChatbotPreviewFromJSON)(json['chatbot']),
         'postDetails': json['post_details'] == null ? undefined : (0, PostDetails_1.PostDetailsFromJSON)(json['post_details']),
+        'shareReviewStatus': json['share_review_status'] == null ? undefined : (0, ShareReviewStatus_1.ShareReviewStatusFromJSON)(json['share_review_status']),
         'isOriginal': json['is_original'] == null ? undefined : json['is_original'],
         'owner': json['owner'] == null ? undefined : (0, PublicUserPreviewWithFollow_1.PublicUserPreviewWithFollowFromJSON)(json['owner']),
         'eta': json['eta'],
@@ -101,8 +105,12 @@ function GetGalleryResponseItemsInnerFromJSONTyped(json, ignoreDiscriminator) {
         'width': json['width'] == null ? undefined : json['width'],
         'height': json['height'] == null ? undefined : json['height'],
         'ageEstimation': json['age_estimation'] == null ? undefined : (0, AdminAgeEstimation_1.AdminAgeEstimationFromJSON)(json['age_estimation']),
+        'moderationCharged': json['moderation_charged'] == null ? undefined : json['moderation_charged'],
+        'characters': json['characters'] == null ? undefined : (json['characters'].map(CastMember_1.CastMemberFromJSON)),
         'originalImageId': json['original_image_id'],
         'originalImageUrl': json['original_image_url'],
+        'model': json['model'] == null ? undefined : (0, ImageToVideoModel_1.ImageToVideoModelFromJSON)(json['model']),
+        'hasRecipe': json['has_recipe'] == null ? undefined : json['has_recipe'],
         'title': json['title'],
         'description': json['description'] == null ? undefined : json['description'],
         'coverImage': json['cover_image'] == null ? undefined : json['cover_image'],
@@ -134,6 +142,7 @@ function GetGalleryResponseItemsInnerToJSONTyped(value, ignoreDiscriminator = fa
         'created_at': ((value['createdAt']).toISOString()),
         'chatbot': (0, ChatbotPreview_1.ChatbotPreviewToJSON)(value['chatbot']),
         'post_details': (0, PostDetails_1.PostDetailsToJSON)(value['postDetails']),
+        'share_review_status': (0, ShareReviewStatus_1.ShareReviewStatusToJSON)(value['shareReviewStatus']),
         'is_original': value['isOriginal'],
         'owner': (0, PublicUserPreviewWithFollow_1.PublicUserPreviewWithFollowToJSON)(value['owner']),
         'eta': value['eta'],
@@ -144,8 +153,12 @@ function GetGalleryResponseItemsInnerToJSONTyped(value, ignoreDiscriminator = fa
         'width': value['width'],
         'height': value['height'],
         'age_estimation': (0, AdminAgeEstimation_1.AdminAgeEstimationToJSON)(value['ageEstimation']),
+        'moderation_charged': value['moderationCharged'],
+        'characters': value['characters'] == null ? undefined : (value['characters'].map(CastMember_1.CastMemberToJSON)),
         'original_image_id': value['originalImageId'],
         'original_image_url': value['originalImageUrl'],
+        'model': (0, ImageToVideoModel_1.ImageToVideoModelToJSON)(value['model']),
+        'has_recipe': value['hasRecipe'],
         'title': value['title'],
         'description': value['description'],
         'cover_image': value['coverImage'],

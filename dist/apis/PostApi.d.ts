@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { BlacklistRequest, BlacklistResponse, ContentType, GetDetailedPostsResponse, PatchPostTitleRequest, PostCategoryValues, PostPublishResponse, PostReportRequest, PostShareGetTagsRequest, PostSharePublishRequest, PostShareTagsResponse, PostType } from '../models/index';
+import type { BlacklistRequest, BlacklistResponse, ContentType, GetDetailedPostsResponse, PatchPostTitleRequest, PostCategoryValues, PostPublishResponse, PostReportRequest, PostShareGetTagsRequest, PostSharePublishRequest, PostShareTagsResponse, PostType, ShareReviewStatusResponse } from '../models/index';
 export interface BlacklistPostPostBlacklistPostIdPatchRequest {
     postId: string;
     blacklistRequest: BlacklistRequest;
@@ -40,6 +40,10 @@ export interface DeletePostPostIdDeleteRequest {
 export interface GetPostPostPostIdGetRequest {
     postId: string;
 }
+export interface GetShareReviewStatusPostShareContentIdReviewGetRequest {
+    contentId: string;
+    sharableContentType: ContentType | null;
+}
 export interface GetTagsPostShareContentIdTagsPostRequest {
     contentId: string;
     postShareGetTagsRequest: PostShareGetTagsRequest;
@@ -57,7 +61,7 @@ export interface PatchPostTitlePostPostIdTitlePatchRequest {
     patchPostTitleRequest: PatchPostTitleRequest;
 }
 export interface ReportContentPostReportContentTypeContentIdPostRequest {
-    contentType: ContentType;
+    contentType: ContentType | null;
     contentId: string;
     postReportRequest: PostReportRequest;
 }
@@ -138,6 +142,16 @@ export declare class PostApi extends runtime.BaseAPI {
      * Get Post
      */
     getPostPostPostIdGet(requestParameters: GetPostPostPostIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDetailedPostsResponse>;
+    /**
+     * Whether the caller\'s share of a picture, video or character waits for a review, went out or was refused.
+     * Get Share Review Status
+     */
+    getShareReviewStatusPostShareContentIdReviewGetRaw(requestParameters: GetShareReviewStatusPostShareContentIdReviewGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ShareReviewStatusResponse>>;
+    /**
+     * Whether the caller\'s share of a picture, video or character waits for a review, went out or was refused.
+     * Get Share Review Status
+     */
+    getShareReviewStatusPostShareContentIdReviewGet(requestParameters: GetShareReviewStatusPostShareContentIdReviewGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ShareReviewStatusResponse>;
     /**
      * Get Tags
      */

@@ -280,6 +280,38 @@ class PostApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * Whether the caller\'s share of a picture, video or character waits for a review, went out or was refused.
+     * Get Share Review Status
+     */
+    async getShareReviewStatusPostShareContentIdReviewGetRaw(requestParameters, initOverrides) {
+        if (requestParameters['contentId'] == null) {
+            throw new runtime.RequiredError('contentId', 'Required parameter "contentId" was null or undefined when calling getShareReviewStatusPostShareContentIdReviewGet().');
+        }
+        if (requestParameters['sharableContentType'] == null) {
+            throw new runtime.RequiredError('sharableContentType', 'Required parameter "sharableContentType" was null or undefined when calling getShareReviewStatusPostShareContentIdReviewGet().');
+        }
+        const queryParameters = {};
+        if (requestParameters['sharableContentType'] != null) {
+            queryParameters['sharable_content_type'] = requestParameters['sharableContentType'];
+        }
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/post/share/{content_id}/review`.replace(`{${"content_id"}}`, encodeURIComponent(String(requestParameters['contentId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ShareReviewStatusResponseFromJSON)(jsonValue));
+    }
+    /**
+     * Whether the caller\'s share of a picture, video or character waits for a review, went out or was refused.
+     * Get Share Review Status
+     */
+    async getShareReviewStatusPostShareContentIdReviewGet(requestParameters, initOverrides) {
+        const response = await this.getShareReviewStatusPostShareContentIdReviewGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * Get Tags
      */
     async getTagsPostShareContentIdTagsPostRaw(requestParameters, initOverrides) {
