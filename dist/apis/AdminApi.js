@@ -192,7 +192,7 @@ class AdminApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Run the apparent-age estimator on a babe\'s current profile picture now (nothing is stored).
      * Age Check Profile Picture
      */
     async ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRaw(requestParameters, initOverrides) {
@@ -210,7 +210,7 @@ class AdminApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AdminAgeEstimationFromJSON)(jsonValue));
     }
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Run the apparent-age estimator on a babe\'s current profile picture now (nothing is stored).
      * Age Check Profile Picture
      */
     async ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost(requestParameters, initOverrides) {
@@ -241,32 +241,6 @@ class AdminApi extends runtime.BaseAPI {
      */
     async ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPost(requestParameters, initOverrides) {
         const response = await this.ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
-     * **A report starts this check on its own; this is for the babes it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported babe\'s profile picture now
-     */
-    async ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRaw(requestParameters, initOverrides) {
-        if (requestParameters['chatbotId'] == null) {
-            throw new runtime.RequiredError('chatbotId', 'Required parameter "chatbotId" was null or undefined when calling ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPost().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        const response = await this.request({
-            path: `/admin/reports/age-check/chatbot/{chatbot_id}`.replace(`{${"chatbot_id"}}`, encodeURIComponent(String(requestParameters['chatbotId']))),
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AdminAgeEstimationFromJSON)(jsonValue));
-    }
-    /**
-     * **A report starts this check on its own; this is for the babes it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported babe\'s profile picture now
-     */
-    async ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPost(requestParameters, initOverrides) {
-        const response = await this.ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**

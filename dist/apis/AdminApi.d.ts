@@ -31,9 +31,6 @@ export interface AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPo
 export interface AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest {
     pictureId: string;
 }
-export interface AgeCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRequest {
-    chatbotId: string;
-}
 export interface AllowShareAdminShareReviewReviewIdAllowPostRequest {
     reviewId: string;
 }
@@ -263,12 +260,12 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     ageCheckPictureAdminModerationAgeCheckPicturePictureIdPost(requestParameters: AgeCheckPictureAdminModerationAgeCheckPicturePictureIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation>;
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Run the apparent-age estimator on a babe\'s current profile picture now (nothing is stored).
      * Age Check Profile Picture
      */
     ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRaw(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminAgeEstimation>>;
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Run the apparent-age estimator on a babe\'s current profile picture now (nothing is stored).
      * Age Check Profile Picture
      */
     ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation>;
@@ -282,16 +279,6 @@ export declare class AdminApi extends runtime.BaseAPI {
      * Run the apparent-age check on a reported picture now
      */
     ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPost(requestParameters: AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation>;
-    /**
-     * **A report starts this check on its own; this is for the babes it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported babe\'s profile picture now
-     */
-    ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRaw(requestParameters: AgeCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminAgeEstimation>>;
-    /**
-     * **A report starts this check on its own; this is for the babes it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported babe\'s profile picture now
-     */
-    ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPost(requestParameters: AgeCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation>;
     /**
      * Publish a held share as its owner\'s post and tell them.
      * Allow Share

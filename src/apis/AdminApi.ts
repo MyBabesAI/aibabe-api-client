@@ -228,10 +228,6 @@ export interface AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPost
     pictureId: string;
 }
 
-export interface AgeCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRequest {
-    chatbotId: string;
-}
-
 export interface AllowShareAdminShareReviewReviewIdAllowPostRequest {
     reviewId: string;
 }
@@ -643,7 +639,7 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Run the apparent-age estimator on a babe\'s current profile picture now (nothing is stored).
      * Age Check Profile Picture
      */
     async ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRaw(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminAgeEstimation>> {
@@ -669,7 +665,7 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Run the apparent-age estimator on a babe\'s current profile picture now (nothing is stored).
      * Age Check Profile Picture
      */
     async ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation> {
@@ -709,41 +705,6 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPost(requestParameters: AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation> {
         const response = await this.ageCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * **A report starts this check on its own; this is for the babes it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported babe\'s profile picture now
-     */
-    async ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRaw(requestParameters: AgeCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminAgeEstimation>> {
-        if (requestParameters['chatbotId'] == null) {
-            throw new runtime.RequiredError(
-                'chatbotId',
-                'Required parameter "chatbotId" was null or undefined when calling ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPost().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        const response = await this.request({
-            path: `/admin/reports/age-check/chatbot/{chatbot_id}`.replace(`{${"chatbot_id"}}`, encodeURIComponent(String(requestParameters['chatbotId']))),
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AdminAgeEstimationFromJSON(jsonValue));
-    }
-
-    /**
-     * **A report starts this check on its own; this is for the babes it missed (older reports, no image server up).**
-     * Run the apparent-age check on a reported babe\'s profile picture now
-     */
-    async ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPost(requestParameters: AgeCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation> {
-        const response = await this.ageCheckReportedProfilePictureAdminReportsAgeCheckChatbotChatbotIdPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
