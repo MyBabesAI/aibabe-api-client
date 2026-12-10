@@ -21,6 +21,9 @@ export declare const ExceptionCode: {
     readonly AuthInvalidPassword: "auth_invalid_password";
     readonly AuthNotVerified: "auth_not_verified";
     readonly AuthOauthOnly: "auth_oauth_only";
+    readonly AuthCodeInvalid: "auth_code_invalid";
+    readonly AuthCodeUnavailable: "auth_code_unavailable";
+    readonly AuthCodeRecentlySent: "auth_code_recently_sent";
     readonly MonitoringInvalidClient: "monitoring_invalid_client";
     readonly MonitoringUnsupportedGrantType: "monitoring_unsupported_grant_type";
     readonly MonitoringInvalidScope: "monitoring_invalid_scope";

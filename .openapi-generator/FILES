@@ -214,6 +214,7 @@ src/models/EditorWipe.ts
 src/models/EffectiveEventStatus.ts
 src/models/ElementBlueprint.ts
 src/models/ElementBlueprintKind.ts
+src/models/EmailCodeSentResponse.ts
 src/models/Enabled.ts
 src/models/EndsAt.ts
 src/models/EpisodeCounts.ts
@@ -432,6 +433,8 @@ src/models/PostDetails.ts
 src/models/PostDetailsWithDate.ts
 src/models/PostDonateRequest.ts
 src/models/PostDonateResponse.ts
+src/models/PostEmailCodeRequest.ts
+src/models/PostEmailCodeVerifyRequest.ts
 src/models/PostFastForwardSubscriptionRequest.ts
 src/models/PostFastForwardSubscriptionResponse.ts
 src/models/PostFollowUserRequest.ts

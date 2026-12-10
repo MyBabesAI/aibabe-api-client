@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { OAuthProvider, PostLogin, PostPasswordReset, PostResendEmailRequest, PostUserRequest, ServiceTokenResponse, UserInfoResponse } from '../models/index';
+import type { EmailCodeSentResponse, OAuthProvider, PostEmailCodeRequest, PostEmailCodeVerifyRequest, PostLogin, PostPasswordReset, PostResendEmailRequest, PostUserRequest, ServiceTokenResponse, UserInfoResponse } from '../models/index';
 export interface CreateUserAuthUserPostRequest {
     returnUrl: string;
     postUserRequest: PostUserRequest;
@@ -43,11 +43,17 @@ export interface ResendVerificationEmailAuthUserVerifyResendEmailPostRequest {
     returnUrl: string;
     postResendEmailRequest: PostResendEmailRequest;
 }
+export interface SendLoginCodeAuthEmailCodePostRequest {
+    postEmailCodeRequest: PostEmailCodeRequest;
+}
 export interface ServiceTokenAuthServiceTokenPostRequest {
     grantType: string;
     clientId?: string | null;
     clientSecret?: string | null;
     scope?: string;
+}
+export interface VerifyLoginCodeAuthEmailCodeVerifyPostRequest {
+    postEmailCodeVerifyRequest: PostEmailCodeVerifyRequest;
 }
 export interface XCallbackAuthCallbackXGetRequest {
     code: string;
@@ -145,6 +151,16 @@ export declare class AuthenticationApi extends runtime.BaseAPI {
      */
     resendVerificationEmailAuthUserVerifyResendEmailPost(requestParameters: ResendVerificationEmailAuthUserVerifyResendEmailPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
     /**
+     * Mail a one-time sign-in code. Signing in and signing up are the same request: an address without an account gets one when the code comes back.
+     * Send Login Code
+     */
+    sendLoginCodeAuthEmailCodePostRaw(requestParameters: SendLoginCodeAuthEmailCodePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailCodeSentResponse>>;
+    /**
+     * Mail a one-time sign-in code. Signing in and signing up are the same request: an address without an account gets one when the code comes back.
+     * Send Login Code
+     */
+    sendLoginCodeAuthEmailCodePost(requestParameters: SendLoginCodeAuthEmailCodePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmailCodeSentResponse>;
+    /**
      * Service Token
      */
     serviceTokenAuthServiceTokenPostRaw(requestParameters: ServiceTokenAuthServiceTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ServiceTokenResponse>>;
@@ -152,6 +168,16 @@ export declare class AuthenticationApi extends runtime.BaseAPI {
      * Service Token
      */
     serviceTokenAuthServiceTokenPost(requestParameters: ServiceTokenAuthServiceTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServiceTokenResponse>;
+    /**
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Verify Login Code
+     */
+    verifyLoginCodeAuthEmailCodeVerifyPostRaw(requestParameters: VerifyLoginCodeAuthEmailCodeVerifyPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UserInfoResponse>>;
+    /**
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Verify Login Code
+     */
+    verifyLoginCodeAuthEmailCodeVerifyPost(requestParameters: VerifyLoginCodeAuthEmailCodeVerifyPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UserInfoResponse>;
     /**
      * X-Callback
      */

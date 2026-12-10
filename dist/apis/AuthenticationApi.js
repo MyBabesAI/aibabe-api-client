@@ -399,6 +399,34 @@ class AuthenticationApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * Mail a one-time sign-in code. Signing in and signing up are the same request: an address without an account gets one when the code comes back.
+     * Send Login Code
+     */
+    async sendLoginCodeAuthEmailCodePostRaw(requestParameters, initOverrides) {
+        if (requestParameters['postEmailCodeRequest'] == null) {
+            throw new runtime.RequiredError('postEmailCodeRequest', 'Required parameter "postEmailCodeRequest" was null or undefined when calling sendLoginCodeAuthEmailCodePost().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        const response = await this.request({
+            path: `/auth/email-code`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.PostEmailCodeRequestToJSON)(requestParameters['postEmailCodeRequest']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.EmailCodeSentResponseFromJSON)(jsonValue));
+    }
+    /**
+     * Mail a one-time sign-in code. Signing in and signing up are the same request: an address without an account gets one when the code comes back.
+     * Send Login Code
+     */
+    async sendLoginCodeAuthEmailCodePost(requestParameters, initOverrides) {
+        const response = await this.sendLoginCodeAuthEmailCodePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * Service Token
      */
     async serviceTokenAuthServiceTokenPostRaw(requestParameters, initOverrides) {
@@ -449,6 +477,34 @@ class AuthenticationApi extends runtime.BaseAPI {
      */
     async serviceTokenAuthServiceTokenPost(requestParameters, initOverrides) {
         const response = await this.serviceTokenAuthServiceTokenPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Verify Login Code
+     */
+    async verifyLoginCodeAuthEmailCodeVerifyPostRaw(requestParameters, initOverrides) {
+        if (requestParameters['postEmailCodeVerifyRequest'] == null) {
+            throw new runtime.RequiredError('postEmailCodeVerifyRequest', 'Required parameter "postEmailCodeVerifyRequest" was null or undefined when calling verifyLoginCodeAuthEmailCodeVerifyPost().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        const response = await this.request({
+            path: `/auth/email-code/verify`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.PostEmailCodeVerifyRequestToJSON)(requestParameters['postEmailCodeVerifyRequest']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.UserInfoResponseFromJSON)(jsonValue));
+    }
+    /**
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Verify Login Code
+     */
+    async verifyLoginCodeAuthEmailCodeVerifyPost(requestParameters, initOverrides) {
+        const response = await this.verifyLoginCodeAuthEmailCodeVerifyPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
