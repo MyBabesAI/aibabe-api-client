@@ -21,7 +21,8 @@ export const ConfigTopic = {
     ModerationPrompts: 'moderation_prompts',
     ModerationSettings: 'moderation_settings',
     AgeVerificationPolicy: 'age_verification_policy',
-    GeoipDatabase: 'geoip_database'
+    GeoipDatabase: 'geoip_database',
+    ImageGenerationPrompts: 'image_generation_prompts'
 } as const;
 export type ConfigTopic = typeof ConfigTopic[keyof typeof ConfigTopic];
 

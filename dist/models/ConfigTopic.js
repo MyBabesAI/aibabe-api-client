@@ -27,7 +27,8 @@ exports.ConfigTopic = {
     ModerationPrompts: 'moderation_prompts',
     ModerationSettings: 'moderation_settings',
     AgeVerificationPolicy: 'age_verification_policy',
-    GeoipDatabase: 'geoip_database'
+    GeoipDatabase: 'geoip_database',
+    ImageGenerationPrompts: 'image_generation_prompts'
 };
 function instanceOfConfigTopic(value) {
     for (const key in exports.ConfigTopic) {

@@ -18,6 +18,7 @@ export declare const ConfigTopic: {
     readonly ModerationSettings: "moderation_settings";
     readonly AgeVerificationPolicy: "age_verification_policy";
     readonly GeoipDatabase: "geoip_database";
+    readonly ImageGenerationPrompts: "image_generation_prompts";
 };
 export type ConfigTopic = typeof ConfigTopic[keyof typeof ConfigTopic];
 export declare function instanceOfConfigTopic(value: any): boolean;
