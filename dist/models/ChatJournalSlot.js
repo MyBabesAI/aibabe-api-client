@@ -31,6 +31,7 @@ exports.ChatJournalSlot = {
     Position: 'position',
     Clothing: 'clothing',
     Relationship: 'relationship',
+    Acts: 'acts',
     History: 'history'
 };
 function instanceOfChatJournalSlot(value) {

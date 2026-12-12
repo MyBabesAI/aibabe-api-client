@@ -25,6 +25,7 @@ export const ChatJournalSlot = {
     Position: 'position',
     Clothing: 'clothing',
     Relationship: 'relationship',
+    Acts: 'acts',
     History: 'history'
 } as const;
 export type ChatJournalSlot = typeof ChatJournalSlot[keyof typeof ChatJournalSlot];

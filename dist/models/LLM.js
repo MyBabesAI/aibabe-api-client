@@ -29,6 +29,7 @@ exports.LLM = {
     Qwen3: 'qwen3',
     Qwen3Premium: 'qwen3_premium',
     Gemma4Instruct: 'gemma4_instruct',
+    Qwen4Instruct: 'qwen4_instruct',
     Serenity: 'serenity',
     Scarlett: 'scarlett',
     ScarlettPremium: 'scarlett_premium',

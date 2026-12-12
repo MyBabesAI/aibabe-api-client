@@ -21,6 +21,7 @@ export declare const ChatJournalSlot: {
     readonly Position: "position";
     readonly Clothing: "clothing";
     readonly Relationship: "relationship";
+    readonly Acts: "acts";
     readonly History: "history";
 };
 export type ChatJournalSlot = typeof ChatJournalSlot[keyof typeof ChatJournalSlot];
