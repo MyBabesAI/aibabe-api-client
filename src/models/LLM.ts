@@ -23,7 +23,7 @@ export const LLM = {
     Qwen3: 'qwen3',
     Qwen3Premium: 'qwen3_premium',
     Gemma4Instruct: 'gemma4_instruct',
-    Qwen4Instruct: 'qwen4_instruct',
+    Qwen4Abliterated: 'qwen4-abliterated',
     Serenity: 'serenity',
     Scarlett: 'scarlett',
     ScarlettPremium: 'scarlett_premium',
