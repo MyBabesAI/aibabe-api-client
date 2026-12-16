@@ -347,7 +347,6 @@ src/models/LoraLevel.ts
 src/models/LoraName.ts
 src/models/MarketingCampaignName.ts
 src/models/MediaOrigin.ts
-src/models/MemoracekType.ts
 src/models/MentionCandidate.ts
 src/models/MentionStyle.ts
 src/models/MessageCheckResponse.ts
@@ -551,8 +550,6 @@ src/models/SeduceDifficulty.ts
 src/models/SeedConversationResponse.ts
 src/models/SeedanceImageToVideoCompletionPayload.ts
 src/models/SeedanceImageToVideoResponse.ts
-src/models/SendCustomMemoracekRequest.ts
-src/models/SendMemoracekRequest.ts
 src/models/ServiceTokenResponse.ts
 src/models/SexualOrientation.ts
 src/models/ShareReviewNotification.ts
