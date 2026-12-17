@@ -457,7 +457,6 @@ __exportStar(require("./PostStoryVideoRequest"), exports);
 __exportStar(require("./PostType"), exports);
 __exportStar(require("./PostUserPreferencesOnboardingRequest"), exports);
 __exportStar(require("./PostUserRequest"), exports);
-__exportStar(require("./PostVastAIStatus"), exports);
 __exportStar(require("./PostVerifyPublicUsernameRequest"), exports);
 __exportStar(require("./PostVerifyPublicUsernameResponse"), exports);
 __exportStar(require("./PreferenceOption"), exports);

@@ -78,7 +78,6 @@ function PostCustomChatbotV2PayloadFromJSONTyped(json, ignoreDiscriminator) {
         'clientId': json['client_id'],
         'name': json['name'] == null ? undefined : json['name'],
         'referenceAudioId': json['reference_audio_id'] == null ? undefined : json['reference_audio_id'],
-        'userId': json['user_id'] == null ? undefined : json['user_id'],
         'language': json['language'] == null ? undefined : (0, Language_1.LanguageFromJSON)(json['language']),
     };
 }
@@ -108,7 +107,6 @@ function PostCustomChatbotV2PayloadToJSONTyped(value, ignoreDiscriminator = fals
         'client_id': value['clientId'],
         'name': value['name'],
         'reference_audio_id': value['referenceAudioId'],
-        'user_id': value['userId'],
         'language': (0, Language_1.LanguageToJSON)(value['language']),
     };
 }

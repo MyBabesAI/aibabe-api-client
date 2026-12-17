@@ -10,10 +10,6 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { PostVastAIStatus } from '../models/index';
-export interface VastaiStatusWebhookWebhookInstanceStatusPostRequest {
-    postVastAIStatus: PostVastAIStatus;
-}
 /**
  *
  */
@@ -34,15 +30,5 @@ export declare class WebhookApi extends runtime.BaseAPI {
      * Truevo
      */
     truevoWebhookTruevoPost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
-    /**
-     * Vastai Status Webhook
-     * @deprecated
-     */
-    vastaiStatusWebhookWebhookInstanceStatusPostRaw(requestParameters: VastaiStatusWebhookWebhookInstanceStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
-    /**
-     * Vastai Status Webhook
-     * @deprecated
-     */
-    vastaiStatusWebhookWebhookInstanceStatusPost(requestParameters: VastaiStatusWebhookWebhookInstanceStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
 }
 //# sourceMappingURL=WebhookApi.d.ts.map
