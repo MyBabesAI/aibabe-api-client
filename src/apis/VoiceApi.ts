@@ -87,11 +87,6 @@ export interface ListAudioVoiceListGetRequest {
     limit?: number;
 }
 
-export interface StreamVoiceStreamAudioIdGetRequest {
-    audioId: string;
-    serverUrl: string;
-}
-
 /**
  * 
  */
@@ -475,79 +470,6 @@ export class VoiceApi extends runtime.BaseAPI {
     async listReferencesVoiceReferencesGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
         const response = await this.listReferencesVoiceReferencesGetRaw(initOverrides);
         return await response.value();
-    }
-
-    /**
-     * Stream Text To Speech
-     */
-    async streamTextToSpeechVoiceStreamTextToSpeechGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        const response = await this.request({
-            path: `/voice/stream-text-to-speech`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse<any>(response);
-        } else {
-            return new runtime.TextApiResponse(response) as any;
-        }
-    }
-
-    /**
-     * Stream Text To Speech
-     */
-    async streamTextToSpeechVoiceStreamTextToSpeechGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
-        const response = await this.streamTextToSpeechVoiceStreamTextToSpeechGetRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Stream
-     */
-    async streamVoiceStreamAudioIdGetRaw(requestParameters: StreamVoiceStreamAudioIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        if (requestParameters['audioId'] == null) {
-            throw new runtime.RequiredError(
-                'audioId',
-                'Required parameter "audioId" was null or undefined when calling streamVoiceStreamAudioIdGet().'
-            );
-        }
-
-        if (requestParameters['serverUrl'] == null) {
-            throw new runtime.RequiredError(
-                'serverUrl',
-                'Required parameter "serverUrl" was null or undefined when calling streamVoiceStreamAudioIdGet().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        if (requestParameters['serverUrl'] != null) {
-            queryParameters['server_url'] = requestParameters['serverUrl'];
-        }
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        const response = await this.request({
-            path: `/voice/stream/{audio_id}`.replace(`{${"audio_id"}}`, encodeURIComponent(String(requestParameters['audioId']))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.VoidApiResponse(response);
-    }
-
-    /**
-     * Stream
-     */
-    async streamVoiceStreamAudioIdGet(requestParameters: StreamVoiceStreamAudioIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.streamVoiceStreamAudioIdGetRaw(requestParameters, initOverrides);
     }
 
     /**

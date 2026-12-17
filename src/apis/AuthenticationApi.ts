@@ -50,6 +50,7 @@ export interface CreateUserAuthUserPostRequest {
 
 export interface DicordCallbackAuthCallbackDiscordGetRequest {
     code: string;
+    state?: string | null;
 }
 
 export interface EmailVerifyAuthUserVerifyAccountGetRequest {
@@ -59,6 +60,7 @@ export interface EmailVerifyAuthUserVerifyAccountGetRequest {
 
 export interface GoogleCallbackAuthCallbackGoogleGetRequest {
     code: string;
+    state?: string | null;
 }
 
 export interface LoginAuthLoginPostRequest {
@@ -93,6 +95,7 @@ export interface ServiceTokenAuthServiceTokenPostRequest {
 
 export interface XCallbackAuthCallbackXGetRequest {
     code: string;
+    state?: string | null;
 }
 
 /**
@@ -162,6 +165,10 @@ export class AuthenticationApi extends runtime.BaseAPI {
 
         if (requestParameters['code'] != null) {
             queryParameters['code'] = requestParameters['code'];
+        }
+
+        if (requestParameters['state'] != null) {
+            queryParameters['state'] = requestParameters['state'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -248,6 +255,10 @@ export class AuthenticationApi extends runtime.BaseAPI {
 
         if (requestParameters['code'] != null) {
             queryParameters['code'] = requestParameters['code'];
+        }
+
+        if (requestParameters['state'] != null) {
+            queryParameters['state'] = requestParameters['state'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -639,6 +650,10 @@ export class AuthenticationApi extends runtime.BaseAPI {
 
         if (requestParameters['code'] != null) {
             queryParameters['code'] = requestParameters['code'];
+        }
+
+        if (requestParameters['state'] != null) {
+            queryParameters['state'] = requestParameters['state'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
