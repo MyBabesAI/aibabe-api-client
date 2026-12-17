@@ -169,12 +169,12 @@ export declare class AuthenticationApi extends runtime.BaseAPI {
      */
     serviceTokenAuthServiceTokenPost(requestParameters: ServiceTokenAuthServiceTokenPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServiceTokenResponse>;
     /**
-     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201) when `create_account` asks for that.
      * Verify Login Code
      */
     verifyLoginCodeAuthEmailCodeVerifyPostRaw(requestParameters: VerifyLoginCodeAuthEmailCodeVerifyPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UserInfoResponse>>;
     /**
-     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201) when `create_account` asks for that.
      * Verify Login Code
      */
     verifyLoginCodeAuthEmailCodeVerifyPost(requestParameters: VerifyLoginCodeAuthEmailCodeVerifyPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UserInfoResponse>;

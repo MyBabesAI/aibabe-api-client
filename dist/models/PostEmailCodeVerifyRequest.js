@@ -38,6 +38,7 @@ function PostEmailCodeVerifyRequestFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'email': json['email'],
         'code': json['code'],
+        'createAccount': json['create_account'] == null ? undefined : json['create_account'],
     };
 }
 function PostEmailCodeVerifyRequestToJSON(json) {
@@ -50,6 +51,7 @@ function PostEmailCodeVerifyRequestToJSONTyped(value, ignoreDiscriminator = fals
     return {
         'email': value['email'],
         'code': value['code'],
+        'create_account': value['createAccount'],
     };
 }
 //# sourceMappingURL=PostEmailCodeVerifyRequest.js.map

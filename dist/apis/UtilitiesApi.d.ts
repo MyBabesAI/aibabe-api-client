@@ -10,13 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { GetExceptionsResponse, SendCustomMemoracekRequest, SendMemoracekRequest } from '../models/index';
-export interface SendCustomMemoracekUtilsSendMemoracekCustomPostRequest {
-    sendCustomMemoracekRequest: SendCustomMemoracekRequest;
-}
-export interface SendMemoracekUtilsSendMemoracekPostRequest {
-    sendMemoracekRequest: SendMemoracekRequest;
-}
+import type { GetExceptionsResponse } from '../models/index';
 /**
  *
  */
@@ -37,29 +31,5 @@ export declare class UtilitiesApi extends runtime.BaseAPI {
      * Get Errors
      */
     getErrorsUtilsExceptionsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetExceptionsResponse>;
-    /**
-     * Send Custom Memoracek
-     */
-    sendCustomMemoracekUtilsSendMemoracekCustomPostRaw(requestParameters: SendCustomMemoracekUtilsSendMemoracekCustomPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
-    /**
-     * Send Custom Memoracek
-     */
-    sendCustomMemoracekUtilsSendMemoracekCustomPost(requestParameters: SendCustomMemoracekUtilsSendMemoracekCustomPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
-    /**
-     * Send Error Message
-     */
-    sendErrorMessageUtilsSendErrorMessagePostRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
-    /**
-     * Send Error Message
-     */
-    sendErrorMessageUtilsSendErrorMessagePost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
-    /**
-     * Send Memoracek
-     */
-    sendMemoracekUtilsSendMemoracekPostRaw(requestParameters: SendMemoracekUtilsSendMemoracekPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
-    /**
-     * Send Memoracek
-     */
-    sendMemoracekUtilsSendMemoracekPost(requestParameters: SendMemoracekUtilsSendMemoracekPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
 }
 //# sourceMappingURL=UtilitiesApi.d.ts.map

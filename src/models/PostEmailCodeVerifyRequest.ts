@@ -26,11 +26,17 @@ export interface PostEmailCodeVerifyRequest {
      */
     email: string;
     /**
-     * The six digits from the mail
+     * The six letters and digits from the mail, in either case
      * @type {string}
      * @memberof PostEmailCodeVerifyRequest
      */
     code: string;
+    /**
+     * Whether an address without an account gets one. Without it the answer is 409 and the code keeps working, so the caller can ask first: a returning customer may have typed another address than their account has
+     * @type {boolean}
+     * @memberof PostEmailCodeVerifyRequest
+     */
+    createAccount?: boolean;
 }
 
 /**
@@ -54,6 +60,7 @@ export function PostEmailCodeVerifyRequestFromJSONTyped(json: any, ignoreDiscrim
         
         'email': json['email'],
         'code': json['code'],
+        'createAccount': json['create_account'] == null ? undefined : json['create_account'],
     };
 }
 
@@ -70,6 +77,7 @@ export function PostEmailCodeVerifyRequestToJSONTyped(value?: PostEmailCodeVerif
         
         'email': value['email'],
         'code': value['code'],
+        'create_account': value['createAccount'],
     };
 }
 

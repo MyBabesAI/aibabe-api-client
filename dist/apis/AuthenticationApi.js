@@ -480,7 +480,7 @@ class AuthenticationApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201) when `create_account` asks for that.
      * Verify Login Code
      */
     async verifyLoginCodeAuthEmailCodeVerifyPostRaw(requestParameters, initOverrides) {
@@ -500,7 +500,7 @@ class AuthenticationApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.UserInfoResponseFromJSON)(jsonValue));
     }
     /**
-     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201) when `create_account` asks for that.
      * Verify Login Code
      */
     async verifyLoginCodeAuthEmailCodeVerifyPost(requestParameters, initOverrides) {

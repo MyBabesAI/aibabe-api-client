@@ -28,6 +28,7 @@ export const ExceptionCode = {
     AuthCodeInvalid: 'auth_code_invalid',
     AuthCodeUnavailable: 'auth_code_unavailable',
     AuthCodeRecentlySent: 'auth_code_recently_sent',
+    AuthCodeNoAccount: 'auth_code_no_account',
     MonitoringInvalidClient: 'monitoring_invalid_client',
     MonitoringUnsupportedGrantType: 'monitoring_unsupported_grant_type',
     MonitoringInvalidScope: 'monitoring_invalid_scope',

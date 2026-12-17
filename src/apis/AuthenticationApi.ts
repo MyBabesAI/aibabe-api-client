@@ -680,7 +680,7 @@ export class AuthenticationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201) when `create_account` asks for that.
      * Verify Login Code
      */
     async verifyLoginCodeAuthEmailCodeVerifyPostRaw(requestParameters: VerifyLoginCodeAuthEmailCodeVerifyPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UserInfoResponse>> {
@@ -709,7 +709,7 @@ export class AuthenticationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201).
+     * Sign in with the code from the mail: the account of that address (200), or a new one for it (201) when `create_account` asks for that.
      * Verify Login Code
      */
     async verifyLoginCodeAuthEmailCodeVerifyPost(requestParameters: VerifyLoginCodeAuthEmailCodeVerifyPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UserInfoResponse> {
