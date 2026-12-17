@@ -228,12 +228,6 @@ export interface PostCustomChatbotV2Payload {
     referenceAudioId?: string;
     /**
      * 
-     * @type {string}
-     * @memberof PostCustomChatbotV2Payload
-     */
-    userId?: string | null;
-    /**
-     * 
      * @type {Language}
      * @memberof PostCustomChatbotV2Payload
      */
@@ -284,7 +278,6 @@ export function PostCustomChatbotV2PayloadFromJSONTyped(json: any, ignoreDiscrim
         'clientId': json['client_id'],
         'name': json['name'] == null ? undefined : json['name'],
         'referenceAudioId': json['reference_audio_id'] == null ? undefined : json['reference_audio_id'],
-        'userId': json['user_id'] == null ? undefined : json['user_id'],
         'language': json['language'] == null ? undefined : LanguageFromJSON(json['language']),
     };
 }
@@ -318,7 +311,6 @@ export function PostCustomChatbotV2PayloadToJSONTyped(value?: PostCustomChatbotV
         'client_id': value['clientId'],
         'name': value['name'],
         'reference_audio_id': value['referenceAudioId'],
-        'user_id': value['userId'],
         'language': LanguageToJSON(value['language']),
     };
 }

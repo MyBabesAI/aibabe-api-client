@@ -476,7 +476,6 @@ src/models/PostStoryVideoRequest.ts
 src/models/PostType.ts
 src/models/PostUserPreferencesOnboardingRequest.ts
 src/models/PostUserRequest.ts
-src/models/PostVastAIStatus.ts
 src/models/PostVerifyPublicUsernameRequest.ts
 src/models/PostVerifyPublicUsernameResponse.ts
 src/models/PreferenceOption.ts

@@ -48,7 +48,6 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.WebhookApi = void 0;
 const runtime = __importStar(require("../runtime"));
-const index_1 = require("../models/index");
 /**
  *
  */
@@ -103,39 +102,6 @@ class WebhookApi extends runtime.BaseAPI {
      */
     async truevoWebhookTruevoPost(initOverrides) {
         const response = await this.truevoWebhookTruevoPostRaw(initOverrides);
-        return await response.value();
-    }
-    /**
-     * Vastai Status Webhook
-     * @deprecated
-     */
-    async vastaiStatusWebhookWebhookInstanceStatusPostRaw(requestParameters, initOverrides) {
-        if (requestParameters['postVastAIStatus'] == null) {
-            throw new runtime.RequiredError('postVastAIStatus', 'Required parameter "postVastAIStatus" was null or undefined when calling vastaiStatusWebhookWebhookInstanceStatusPost().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        headerParameters['Content-Type'] = 'application/json';
-        const response = await this.request({
-            path: `/webhook/instance/status`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: (0, index_1.PostVastAIStatusToJSON)(requestParameters['postVastAIStatus']),
-        }, initOverrides);
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse(response);
-        }
-        else {
-            return new runtime.TextApiResponse(response);
-        }
-    }
-    /**
-     * Vastai Status Webhook
-     * @deprecated
-     */
-    async vastaiStatusWebhookWebhookInstanceStatusPost(requestParameters, initOverrides) {
-        const response = await this.vastaiStatusWebhookWebhookInstanceStatusPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 }

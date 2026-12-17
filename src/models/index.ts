@@ -441,7 +441,6 @@ export * from './PostStoryVideoRequest';
 export * from './PostType';
 export * from './PostUserPreferencesOnboardingRequest';
 export * from './PostUserRequest';
-export * from './PostVastAIStatus';
 export * from './PostVerifyPublicUsernameRequest';
 export * from './PostVerifyPublicUsernameResponse';
 export * from './PreferenceOption';
