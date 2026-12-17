@@ -17,6 +17,7 @@ export interface CreateUserAuthUserPostRequest {
 }
 export interface DicordCallbackAuthCallbackDiscordGetRequest {
     code: string;
+    state?: string | null;
 }
 export interface EmailVerifyAuthUserVerifyAccountGetRequest {
     verificationCode: string;
@@ -24,6 +25,7 @@ export interface EmailVerifyAuthUserVerifyAccountGetRequest {
 }
 export interface GoogleCallbackAuthCallbackGoogleGetRequest {
     code: string;
+    state?: string | null;
 }
 export interface LoginAuthLoginPostRequest {
     postLogin: PostLogin;
@@ -51,6 +53,7 @@ export interface ServiceTokenAuthServiceTokenPostRequest {
 }
 export interface XCallbackAuthCallbackXGetRequest {
     code: string;
+    state?: string | null;
 }
 /**
  *

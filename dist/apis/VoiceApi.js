@@ -339,61 +339,6 @@ class VoiceApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Stream Text To Speech
-     */
-    async streamTextToSpeechVoiceStreamTextToSpeechGetRaw(initOverrides) {
-        const queryParameters = {};
-        const headerParameters = {};
-        const response = await this.request({
-            path: `/voice/stream-text-to-speech`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse(response);
-        }
-        else {
-            return new runtime.TextApiResponse(response);
-        }
-    }
-    /**
-     * Stream Text To Speech
-     */
-    async streamTextToSpeechVoiceStreamTextToSpeechGet(initOverrides) {
-        const response = await this.streamTextToSpeechVoiceStreamTextToSpeechGetRaw(initOverrides);
-        return await response.value();
-    }
-    /**
-     * Stream
-     */
-    async streamVoiceStreamAudioIdGetRaw(requestParameters, initOverrides) {
-        if (requestParameters['audioId'] == null) {
-            throw new runtime.RequiredError('audioId', 'Required parameter "audioId" was null or undefined when calling streamVoiceStreamAudioIdGet().');
-        }
-        if (requestParameters['serverUrl'] == null) {
-            throw new runtime.RequiredError('serverUrl', 'Required parameter "serverUrl" was null or undefined when calling streamVoiceStreamAudioIdGet().');
-        }
-        const queryParameters = {};
-        if (requestParameters['serverUrl'] != null) {
-            queryParameters['server_url'] = requestParameters['serverUrl'];
-        }
-        const headerParameters = {};
-        const response = await this.request({
-            path: `/voice/stream/{audio_id}`.replace(`{${"audio_id"}}`, encodeURIComponent(String(requestParameters['audioId']))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        return new runtime.VoidApiResponse(response);
-    }
-    /**
-     * Stream
-     */
-    async streamVoiceStreamAudioIdGet(requestParameters, initOverrides) {
-        await this.streamVoiceStreamAudioIdGetRaw(requestParameters, initOverrides);
-    }
-    /**
      * Voice Mock
      */
     async voiceMockVoiceVoiceMockGetRaw(initOverrides) {

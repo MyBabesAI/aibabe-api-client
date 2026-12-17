@@ -15,14 +15,16 @@ export interface AttachmentVideoVideoIdAttachmentGetRequest {
     videoId: string;
     videoName: string;
 }
-export interface CallbackVideoCallbackGenerationIdPostRequest {
+export interface CallbackVideoCallbackTokenGenerationIdPostRequest {
     generationId: string;
-    status: CallbackVideoCallbackGenerationIdPostStatusEnum;
+    token: string;
+    status: CallbackVideoCallbackTokenGenerationIdPostStatusEnum;
     errorMessage?: string | null;
 }
-export interface ChatCallbackVideoCallbackChatGenerationIdPostRequest {
+export interface ChatCallbackVideoCallbackChatTokenGenerationIdPostRequest {
     generationId: string;
-    status: ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum;
+    token: string;
+    status: ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum;
     errorMessage?: string | null;
 }
 export interface CompleteSeedanceExtendVideoVideoSeedanceExtendCompletePostRequest {
@@ -43,9 +45,10 @@ export interface CompleteWanVideoVideoWanCompletePostRequest {
 export interface DeleteVideoVideoVideoIdDeleteRequest {
     videoId: string;
 }
-export interface ExtendCallbackVideoExtendCallbackGenerationIdPostRequest {
+export interface ExtendCallbackVideoExtendCallbackTokenGenerationIdPostRequest {
     generationId: string;
-    status: ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum;
+    token: string;
+    status: ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum;
     errorMessage?: string | null;
 }
 export interface ExtendVideoVideoExtendPostRequest {
@@ -140,19 +143,19 @@ export declare class VideoApi extends runtime.BaseAPI {
     /**
      * Callback
      */
-    callbackVideoCallbackGenerationIdPostRaw(requestParameters: CallbackVideoCallbackGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
+    callbackVideoCallbackTokenGenerationIdPostRaw(requestParameters: CallbackVideoCallbackTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
     /**
      * Callback
      */
-    callbackVideoCallbackGenerationIdPost(requestParameters: CallbackVideoCallbackGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
+    callbackVideoCallbackTokenGenerationIdPost(requestParameters: CallbackVideoCallbackTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
     /**
      * Chat Callback
      */
-    chatCallbackVideoCallbackChatGenerationIdPostRaw(requestParameters: ChatCallbackVideoCallbackChatGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
+    chatCallbackVideoCallbackChatTokenGenerationIdPostRaw(requestParameters: ChatCallbackVideoCallbackChatTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
     /**
      * Chat Callback
      */
-    chatCallbackVideoCallbackChatGenerationIdPost(requestParameters: ChatCallbackVideoCallbackChatGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
+    chatCallbackVideoCallbackChatTokenGenerationIdPost(requestParameters: ChatCallbackVideoCallbackChatTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
     /**
      * Complete Seedance Extend Video
      */
@@ -204,11 +207,11 @@ export declare class VideoApi extends runtime.BaseAPI {
     /**
      * Extend Callback
      */
-    extendCallbackVideoExtendCallbackGenerationIdPostRaw(requestParameters: ExtendCallbackVideoExtendCallbackGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
+    extendCallbackVideoExtendCallbackTokenGenerationIdPostRaw(requestParameters: ExtendCallbackVideoExtendCallbackTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
     /**
      * Extend Callback
      */
-    extendCallbackVideoExtendCallbackGenerationIdPost(requestParameters: ExtendCallbackVideoExtendCallbackGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
+    extendCallbackVideoExtendCallbackTokenGenerationIdPost(requestParameters: ExtendCallbackVideoExtendCallbackTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
     /**
      * Extend Video
      */
@@ -385,27 +388,27 @@ export declare class VideoApi extends runtime.BaseAPI {
 /**
  * @export
  */
-export declare const CallbackVideoCallbackGenerationIdPostStatusEnum: {
+export declare const CallbackVideoCallbackTokenGenerationIdPostStatusEnum: {
     readonly Finished: "finished";
     readonly Failed: "failed";
 };
-export type CallbackVideoCallbackGenerationIdPostStatusEnum = typeof CallbackVideoCallbackGenerationIdPostStatusEnum[keyof typeof CallbackVideoCallbackGenerationIdPostStatusEnum];
+export type CallbackVideoCallbackTokenGenerationIdPostStatusEnum = typeof CallbackVideoCallbackTokenGenerationIdPostStatusEnum[keyof typeof CallbackVideoCallbackTokenGenerationIdPostStatusEnum];
 /**
  * @export
  */
-export declare const ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum: {
+export declare const ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum: {
     readonly Finished: "finished";
     readonly Failed: "failed";
 };
-export type ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum = typeof ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum[keyof typeof ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum];
+export type ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum = typeof ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum[keyof typeof ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum];
 /**
  * @export
  */
-export declare const ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum: {
+export declare const ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum: {
     readonly Finished: "finished";
     readonly Failed: "failed";
 };
-export type ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum = typeof ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum[keyof typeof ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum];
+export type ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum = typeof ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum[keyof typeof ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum];
 /**
  * @export
  */
