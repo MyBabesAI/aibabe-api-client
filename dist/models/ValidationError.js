@@ -42,6 +42,8 @@ function ValidationErrorFromJSONTyped(json, ignoreDiscriminator) {
         'loc': (json['loc'].map(ValidationErrorLocInner_1.ValidationErrorLocInnerFromJSON)),
         'msg': json['msg'],
         'type': json['type'],
+        'input': json['input'] == null ? undefined : json['input'],
+        'ctx': json['ctx'] == null ? undefined : json['ctx'],
     };
 }
 function ValidationErrorToJSON(json) {
@@ -55,6 +57,8 @@ function ValidationErrorToJSONTyped(value, ignoreDiscriminator = false) {
         'loc': (value['loc'].map(ValidationErrorLocInner_1.ValidationErrorLocInnerToJSON)),
         'msg': value['msg'],
         'type': value['type'],
+        'input': value['input'],
+        'ctx': value['ctx'],
     };
 }
 //# sourceMappingURL=ValidationError.js.map
