@@ -14,20 +14,6 @@
 
 
 import * as runtime from '../runtime';
-import type {
-  HTTPValidationError,
-  PostVastAIStatus,
-} from '../models/index';
-import {
-    HTTPValidationErrorFromJSON,
-    HTTPValidationErrorToJSON,
-    PostVastAIStatusFromJSON,
-    PostVastAIStatusToJSON,
-} from '../models/index';
-
-export interface VastaiStatusWebhookWebhookInstanceStatusPostRequest {
-    postVastAIStatus: PostVastAIStatus;
-}
 
 /**
  * 
@@ -91,48 +77,6 @@ export class WebhookApi extends runtime.BaseAPI {
      */
     async truevoWebhookTruevoPost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
         const response = await this.truevoWebhookTruevoPostRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Vastai Status Webhook
-     * @deprecated
-     */
-    async vastaiStatusWebhookWebhookInstanceStatusPostRaw(requestParameters: VastaiStatusWebhookWebhookInstanceStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
-        if (requestParameters['postVastAIStatus'] == null) {
-            throw new runtime.RequiredError(
-                'postVastAIStatus',
-                'Required parameter "postVastAIStatus" was null or undefined when calling vastaiStatusWebhookWebhookInstanceStatusPost().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        const response = await this.request({
-            path: `/webhook/instance/status`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: PostVastAIStatusToJSON(requestParameters['postVastAIStatus']),
-        }, initOverrides);
-
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse<any>(response);
-        } else {
-            return new runtime.TextApiResponse(response) as any;
-        }
-    }
-
-    /**
-     * Vastai Status Webhook
-     * @deprecated
-     */
-    async vastaiStatusWebhookWebhookInstanceStatusPost(requestParameters: VastaiStatusWebhookWebhookInstanceStatusPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
-        const response = await this.vastaiStatusWebhookWebhookInstanceStatusPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

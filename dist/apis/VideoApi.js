@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum = exports.GenerateWanVideoDirectVideoWanGeneratePostProviderEnum = exports.GenerateSeedanceVideoVideoSeedanceGeneratePostRatioEnum = exports.GenerateSeedanceVideoVideoSeedanceGeneratePostImageRoleEnum = exports.ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum = exports.ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum = exports.CallbackVideoCallbackGenerationIdPostStatusEnum = exports.VideoApi = void 0;
+exports.GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum = exports.GenerateWanVideoDirectVideoWanGeneratePostProviderEnum = exports.GenerateSeedanceVideoVideoSeedanceGeneratePostRatioEnum = exports.GenerateSeedanceVideoVideoSeedanceGeneratePostImageRoleEnum = exports.ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum = exports.ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum = exports.CallbackVideoCallbackTokenGenerationIdPostStatusEnum = exports.VideoApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -91,12 +91,15 @@ class VideoApi extends runtime.BaseAPI {
     /**
      * Callback
      */
-    async callbackVideoCallbackGenerationIdPostRaw(requestParameters, initOverrides) {
+    async callbackVideoCallbackTokenGenerationIdPostRaw(requestParameters, initOverrides) {
         if (requestParameters['generationId'] == null) {
-            throw new runtime.RequiredError('generationId', 'Required parameter "generationId" was null or undefined when calling callbackVideoCallbackGenerationIdPost().');
+            throw new runtime.RequiredError('generationId', 'Required parameter "generationId" was null or undefined when calling callbackVideoCallbackTokenGenerationIdPost().');
+        }
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError('token', 'Required parameter "token" was null or undefined when calling callbackVideoCallbackTokenGenerationIdPost().');
         }
         if (requestParameters['status'] == null) {
-            throw new runtime.RequiredError('status', 'Required parameter "status" was null or undefined when calling callbackVideoCallbackGenerationIdPost().');
+            throw new runtime.RequiredError('status', 'Required parameter "status" was null or undefined when calling callbackVideoCallbackTokenGenerationIdPost().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -120,7 +123,7 @@ class VideoApi extends runtime.BaseAPI {
             formParams.append('error_message', requestParameters['errorMessage']);
         }
         const response = await this.request({
-            path: `/video/callback/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))),
+            path: `/video/callback/{token}/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))).replace(`{${"token"}}`, encodeURIComponent(String(requestParameters['token']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -136,19 +139,22 @@ class VideoApi extends runtime.BaseAPI {
     /**
      * Callback
      */
-    async callbackVideoCallbackGenerationIdPost(requestParameters, initOverrides) {
-        const response = await this.callbackVideoCallbackGenerationIdPostRaw(requestParameters, initOverrides);
+    async callbackVideoCallbackTokenGenerationIdPost(requestParameters, initOverrides) {
+        const response = await this.callbackVideoCallbackTokenGenerationIdPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
      * Chat Callback
      */
-    async chatCallbackVideoCallbackChatGenerationIdPostRaw(requestParameters, initOverrides) {
+    async chatCallbackVideoCallbackChatTokenGenerationIdPostRaw(requestParameters, initOverrides) {
         if (requestParameters['generationId'] == null) {
-            throw new runtime.RequiredError('generationId', 'Required parameter "generationId" was null or undefined when calling chatCallbackVideoCallbackChatGenerationIdPost().');
+            throw new runtime.RequiredError('generationId', 'Required parameter "generationId" was null or undefined when calling chatCallbackVideoCallbackChatTokenGenerationIdPost().');
+        }
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError('token', 'Required parameter "token" was null or undefined when calling chatCallbackVideoCallbackChatTokenGenerationIdPost().');
         }
         if (requestParameters['status'] == null) {
-            throw new runtime.RequiredError('status', 'Required parameter "status" was null or undefined when calling chatCallbackVideoCallbackChatGenerationIdPost().');
+            throw new runtime.RequiredError('status', 'Required parameter "status" was null or undefined when calling chatCallbackVideoCallbackChatTokenGenerationIdPost().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -172,7 +178,7 @@ class VideoApi extends runtime.BaseAPI {
             formParams.append('error_message', requestParameters['errorMessage']);
         }
         const response = await this.request({
-            path: `/video/callback/chat/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))),
+            path: `/video/callback/chat/{token}/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))).replace(`{${"token"}}`, encodeURIComponent(String(requestParameters['token']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -188,8 +194,8 @@ class VideoApi extends runtime.BaseAPI {
     /**
      * Chat Callback
      */
-    async chatCallbackVideoCallbackChatGenerationIdPost(requestParameters, initOverrides) {
-        const response = await this.chatCallbackVideoCallbackChatGenerationIdPostRaw(requestParameters, initOverrides);
+    async chatCallbackVideoCallbackChatTokenGenerationIdPost(requestParameters, initOverrides) {
+        const response = await this.chatCallbackVideoCallbackChatTokenGenerationIdPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -379,12 +385,15 @@ class VideoApi extends runtime.BaseAPI {
     /**
      * Extend Callback
      */
-    async extendCallbackVideoExtendCallbackGenerationIdPostRaw(requestParameters, initOverrides) {
+    async extendCallbackVideoExtendCallbackTokenGenerationIdPostRaw(requestParameters, initOverrides) {
         if (requestParameters['generationId'] == null) {
-            throw new runtime.RequiredError('generationId', 'Required parameter "generationId" was null or undefined when calling extendCallbackVideoExtendCallbackGenerationIdPost().');
+            throw new runtime.RequiredError('generationId', 'Required parameter "generationId" was null or undefined when calling extendCallbackVideoExtendCallbackTokenGenerationIdPost().');
+        }
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError('token', 'Required parameter "token" was null or undefined when calling extendCallbackVideoExtendCallbackTokenGenerationIdPost().');
         }
         if (requestParameters['status'] == null) {
-            throw new runtime.RequiredError('status', 'Required parameter "status" was null or undefined when calling extendCallbackVideoExtendCallbackGenerationIdPost().');
+            throw new runtime.RequiredError('status', 'Required parameter "status" was null or undefined when calling extendCallbackVideoExtendCallbackTokenGenerationIdPost().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -408,7 +417,7 @@ class VideoApi extends runtime.BaseAPI {
             formParams.append('error_message', requestParameters['errorMessage']);
         }
         const response = await this.request({
-            path: `/video/extend/callback/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))),
+            path: `/video/extend/callback/{token}/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))).replace(`{${"token"}}`, encodeURIComponent(String(requestParameters['token']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -424,8 +433,8 @@ class VideoApi extends runtime.BaseAPI {
     /**
      * Extend Callback
      */
-    async extendCallbackVideoExtendCallbackGenerationIdPost(requestParameters, initOverrides) {
-        const response = await this.extendCallbackVideoExtendCallbackGenerationIdPostRaw(requestParameters, initOverrides);
+    async extendCallbackVideoExtendCallbackTokenGenerationIdPost(requestParameters, initOverrides) {
+        const response = await this.extendCallbackVideoExtendCallbackTokenGenerationIdPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -1051,21 +1060,21 @@ exports.VideoApi = VideoApi;
 /**
  * @export
  */
-exports.CallbackVideoCallbackGenerationIdPostStatusEnum = {
+exports.CallbackVideoCallbackTokenGenerationIdPostStatusEnum = {
     Finished: 'finished',
     Failed: 'failed'
 };
 /**
  * @export
  */
-exports.ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum = {
+exports.ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum = {
     Finished: 'finished',
     Failed: 'failed'
 };
 /**
  * @export
  */
-exports.ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum = {
+exports.ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum = {
     Finished: 'finished',
     Failed: 'failed'
 };

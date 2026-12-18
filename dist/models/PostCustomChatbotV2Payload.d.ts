@@ -139,12 +139,6 @@ export interface PostCustomChatbotV2Payload {
     referenceAudioId?: string;
     /**
      *
-     * @type {string}
-     * @memberof PostCustomChatbotV2Payload
-     */
-    userId?: string | null;
-    /**
-     *
      * @type {Language}
      * @memberof PostCustomChatbotV2Payload
      */

@@ -111,15 +111,17 @@ export interface AttachmentVideoVideoIdAttachmentGetRequest {
     videoName: string;
 }
 
-export interface CallbackVideoCallbackGenerationIdPostRequest {
+export interface CallbackVideoCallbackTokenGenerationIdPostRequest {
     generationId: string;
-    status: CallbackVideoCallbackGenerationIdPostStatusEnum;
+    token: string;
+    status: CallbackVideoCallbackTokenGenerationIdPostStatusEnum;
     errorMessage?: string | null;
 }
 
-export interface ChatCallbackVideoCallbackChatGenerationIdPostRequest {
+export interface ChatCallbackVideoCallbackChatTokenGenerationIdPostRequest {
     generationId: string;
-    status: ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum;
+    token: string;
+    status: ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum;
     errorMessage?: string | null;
 }
 
@@ -147,9 +149,10 @@ export interface DeleteVideoVideoVideoIdDeleteRequest {
     videoId: string;
 }
 
-export interface ExtendCallbackVideoExtendCallbackGenerationIdPostRequest {
+export interface ExtendCallbackVideoExtendCallbackTokenGenerationIdPostRequest {
     generationId: string;
-    status: ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum;
+    token: string;
+    status: ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum;
     errorMessage?: string | null;
 }
 
@@ -303,18 +306,25 @@ export class VideoApi extends runtime.BaseAPI {
     /**
      * Callback
      */
-    async callbackVideoCallbackGenerationIdPostRaw(requestParameters: CallbackVideoCallbackGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
+    async callbackVideoCallbackTokenGenerationIdPostRaw(requestParameters: CallbackVideoCallbackTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
         if (requestParameters['generationId'] == null) {
             throw new runtime.RequiredError(
                 'generationId',
-                'Required parameter "generationId" was null or undefined when calling callbackVideoCallbackGenerationIdPost().'
+                'Required parameter "generationId" was null or undefined when calling callbackVideoCallbackTokenGenerationIdPost().'
+            );
+        }
+
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling callbackVideoCallbackTokenGenerationIdPost().'
             );
         }
 
         if (requestParameters['status'] == null) {
             throw new runtime.RequiredError(
                 'status',
-                'Required parameter "status" was null or undefined when calling callbackVideoCallbackGenerationIdPost().'
+                'Required parameter "status" was null or undefined when calling callbackVideoCallbackTokenGenerationIdPost().'
             );
         }
 
@@ -345,7 +355,7 @@ export class VideoApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/video/callback/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))),
+            path: `/video/callback/{token}/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))).replace(`{${"token"}}`, encodeURIComponent(String(requestParameters['token']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -362,26 +372,33 @@ export class VideoApi extends runtime.BaseAPI {
     /**
      * Callback
      */
-    async callbackVideoCallbackGenerationIdPost(requestParameters: CallbackVideoCallbackGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
-        const response = await this.callbackVideoCallbackGenerationIdPostRaw(requestParameters, initOverrides);
+    async callbackVideoCallbackTokenGenerationIdPost(requestParameters: CallbackVideoCallbackTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
+        const response = await this.callbackVideoCallbackTokenGenerationIdPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
      * Chat Callback
      */
-    async chatCallbackVideoCallbackChatGenerationIdPostRaw(requestParameters: ChatCallbackVideoCallbackChatGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
+    async chatCallbackVideoCallbackChatTokenGenerationIdPostRaw(requestParameters: ChatCallbackVideoCallbackChatTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
         if (requestParameters['generationId'] == null) {
             throw new runtime.RequiredError(
                 'generationId',
-                'Required parameter "generationId" was null or undefined when calling chatCallbackVideoCallbackChatGenerationIdPost().'
+                'Required parameter "generationId" was null or undefined when calling chatCallbackVideoCallbackChatTokenGenerationIdPost().'
+            );
+        }
+
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling chatCallbackVideoCallbackChatTokenGenerationIdPost().'
             );
         }
 
         if (requestParameters['status'] == null) {
             throw new runtime.RequiredError(
                 'status',
-                'Required parameter "status" was null or undefined when calling chatCallbackVideoCallbackChatGenerationIdPost().'
+                'Required parameter "status" was null or undefined when calling chatCallbackVideoCallbackChatTokenGenerationIdPost().'
             );
         }
 
@@ -412,7 +429,7 @@ export class VideoApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/video/callback/chat/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))),
+            path: `/video/callback/chat/{token}/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))).replace(`{${"token"}}`, encodeURIComponent(String(requestParameters['token']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -429,8 +446,8 @@ export class VideoApi extends runtime.BaseAPI {
     /**
      * Chat Callback
      */
-    async chatCallbackVideoCallbackChatGenerationIdPost(requestParameters: ChatCallbackVideoCallbackChatGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
-        const response = await this.chatCallbackVideoCallbackChatGenerationIdPostRaw(requestParameters, initOverrides);
+    async chatCallbackVideoCallbackChatTokenGenerationIdPost(requestParameters: ChatCallbackVideoCallbackChatTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
+        const response = await this.chatCallbackVideoCallbackChatTokenGenerationIdPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -674,18 +691,25 @@ export class VideoApi extends runtime.BaseAPI {
     /**
      * Extend Callback
      */
-    async extendCallbackVideoExtendCallbackGenerationIdPostRaw(requestParameters: ExtendCallbackVideoExtendCallbackGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
+    async extendCallbackVideoExtendCallbackTokenGenerationIdPostRaw(requestParameters: ExtendCallbackVideoExtendCallbackTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
         if (requestParameters['generationId'] == null) {
             throw new runtime.RequiredError(
                 'generationId',
-                'Required parameter "generationId" was null or undefined when calling extendCallbackVideoExtendCallbackGenerationIdPost().'
+                'Required parameter "generationId" was null or undefined when calling extendCallbackVideoExtendCallbackTokenGenerationIdPost().'
+            );
+        }
+
+        if (requestParameters['token'] == null) {
+            throw new runtime.RequiredError(
+                'token',
+                'Required parameter "token" was null or undefined when calling extendCallbackVideoExtendCallbackTokenGenerationIdPost().'
             );
         }
 
         if (requestParameters['status'] == null) {
             throw new runtime.RequiredError(
                 'status',
-                'Required parameter "status" was null or undefined when calling extendCallbackVideoExtendCallbackGenerationIdPost().'
+                'Required parameter "status" was null or undefined when calling extendCallbackVideoExtendCallbackTokenGenerationIdPost().'
             );
         }
 
@@ -716,7 +740,7 @@ export class VideoApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/video/extend/callback/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))),
+            path: `/video/extend/callback/{token}/{generation_id}`.replace(`{${"generation_id"}}`, encodeURIComponent(String(requestParameters['generationId']))).replace(`{${"token"}}`, encodeURIComponent(String(requestParameters['token']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -733,8 +757,8 @@ export class VideoApi extends runtime.BaseAPI {
     /**
      * Extend Callback
      */
-    async extendCallbackVideoExtendCallbackGenerationIdPost(requestParameters: ExtendCallbackVideoExtendCallbackGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
-        const response = await this.extendCallbackVideoExtendCallbackGenerationIdPostRaw(requestParameters, initOverrides);
+    async extendCallbackVideoExtendCallbackTokenGenerationIdPost(requestParameters: ExtendCallbackVideoExtendCallbackTokenGenerationIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
+        const response = await this.extendCallbackVideoExtendCallbackTokenGenerationIdPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1570,27 +1594,27 @@ export class VideoApi extends runtime.BaseAPI {
 /**
  * @export
  */
-export const CallbackVideoCallbackGenerationIdPostStatusEnum = {
+export const CallbackVideoCallbackTokenGenerationIdPostStatusEnum = {
     Finished: 'finished',
     Failed: 'failed'
 } as const;
-export type CallbackVideoCallbackGenerationIdPostStatusEnum = typeof CallbackVideoCallbackGenerationIdPostStatusEnum[keyof typeof CallbackVideoCallbackGenerationIdPostStatusEnum];
+export type CallbackVideoCallbackTokenGenerationIdPostStatusEnum = typeof CallbackVideoCallbackTokenGenerationIdPostStatusEnum[keyof typeof CallbackVideoCallbackTokenGenerationIdPostStatusEnum];
 /**
  * @export
  */
-export const ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum = {
+export const ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum = {
     Finished: 'finished',
     Failed: 'failed'
 } as const;
-export type ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum = typeof ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum[keyof typeof ChatCallbackVideoCallbackChatGenerationIdPostStatusEnum];
+export type ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum = typeof ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum[keyof typeof ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum];
 /**
  * @export
  */
-export const ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum = {
+export const ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum = {
     Finished: 'finished',
     Failed: 'failed'
 } as const;
-export type ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum = typeof ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum[keyof typeof ExtendCallbackVideoExtendCallbackGenerationIdPostStatusEnum];
+export type ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum = typeof ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum[keyof typeof ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum];
 /**
  * @export
  */

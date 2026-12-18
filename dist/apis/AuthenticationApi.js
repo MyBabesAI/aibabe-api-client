@@ -96,6 +96,9 @@ class AuthenticationApi extends runtime.BaseAPI {
         if (requestParameters['code'] != null) {
             queryParameters['code'] = requestParameters['code'];
         }
+        if (requestParameters['state'] != null) {
+            queryParameters['state'] = requestParameters['state'];
+        }
         const headerParameters = {};
         const response = await this.request({
             path: `/auth/callback/discord`,
@@ -162,6 +165,9 @@ class AuthenticationApi extends runtime.BaseAPI {
         const queryParameters = {};
         if (requestParameters['code'] != null) {
             queryParameters['code'] = requestParameters['code'];
+        }
+        if (requestParameters['state'] != null) {
+            queryParameters['state'] = requestParameters['state'];
         }
         const headerParameters = {};
         const response = await this.request({
@@ -517,6 +523,9 @@ class AuthenticationApi extends runtime.BaseAPI {
         const queryParameters = {};
         if (requestParameters['code'] != null) {
             queryParameters['code'] = requestParameters['code'];
+        }
+        if (requestParameters['state'] != null) {
+            queryParameters['state'] = requestParameters['state'];
         }
         const headerParameters = {};
         const response = await this.request({

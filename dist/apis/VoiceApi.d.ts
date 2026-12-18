@@ -39,10 +39,6 @@ export interface ListAudioVoiceListGetRequest {
     paginationToken?: string | null;
     limit?: number;
 }
-export interface StreamVoiceStreamAudioIdGetRequest {
-    audioId: string;
-    serverUrl: string;
-}
 /**
  *
  */
@@ -119,22 +115,6 @@ export declare class VoiceApi extends runtime.BaseAPI {
      * List References
      */
     listReferencesVoiceReferencesGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
-    /**
-     * Stream Text To Speech
-     */
-    streamTextToSpeechVoiceStreamTextToSpeechGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
-    /**
-     * Stream Text To Speech
-     */
-    streamTextToSpeechVoiceStreamTextToSpeechGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
-    /**
-     * Stream
-     */
-    streamVoiceStreamAudioIdGetRaw(requestParameters: StreamVoiceStreamAudioIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
-    /**
-     * Stream
-     */
-    streamVoiceStreamAudioIdGet(requestParameters: StreamVoiceStreamAudioIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
      * Voice Mock
      */
