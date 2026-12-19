@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { BlacklistRequest, DeleteUserRequest, FollowNotificationStatesResponse, GetClaimablesResponse, GetFollowedUsersResponse, GetPublicLatestUpdateResponse, GetPublicUsersResponse, PatchFollowNotificationsRequest, PatchUserPreferenceProfileRequest, PatchUserRequest, PostClaimRequest, PostDonateRequest, PostDonateResponse, PostFollowUserRequest, PostRatingRequest, PostRatingResponse, PostReportUserRequest, PostUserPreferencesOnboardingRequest, PostVerifyPublicUsernameRequest, PostVerifyPublicUsernameResponse, PublicUserInfo, PutFollowNotificationsRequest, PutPasswordRequest, PutPublicUserRequest, PutUsernameRequest, RemainingFreeUsesResponse, UserPreferenceProfile, UserPreferenceTaxonomyResponse } from '../models/index';
+import type { BlacklistRequest, DeleteUserRequest, FollowNotificationStatesResponse, GetClaimablesResponse, GetFollowedUsersResponse, GetPublicLatestUpdateResponse, GetPublicUsersResponse, PatchFollowNotificationsRequest, PatchUserPreferenceProfileRequest, PatchUserRequest, PostClaimRequest, PostDonateRequest, PostDonateResponse, PostFollowUserRequest, PostReportUserRequest, PostUserPreferencesOnboardingRequest, PostVerifyPublicUsernameRequest, PostVerifyPublicUsernameResponse, PublicUserInfo, PutFollowNotificationsRequest, PutPasswordRequest, PutPublicUserRequest, PutUsernameRequest, RemainingFreeUsesResponse, UserPreferenceProfile, UserPreferenceTaxonomyResponse } from '../models/index';
 export interface BlacklistUserUserBlacklistUserIdPatchRequest {
     userId: string;
     blacklistRequest: BlacklistRequest;
@@ -54,9 +54,6 @@ export interface PatchUserPatchRequest {
 }
 export interface PostPreferencesOnboardingUserPreferencesOnboardingPostRequest {
     postUserPreferencesOnboardingRequest: PostUserPreferencesOnboardingRequest;
-}
-export interface PostRatingUserRatingPostRequest {
-    postRatingRequest: PostRatingRequest;
 }
 export interface ReportUserUserUserIdReportPostRequest {
     userId: string;
@@ -221,14 +218,6 @@ export declare class UserApi extends runtime.BaseAPI {
      * Post Preferences Onboarding
      */
     postPreferencesOnboardingUserPreferencesOnboardingPost(requestParameters: PostPreferencesOnboardingUserPreferencesOnboardingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UserPreferenceProfile>;
-    /**
-     * Post Rating
-     */
-    postRatingUserRatingPostRaw(requestParameters: PostRatingUserRatingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostRatingResponse>>;
-    /**
-     * Post Rating
-     */
-    postRatingUserRatingPost(requestParameters: PostRatingUserRatingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostRatingResponse>;
     /**
      * Preference Taxonomy
      */

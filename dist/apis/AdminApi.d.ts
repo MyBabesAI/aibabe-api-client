@@ -27,6 +27,8 @@ export interface AgeCheckPictureAdminModerationAgeCheckPicturePictureIdPostReque
 }
 export interface AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest {
     chatbotId: string;
+    previewPostId?: string | null;
+    previewConfidence?: number | null;
 }
 export interface AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest {
     pictureId: string;
@@ -263,12 +265,12 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     ageCheckPictureAdminModerationAgeCheckPicturePictureIdPost(requestParameters: AgeCheckPictureAdminModerationAgeCheckPicturePictureIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation>;
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Check the current profile picture. Either preview option skips storage. A post ID must match the character.
      * Age Check Profile Picture
      */
     ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRaw(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminAgeEstimation>>;
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Check the current profile picture. Either preview option skips storage. A post ID must match the character.
      * Age Check Profile Picture
      */
     ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation>;
