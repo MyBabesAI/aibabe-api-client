@@ -191,6 +191,7 @@ exports.ExceptionCode = {
     InvalidPictureType: 'invalid_picture_type',
     ImageNotFound: 'image_not_found',
     ImageNotOwned: 'image_not_owned',
+    ImageGenerationInProgress: 'image_generation_in_progress',
     VideoNotFound: 'video_not_found',
     VideoGenerationInProgress: 'video_generation_in_progress',
     VideoNotOwned: 'video_not_owned',
