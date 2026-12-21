@@ -178,6 +178,7 @@ export declare const ExceptionCode: {
     readonly ImageNotFound: "image_not_found";
     readonly ImageNotOwned: "image_not_owned";
     readonly VideoNotFound: "video_not_found";
+    readonly VideoGenerationInProgress: "video_generation_in_progress";
     readonly VideoNotOwned: "video_not_owned";
     readonly ImageOrVideoNotFound: "image_or_video_not_found";
     readonly VideoUploadImageFailed: "video_upload_image_failed";

@@ -188,6 +188,7 @@ exports.ExceptionCode = {
     ImageNotFound: 'image_not_found',
     ImageNotOwned: 'image_not_owned',
     VideoNotFound: 'video_not_found',
+    VideoGenerationInProgress: 'video_generation_in_progress',
     VideoNotOwned: 'video_not_owned',
     ImageOrVideoNotFound: 'image_or_video_not_found',
     VideoUploadImageFailed: 'video_upload_image_failed',

@@ -431,8 +431,6 @@ __exportStar(require("./PostPersonaViewTextsRequest"), exports);
 __exportStar(require("./PostPersonaViewTextsResponse"), exports);
 __exportStar(require("./PostProfilePictureResponse"), exports);
 __exportStar(require("./PostPublishResponse"), exports);
-__exportStar(require("./PostRatingRequest"), exports);
-__exportStar(require("./PostRatingResponse"), exports);
 __exportStar(require("./PostReferenceImagesRequest"), exports);
 __exportStar(require("./PostReferenceImagesResponse"), exports);
 __exportStar(require("./PostReportRequest"), exports);
