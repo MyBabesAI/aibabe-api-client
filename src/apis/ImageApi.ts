@@ -27,6 +27,7 @@ import type {
   PostGenerateSceneRequest,
   PostImagenResponse,
   PostRestartServersRequest,
+  StalePictureSweepResponse,
 } from '../models/index';
 import {
     ArtStyleFromJSON,
@@ -53,6 +54,8 @@ import {
     PostImagenResponseToJSON,
     PostRestartServersRequestFromJSON,
     PostRestartServersRequestToJSON,
+    StalePictureSweepResponseFromJSON,
+    StalePictureSweepResponseToJSON,
 } from '../models/index';
 
 export interface AttachmentImagenImageIdAttachmentGetRequest {
@@ -62,6 +65,10 @@ export interface AttachmentImagenImageIdAttachmentGetRequest {
 
 export interface DeleteImageImagenImageIdDeleteRequest {
     imageId: string;
+}
+
+export interface FailStalePicturesImagenFailStalePostRequest {
+    lookbackHours?: number;
 }
 
 export interface GenerateSceneImagenGenerateScenePostRequest {
@@ -199,6 +206,36 @@ export class ImageApi extends runtime.BaseAPI {
      */
     async deleteImageImagenImageIdDelete(requestParameters: DeleteImageImagenImageIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
         const response = await this.deleteImageImagenImageIdDeleteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Fail Stale Pictures
+     */
+    async failStalePicturesImagenFailStalePostRaw(requestParameters: FailStalePicturesImagenFailStalePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StalePictureSweepResponse>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['lookbackHours'] != null) {
+            queryParameters['lookback_hours'] = requestParameters['lookbackHours'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/imagen/fail-stale`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StalePictureSweepResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Fail Stale Pictures
+     */
+    async failStalePicturesImagenFailStalePost(requestParameters: FailStalePicturesImagenFailStalePostRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StalePictureSweepResponse> {
+        const response = await this.failStalePicturesImagenFailStalePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
