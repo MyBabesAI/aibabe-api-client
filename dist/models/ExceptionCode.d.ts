@@ -315,6 +315,7 @@ export declare const ExceptionCode: {
     readonly SaleOfferNotFound: "sale_offer_not_found";
     readonly SaleOfferNotApplicable: "sale_offer_not_applicable";
     readonly SaleOfferExpired: "sale_offer_expired";
+    readonly SaleOfferCheckoutInProgress: "sale_offer_checkout_in_progress";
     readonly GiftCodeNotFoundOrUsed: "gift_code_not_found_or_used";
     readonly LeaderOnlyAction: "leader_only_action";
     readonly LeaderNotAvailable: "leader_not_available";
@@ -339,6 +340,7 @@ export declare const ExceptionCode: {
     readonly MarketingCampaignNoState: "marketing_campaign_no_state";
     readonly EpisodeNotFoundOrNotAuthorized: "episode_not_found_or_not_authorized";
     readonly EpisodeIsFree: "episode_is_free";
+    readonly EpisodePriceRaised: "episode_price_raised";
     readonly EpisodeAndVersionMismatch: "episode_and_version_mismatch";
     readonly PurchasedEpisodeAndVersionMismatch: "purchased_episode_and_version_mismatch";
     readonly PurchasedEpisodeVersionNotFound: "purchased_episode_version_not_found";

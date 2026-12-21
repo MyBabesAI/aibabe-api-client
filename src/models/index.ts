@@ -426,7 +426,6 @@ export * from './PostResendEmailRequest';
 export * from './PostRestartServersRequest';
 export * from './PostResumeSubscriptionResponse';
 export * from './PostSaleOfferEventRequest';
-export * from './PostSelfDescriptionResponse';
 export * from './PostShareGetTagsRequest';
 export * from './PostSharePublishRequest';
 export * from './PostShareTagsResponse';

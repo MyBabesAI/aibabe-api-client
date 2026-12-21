@@ -461,7 +461,6 @@ src/models/PostResendEmailRequest.ts
 src/models/PostRestartServersRequest.ts
 src/models/PostResumeSubscriptionResponse.ts
 src/models/PostSaleOfferEventRequest.ts
-src/models/PostSelfDescriptionResponse.ts
 src/models/PostShareGetTagsRequest.ts
 src/models/PostSharePublishRequest.ts
 src/models/PostShareTagsResponse.ts

@@ -442,7 +442,6 @@ __exportStar(require("./PostResendEmailRequest"), exports);
 __exportStar(require("./PostRestartServersRequest"), exports);
 __exportStar(require("./PostResumeSubscriptionResponse"), exports);
 __exportStar(require("./PostSaleOfferEventRequest"), exports);
-__exportStar(require("./PostSelfDescriptionResponse"), exports);
 __exportStar(require("./PostShareGetTagsRequest"), exports);
 __exportStar(require("./PostSharePublishRequest"), exports);
 __exportStar(require("./PostShareTagsResponse"), exports);
