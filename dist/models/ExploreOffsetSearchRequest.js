@@ -42,6 +42,7 @@ function ExploreOffsetSearchRequestFromJSONTyped(json, ignoreDiscriminator) {
         'tagFilters': json['tag_filters'] == null ? undefined : (0, CategoryValues_1.CategoryValuesFromJSON)(json['tag_filters']),
         'dateFilter': json['date_filter'] == null ? undefined : (0, DateRangeFilter_1.DateRangeFilterFromJSON)(json['date_filter']),
         'postType': json['post_type'] == null ? undefined : (0, PostType_1.PostTypeFromJSON)(json['post_type']),
+        'curated': json['curated'] == null ? undefined : json['curated'],
     };
 }
 function ExploreOffsetSearchRequestToJSON(json) {
@@ -58,6 +59,7 @@ function ExploreOffsetSearchRequestToJSONTyped(value, ignoreDiscriminator = fals
         'tag_filters': (0, CategoryValues_1.CategoryValuesToJSON)(value['tagFilters']),
         'date_filter': (0, DateRangeFilter_1.DateRangeFilterToJSON)(value['dateFilter']),
         'post_type': (0, PostType_1.PostTypeToJSON)(value['postType']),
+        'curated': value['curated'],
     };
 }
 //# sourceMappingURL=ExploreOffsetSearchRequest.js.map

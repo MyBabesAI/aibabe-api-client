@@ -58,6 +58,12 @@ export interface ExploreOffsetSearchRequest {
      * @memberof ExploreOffsetSearchRequest
      */
     postType?: PostType;
+    /**
+     *
+     * @type {boolean}
+     * @memberof ExploreOffsetSearchRequest
+     */
+    curated?: boolean;
 }
 /**
  * Check if a given object implements the ExploreOffsetSearchRequest interface.

@@ -49,6 +49,7 @@ import type {
   ConfigRefreshRequest,
   ConfigRefreshResponse,
   ContentType,
+  CreateHubRequest,
   DownscaleRequest,
   GetChatbotListResponse,
   GetConversationMessagesResponse,
@@ -57,9 +58,19 @@ import type {
   GetQualityControlRequest,
   GiftCodeType,
   HTTPValidationError,
+  HubCandidatesRequest,
+  HubCandidatesResponse,
+  HubEditorHub,
+  HubEditorHubsResponse,
+  HubEditorPostsRequest,
+  HubEditorPostsResponse,
+  HubPickCheckResponse,
   OwnerFilter,
   PostType,
+  PublishHubDraftRequest,
   PutAdminUserFeatureFlagsRequest,
+  PutHubDraftPicksRequest,
+  PutHubPickTextRequest,
   ReportCasesResponse,
   ReportOverview,
   ReportReopenRequest,
@@ -146,6 +157,8 @@ import {
     ConfigRefreshResponseToJSON,
     ContentTypeFromJSON,
     ContentTypeToJSON,
+    CreateHubRequestFromJSON,
+    CreateHubRequestToJSON,
     DownscaleRequestFromJSON,
     DownscaleRequestToJSON,
     GetChatbotListResponseFromJSON,
@@ -162,12 +175,32 @@ import {
     GiftCodeTypeToJSON,
     HTTPValidationErrorFromJSON,
     HTTPValidationErrorToJSON,
+    HubCandidatesRequestFromJSON,
+    HubCandidatesRequestToJSON,
+    HubCandidatesResponseFromJSON,
+    HubCandidatesResponseToJSON,
+    HubEditorHubFromJSON,
+    HubEditorHubToJSON,
+    HubEditorHubsResponseFromJSON,
+    HubEditorHubsResponseToJSON,
+    HubEditorPostsRequestFromJSON,
+    HubEditorPostsRequestToJSON,
+    HubEditorPostsResponseFromJSON,
+    HubEditorPostsResponseToJSON,
+    HubPickCheckResponseFromJSON,
+    HubPickCheckResponseToJSON,
     OwnerFilterFromJSON,
     OwnerFilterToJSON,
     PostTypeFromJSON,
     PostTypeToJSON,
+    PublishHubDraftRequestFromJSON,
+    PublishHubDraftRequestToJSON,
     PutAdminUserFeatureFlagsRequestFromJSON,
     PutAdminUserFeatureFlagsRequestToJSON,
+    PutHubDraftPicksRequestFromJSON,
+    PutHubDraftPicksRequestToJSON,
+    PutHubPickTextRequestFromJSON,
+    PutHubPickTextRequestToJSON,
     ReportCasesResponseFromJSON,
     ReportCasesResponseToJSON,
     ReportOverviewFromJSON,
@@ -242,6 +275,11 @@ export interface BlacklistContentAdminBlacklistContentTypeContentIdPatchRequest 
     blacklistRequest: BlacklistRequest;
 }
 
+export interface CheckHubDraftPicksAdminHubsHubIdDraftPicksCheckPostRequest {
+    hubId: string;
+    putHubDraftPicksRequest: PutHubDraftPicksRequest;
+}
+
 export interface CreateAnnouncementAdminAnnouncementsPostRequest {
     adminAnnouncementRequest: AdminAnnouncementRequest;
 }
@@ -267,6 +305,10 @@ export interface CreateBadgeAdminBadgesPostRequest {
     autoAwarded?: boolean;
 }
 
+export interface CreateHubAdminHubsPostRequest {
+    createHubRequest: CreateHubRequest;
+}
+
 export interface CreatePromotionAdminPromotionPostRequest {
     adminCreatePromotionRequest: AdminCreatePromotionRequest;
 }
@@ -275,12 +317,29 @@ export interface DeleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRequest
     announcementId: string;
 }
 
+export interface DeleteHubDraftAdminHubsHubIdDraftDeleteRequest {
+    hubId: string;
+    baseVersion?: number | null;
+}
+
+export interface DeleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDeleteRequest {
+    hubId: string;
+    postId: string;
+    baseVersion?: number | null;
+}
+
 export interface DisallowShareAdminShareReviewReviewIdDisallowPostRequest {
     reviewId: string;
 }
 
 export interface DownscaleAdminDownscalePostRequest {
     downscaleRequest: DownscaleRequest;
+}
+
+export interface DraftFromHubRevisionAdminHubsHubIdRevisionsNumberDraftPostRequest {
+    hubId: string;
+    number: number;
+    baseVersion?: number | null;
 }
 
 export interface GenerateCodesAdminGiftCodesGeneratePostRequest {
@@ -295,6 +354,19 @@ export interface GetChatbotPrivateMediaAdminGalleryChatbotChatbotIdGetRequest {
     limit?: number;
     paginationToken?: string | null;
     sort?: SortFilter;
+}
+
+export interface GetHubAdminHubsHubIdGetRequest {
+    hubId: string;
+}
+
+export interface GetHubCandidatesAdminHubsHubIdCandidatesPostRequest {
+    hubId: string;
+    hubCandidatesRequest: HubCandidatesRequest;
+}
+
+export interface GetHubEditorPostsAdminHubsPostsPostRequest {
+    hubEditorPostsRequest: HubEditorPostsRequest;
 }
 
 export interface GetModeratedImagesAdminModerationImagesGetRequest {
@@ -321,6 +393,11 @@ export interface GetShareReviewsAdminShareReviewGetRequest {
     userId?: string | null;
     paginationToken?: string | null;
     limit?: number;
+}
+
+export interface GetTagHubAdminHubsByTagCategoryValueGetRequest {
+    category: string;
+    value: string;
 }
 
 export interface GetTokenBalanceAdminTokenBalanceEmailGetRequest {
@@ -399,6 +476,22 @@ export interface MarkTransactionRefundedAdminTransactionTransactionIdRefundedPos
 
 export interface ProvideAwardAdminBadgesAwardPostRequest {
     adminAwardBadgeRequest: AdminAwardBadgeRequest;
+}
+
+export interface PublishHubDraftAdminHubsHubIdDraftPublishPostRequest {
+    hubId: string;
+    publishHubDraftRequest?: PublishHubDraftRequest;
+}
+
+export interface PutHubDraftPicksAdminHubsHubIdDraftPicksPutRequest {
+    hubId: string;
+    putHubDraftPicksRequest: PutHubDraftPicksRequest;
+}
+
+export interface PutHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRequest {
+    hubId: string;
+    postId: string;
+    putHubPickTextRequest: PutHubPickTextRequest;
 }
 
 export interface PutUserFeatureFlagsAdminUserEmailFeatureFlagsPutRequest {
@@ -833,6 +926,51 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
+     * What a save of this list would refuse, every post named. Saves nothing.
+     * Check Hub Draft Picks
+     */
+    async checkHubDraftPicksAdminHubsHubIdDraftPicksCheckPostRaw(requestParameters: CheckHubDraftPicksAdminHubsHubIdDraftPicksCheckPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubPickCheckResponse>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling checkHubDraftPicksAdminHubsHubIdDraftPicksCheckPost().'
+            );
+        }
+
+        if (requestParameters['putHubDraftPicksRequest'] == null) {
+            throw new runtime.RequiredError(
+                'putHubDraftPicksRequest',
+                'Required parameter "putHubDraftPicksRequest" was null or undefined when calling checkHubDraftPicksAdminHubsHubIdDraftPicksCheckPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/picks/check`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PutHubDraftPicksRequestToJSON(requestParameters['putHubDraftPicksRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubPickCheckResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * What a save of this list would refuse, every post named. Saves nothing.
+     * Check Hub Draft Picks
+     */
+    async checkHubDraftPicksAdminHubsHubIdDraftPicksCheckPost(requestParameters: CheckHubDraftPicksAdminHubsHubIdDraftPicksCheckPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubPickCheckResponse> {
+        const response = await this.checkHubDraftPicksAdminHubsHubIdDraftPicksCheckPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Create Announcement
      */
     async createAnnouncementAdminAnnouncementsPostRaw(requestParameters: CreateAnnouncementAdminAnnouncementsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminAnnouncementResponse>> {
@@ -1005,6 +1143,44 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
+     * Start a named hub. Nothing public changes.
+     * Create Hub
+     */
+    async createHubAdminHubsPostRaw(requestParameters: CreateHubAdminHubsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['createHubRequest'] == null) {
+            throw new runtime.RequiredError(
+                'createHubRequest',
+                'Required parameter "createHubRequest" was null or undefined when calling createHubAdminHubsPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateHubRequestToJSON(requestParameters['createHubRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * Start a named hub. Nothing public changes.
+     * Create Hub
+     */
+    async createHubAdminHubsPost(requestParameters: CreateHubAdminHubsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.createHubAdminHubsPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Create Promotion
      */
     async createPromotionAdminPromotionPostRaw(requestParameters: CreatePromotionAdminPromotionPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminPromotionResponse>> {
@@ -1070,6 +1246,91 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async deleteAnnouncementAdminAnnouncementsAnnouncementIdDelete(requestParameters: DeleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Throw the draft away.
+     * Delete Hub Draft
+     */
+    async deleteHubDraftAdminHubsHubIdDraftDeleteRaw(requestParameters: DeleteHubDraftAdminHubsHubIdDraftDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling deleteHubDraftAdminHubsHubIdDraftDelete().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['baseVersion'] != null) {
+            queryParameters['base_version'] = requestParameters['baseVersion'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * Throw the draft away.
+     * Delete Hub Draft
+     */
+    async deleteHubDraftAdminHubsHubIdDraftDelete(requestParameters: DeleteHubDraftAdminHubsHubIdDraftDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.deleteHubDraftAdminHubsHubIdDraftDeleteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Drop the text staged for a picked post.
+     * Delete Hub Pick Text
+     */
+    async deleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDeleteRaw(requestParameters: DeleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling deleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDelete().'
+            );
+        }
+
+        if (requestParameters['postId'] == null) {
+            throw new runtime.RequiredError(
+                'postId',
+                'Required parameter "postId" was null or undefined when calling deleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDelete().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['baseVersion'] != null) {
+            queryParameters['base_version'] = requestParameters['baseVersion'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/picks/{post_id}/text`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))).replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * Drop the text staged for a picked post.
+     * Delete Hub Pick Text
+     */
+    async deleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDelete(requestParameters: DeleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.deleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDeleteRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
     /**
@@ -1152,6 +1413,52 @@ export class AdminApi extends runtime.BaseAPI {
             default:
                 return await response.value();
         }
+    }
+
+    /**
+     * Start the draft over from the picks of an earlier revision.
+     * Draft From Hub Revision
+     */
+    async draftFromHubRevisionAdminHubsHubIdRevisionsNumberDraftPostRaw(requestParameters: DraftFromHubRevisionAdminHubsHubIdRevisionsNumberDraftPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling draftFromHubRevisionAdminHubsHubIdRevisionsNumberDraftPost().'
+            );
+        }
+
+        if (requestParameters['number'] == null) {
+            throw new runtime.RequiredError(
+                'number',
+                'Required parameter "number" was null or undefined when calling draftFromHubRevisionAdminHubsHubIdRevisionsNumberDraftPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['baseVersion'] != null) {
+            queryParameters['base_version'] = requestParameters['baseVersion'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/revisions/{number}/draft`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))).replace(`{${"number"}}`, encodeURIComponent(String(requestParameters['number']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * Start the draft over from the picks of an earlier revision.
+     * Draft From Hub Revision
+     */
+    async draftFromHubRevisionAdminHubsHubIdRevisionsNumberDraftPost(requestParameters: DraftFromHubRevisionAdminHubsHubIdRevisionsNumberDraftPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.draftFromHubRevisionAdminHubsHubIdRevisionsNumberDraftPostRaw(requestParameters, initOverrides);
+        return await response.value();
     }
 
     /**
@@ -1299,6 +1606,152 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async getChatbotPrivateMediaAdminGalleryChatbotChatbotIdGet(requestParameters: GetChatbotPrivateMediaAdminGalleryChatbotChatbotIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetGalleryResponse> {
         const response = await this.getChatbotPrivateMediaAdminGalleryChatbotChatbotIdGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * One hub: the picks of its published revision and of its draft, and its history.
+     * Get Hub
+     */
+    async getHubAdminHubsHubIdGetRaw(requestParameters: GetHubAdminHubsHubIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling getHubAdminHubsHubIdGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * One hub: the picks of its published revision and of its draft, and its history.
+     * Get Hub
+     */
+    async getHubAdminHubsHubIdGet(requestParameters: GetHubAdminHubsHubIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.getHubAdminHubsHubIdGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Posts to pick from, as rows of text: one of the site\'s lists, with what an editor needs to choose.
+     * Get Hub Candidates
+     */
+    async getHubCandidatesAdminHubsHubIdCandidatesPostRaw(requestParameters: GetHubCandidatesAdminHubsHubIdCandidatesPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubCandidatesResponse>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling getHubCandidatesAdminHubsHubIdCandidatesPost().'
+            );
+        }
+
+        if (requestParameters['hubCandidatesRequest'] == null) {
+            throw new runtime.RequiredError(
+                'hubCandidatesRequest',
+                'Required parameter "hubCandidatesRequest" was null or undefined when calling getHubCandidatesAdminHubsHubIdCandidatesPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/candidates`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: HubCandidatesRequestToJSON(requestParameters['hubCandidatesRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubCandidatesResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Posts to pick from, as rows of text: one of the site\'s lists, with what an editor needs to choose.
+     * Get Hub Candidates
+     */
+    async getHubCandidatesAdminHubsHubIdCandidatesPost(requestParameters: GetHubCandidatesAdminHubsHubIdCandidatesPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubCandidatesResponse> {
+        const response = await this.getHubCandidatesAdminHubsHubIdCandidatesPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Posts as the cards the site shows, by id: what the editor\'s picks look like.
+     * Get Hub Editor Posts
+     */
+    async getHubEditorPostsAdminHubsPostsPostRaw(requestParameters: GetHubEditorPostsAdminHubsPostsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorPostsResponse>> {
+        if (requestParameters['hubEditorPostsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'hubEditorPostsRequest',
+                'Required parameter "hubEditorPostsRequest" was null or undefined when calling getHubEditorPostsAdminHubsPostsPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/posts`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: HubEditorPostsRequestToJSON(requestParameters['hubEditorPostsRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorPostsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Posts as the cards the site shows, by id: what the editor\'s picks look like.
+     * Get Hub Editor Posts
+     */
+    async getHubEditorPostsAdminHubsPostsPost(requestParameters: GetHubEditorPostsAdminHubsPostsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorPostsResponse> {
+        const response = await this.getHubEditorPostsAdminHubsPostsPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Every hub with its published revision and its draft: the tag hubs, then the named ones.
+     * Get Hubs
+     */
+    async getHubsAdminHubsGetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHubsResponse>> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Every hub with its published revision and its draft: the tag hubs, then the named ones.
+     * Get Hubs
+     */
+    async getHubsAdminHubsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHubsResponse> {
+        const response = await this.getHubsAdminHubsGetRaw(initOverrides);
         return await response.value();
     }
 
@@ -1524,6 +1977,48 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async getShareReviewsAdminShareReviewGet(requestParameters: GetShareReviewsAdminShareReviewGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminShareReviewsResponse> {
         const response = await this.getShareReviewsAdminShareReviewGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * A tag hub by its public address (/explore/tag/{category}/{value}).
+     * Get Tag Hub
+     */
+    async getTagHubAdminHubsByTagCategoryValueGetRaw(requestParameters: GetTagHubAdminHubsByTagCategoryValueGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['category'] == null) {
+            throw new runtime.RequiredError(
+                'category',
+                'Required parameter "category" was null or undefined when calling getTagHubAdminHubsByTagCategoryValueGet().'
+            );
+        }
+
+        if (requestParameters['value'] == null) {
+            throw new runtime.RequiredError(
+                'value',
+                'Required parameter "value" was null or undefined when calling getTagHubAdminHubsByTagCategoryValueGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/by-tag/{category}/{value}`.replace(`{${"category"}}`, encodeURIComponent(String(requestParameters['category']))).replace(`{${"value"}}`, encodeURIComponent(String(requestParameters['value']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * A tag hub by its public address (/explore/tag/{category}/{value}).
+     * Get Tag Hub
+     */
+    async getTagHubAdminHubsByTagCategoryValueGet(requestParameters: GetTagHubAdminHubsByTagCategoryValueGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.getTagHubAdminHubsByTagCategoryValueGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2092,6 +2587,141 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async provideAwardAdminBadgesAwardPost(requestParameters: ProvideAwardAdminBadgesAwardPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
         const response = await this.provideAwardAdminBadgesAwardPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Make the draft the hub visitors get. A body with the list on the editor\'s screen makes it conditional: 409 when the draft is another list by now.
+     * Publish Hub Draft
+     */
+    async publishHubDraftAdminHubsHubIdDraftPublishPostRaw(requestParameters: PublishHubDraftAdminHubsHubIdDraftPublishPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling publishHubDraftAdminHubsHubIdDraftPublishPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/publish`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PublishHubDraftRequestToJSON(requestParameters['publishHubDraftRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * Make the draft the hub visitors get. A body with the list on the editor\'s screen makes it conditional: 409 when the draft is another list by now.
+     * Publish Hub Draft
+     */
+    async publishHubDraftAdminHubsHubIdDraftPublishPost(requestParameters: PublishHubDraftAdminHubsHubIdDraftPublishPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.publishHubDraftAdminHubsHubIdDraftPublishPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Replace the draft\'s picks with this list, in this order. Visitors see nothing of it until it is published.
+     * Put Hub Draft Picks
+     */
+    async putHubDraftPicksAdminHubsHubIdDraftPicksPutRaw(requestParameters: PutHubDraftPicksAdminHubsHubIdDraftPicksPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling putHubDraftPicksAdminHubsHubIdDraftPicksPut().'
+            );
+        }
+
+        if (requestParameters['putHubDraftPicksRequest'] == null) {
+            throw new runtime.RequiredError(
+                'putHubDraftPicksRequest',
+                'Required parameter "putHubDraftPicksRequest" was null or undefined when calling putHubDraftPicksAdminHubsHubIdDraftPicksPut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/picks`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PutHubDraftPicksRequestToJSON(requestParameters['putHubDraftPicksRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * Replace the draft\'s picks with this list, in this order. Visitors see nothing of it until it is published.
+     * Put Hub Draft Picks
+     */
+    async putHubDraftPicksAdminHubsHubIdDraftPicksPut(requestParameters: PutHubDraftPicksAdminHubsHubIdDraftPicksPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.putHubDraftPicksAdminHubsHubIdDraftPicksPutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Stage a public title and description for a picked post. It reaches the post when the draft is published.
+     * Put Hub Pick Text
+     */
+    async putHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRaw(requestParameters: PutHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling putHubPickTextAdminHubsHubIdDraftPicksPostIdTextPut().'
+            );
+        }
+
+        if (requestParameters['postId'] == null) {
+            throw new runtime.RequiredError(
+                'postId',
+                'Required parameter "postId" was null or undefined when calling putHubPickTextAdminHubsHubIdDraftPicksPostIdTextPut().'
+            );
+        }
+
+        if (requestParameters['putHubPickTextRequest'] == null) {
+            throw new runtime.RequiredError(
+                'putHubPickTextRequest',
+                'Required parameter "putHubPickTextRequest" was null or undefined when calling putHubPickTextAdminHubsHubIdDraftPicksPostIdTextPut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/picks/{post_id}/text`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))).replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PutHubPickTextRequestToJSON(requestParameters['putHubPickTextRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * Stage a public title and description for a picked post. It reaches the post when the draft is published.
+     * Put Hub Pick Text
+     */
+    async putHubPickTextAdminHubsHubIdDraftPicksPostIdTextPut(requestParameters: PutHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.putHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

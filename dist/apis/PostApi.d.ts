@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { BlacklistRequest, BlacklistResponse, ContentType, GetDetailedPostsResponse, PatchPostTitleRequest, PostCategoryValues, PostPublishResponse, PostReportRequest, PostShareGetTagsRequest, PostSharePublishRequest, PostShareTagsResponse, PostType, ShareReviewStatusResponse } from '../models/index';
+import type { BlacklistRequest, BlacklistResponse, ContentType, GetDetailedPostsResponse, PatchPostTitleRequest, PostCategoryValues, PostPublicText, PostPublishResponse, PostReportRequest, PostShareGetTagsRequest, PostSharePublishRequest, PostShareTagsResponse, PostType, PutPostPublicTextRequest, ShareReviewStatusResponse } from '../models/index';
 export interface BlacklistPostPostBlacklistPostIdPatchRequest {
     postId: string;
     blacklistRequest: BlacklistRequest;
@@ -37,7 +37,13 @@ export interface CategoriesPostCategoriesGetRequest {
 export interface DeletePostPostIdDeleteRequest {
     postId: string;
 }
+export interface DeletePostPublicTextPostPostIdPublicTextDeleteRequest {
+    postId: string;
+}
 export interface GetPostPostPostIdGetRequest {
+    postId: string;
+}
+export interface GetPostPublicTextPostPostIdPublicTextGetRequest {
     postId: string;
 }
 export interface GetShareReviewStatusPostShareContentIdReviewGetRequest {
@@ -59,6 +65,10 @@ export interface LikeRandomNewPostsPostLikeRandomPostRequest {
 export interface PatchPostTitlePostPostIdTitlePatchRequest {
     postId: string;
     patchPostTitleRequest: PatchPostTitleRequest;
+}
+export interface PutPostPublicTextPostPostIdPublicTextPutRequest {
+    postId: string;
+    putPostPublicTextRequest: PutPostPublicTextRequest;
 }
 export interface ReportContentPostReportContentTypeContentIdPostRequest {
     contentType: ContentType | null;
@@ -135,6 +145,14 @@ export declare class PostApi extends runtime.BaseAPI {
      */
     deletePostPostIdDelete(requestParameters: DeletePostPostIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
     /**
+     * Delete Post Public Text
+     */
+    deletePostPublicTextPostPostIdPublicTextDeleteRaw(requestParameters: DeletePostPublicTextPostPostIdPublicTextDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostPublicText>>;
+    /**
+     * Delete Post Public Text
+     */
+    deletePostPublicTextPostPostIdPublicTextDelete(requestParameters: DeletePostPublicTextPostPostIdPublicTextDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostPublicText>;
+    /**
      * Get Post
      */
     getPostPostPostIdGetRaw(requestParameters: GetPostPostPostIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDetailedPostsResponse>>;
@@ -142,6 +160,14 @@ export declare class PostApi extends runtime.BaseAPI {
      * Get Post
      */
     getPostPostPostIdGet(requestParameters: GetPostPostPostIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDetailedPostsResponse>;
+    /**
+     * Get Post Public Text
+     */
+    getPostPublicTextPostPostIdPublicTextGetRaw(requestParameters: GetPostPublicTextPostPostIdPublicTextGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostPublicText>>;
+    /**
+     * Get Post Public Text
+     */
+    getPostPublicTextPostPostIdPublicTextGet(requestParameters: GetPostPublicTextPostPostIdPublicTextGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostPublicText>;
     /**
      * Whether the caller\'s share of a picture, video or character waits for a review, went out or was refused.
      * Get Share Review Status
@@ -186,6 +212,14 @@ export declare class PostApi extends runtime.BaseAPI {
      * Patch Post Title
      */
     patchPostTitlePostPostIdTitlePatch(requestParameters: PatchPostTitlePostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
+    /**
+     * Put Post Public Text
+     */
+    putPostPublicTextPostPostIdPublicTextPutRaw(requestParameters: PutPostPublicTextPostPostIdPublicTextPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostPublicText>>;
+    /**
+     * Put Post Public Text
+     */
+    putPostPublicTextPostPostIdPublicTextPut(requestParameters: PutPostPublicTextPostPostIdPublicTextPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostPublicText>;
     /**
      * Reports content shown without a post (a story page, a babe).
      * Report Content

@@ -22,12 +22,14 @@ import type {
   HTTPValidationError,
   PatchPostTitleRequest,
   PostCategoryValues,
+  PostPublicText,
   PostPublishResponse,
   PostReportRequest,
   PostShareGetTagsRequest,
   PostSharePublishRequest,
   PostShareTagsResponse,
   PostType,
+  PutPostPublicTextRequest,
   ShareReviewStatusResponse,
 } from '../models/index';
 import {
@@ -45,6 +47,8 @@ import {
     PatchPostTitleRequestToJSON,
     PostCategoryValuesFromJSON,
     PostCategoryValuesToJSON,
+    PostPublicTextFromJSON,
+    PostPublicTextToJSON,
     PostPublishResponseFromJSON,
     PostPublishResponseToJSON,
     PostReportRequestFromJSON,
@@ -57,6 +61,8 @@ import {
     PostShareTagsResponseToJSON,
     PostTypeFromJSON,
     PostTypeToJSON,
+    PutPostPublicTextRequestFromJSON,
+    PutPostPublicTextRequestToJSON,
     ShareReviewStatusResponseFromJSON,
     ShareReviewStatusResponseToJSON,
 } from '../models/index';
@@ -93,7 +99,15 @@ export interface DeletePostPostIdDeleteRequest {
     postId: string;
 }
 
+export interface DeletePostPublicTextPostPostIdPublicTextDeleteRequest {
+    postId: string;
+}
+
 export interface GetPostPostPostIdGetRequest {
+    postId: string;
+}
+
+export interface GetPostPublicTextPostPostIdPublicTextGetRequest {
     postId: string;
 }
 
@@ -120,6 +134,11 @@ export interface LikeRandomNewPostsPostLikeRandomPostRequest {
 export interface PatchPostTitlePostPostIdTitlePatchRequest {
     postId: string;
     patchPostTitleRequest: PatchPostTitleRequest;
+}
+
+export interface PutPostPublicTextPostPostIdPublicTextPutRequest {
+    postId: string;
+    putPostPublicTextRequest: PutPostPublicTextRequest;
 }
 
 export interface ReportContentPostReportContentTypeContentIdPostRequest {
@@ -414,6 +433,39 @@ export class PostApi extends runtime.BaseAPI {
     }
 
     /**
+     * Delete Post Public Text
+     */
+    async deletePostPublicTextPostPostIdPublicTextDeleteRaw(requestParameters: DeletePostPublicTextPostPostIdPublicTextDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostPublicText>> {
+        if (requestParameters['postId'] == null) {
+            throw new runtime.RequiredError(
+                'postId',
+                'Required parameter "postId" was null or undefined when calling deletePostPublicTextPostPostIdPublicTextDelete().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/post/{post_id}/public-text`.replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostPublicTextFromJSON(jsonValue));
+    }
+
+    /**
+     * Delete Post Public Text
+     */
+    async deletePostPublicTextPostPostIdPublicTextDelete(requestParameters: DeletePostPublicTextPostPostIdPublicTextDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostPublicText> {
+        const response = await this.deletePostPublicTextPostPostIdPublicTextDeleteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Get Post
      */
     async getPostPostPostIdGetRaw(requestParameters: GetPostPostPostIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetDetailedPostsResponse>> {
@@ -443,6 +495,39 @@ export class PostApi extends runtime.BaseAPI {
      */
     async getPostPostPostIdGet(requestParameters: GetPostPostPostIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetDetailedPostsResponse> {
         const response = await this.getPostPostPostIdGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Get Post Public Text
+     */
+    async getPostPublicTextPostPostIdPublicTextGetRaw(requestParameters: GetPostPublicTextPostPostIdPublicTextGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostPublicText>> {
+        if (requestParameters['postId'] == null) {
+            throw new runtime.RequiredError(
+                'postId',
+                'Required parameter "postId" was null or undefined when calling getPostPublicTextPostPostIdPublicTextGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/post/{post_id}/public-text`.replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostPublicTextFromJSON(jsonValue));
+    }
+
+    /**
+     * Get Post Public Text
+     */
+    async getPostPublicTextPostPostIdPublicTextGet(requestParameters: GetPostPublicTextPostPostIdPublicTextGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostPublicText> {
+        const response = await this.getPostPublicTextPostPostIdPublicTextGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -660,6 +745,49 @@ export class PostApi extends runtime.BaseAPI {
      */
     async patchPostTitlePostPostIdTitlePatch(requestParameters: PatchPostTitlePostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
         const response = await this.patchPostTitlePostPostIdTitlePatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Put Post Public Text
+     */
+    async putPostPublicTextPostPostIdPublicTextPutRaw(requestParameters: PutPostPublicTextPostPostIdPublicTextPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostPublicText>> {
+        if (requestParameters['postId'] == null) {
+            throw new runtime.RequiredError(
+                'postId',
+                'Required parameter "postId" was null or undefined when calling putPostPublicTextPostPostIdPublicTextPut().'
+            );
+        }
+
+        if (requestParameters['putPostPublicTextRequest'] == null) {
+            throw new runtime.RequiredError(
+                'putPostPublicTextRequest',
+                'Required parameter "putPostPublicTextRequest" was null or undefined when calling putPostPublicTextPostPostIdPublicTextPut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/post/{post_id}/public-text`.replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PutPostPublicTextRequestToJSON(requestParameters['putPostPublicTextRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PostPublicTextFromJSON(jsonValue));
+    }
+
+    /**
+     * Put Post Public Text
+     */
+    async putPostPublicTextPostPostIdPublicTextPut(requestParameters: PutPostPublicTextPostPostIdPublicTextPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostPublicText> {
+        const response = await this.putPostPublicTextPostPostIdPublicTextPutRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

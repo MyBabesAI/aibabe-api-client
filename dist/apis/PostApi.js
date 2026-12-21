@@ -256,6 +256,30 @@ class PostApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * Delete Post Public Text
+     */
+    async deletePostPublicTextPostPostIdPublicTextDeleteRaw(requestParameters, initOverrides) {
+        if (requestParameters['postId'] == null) {
+            throw new runtime.RequiredError('postId', 'Required parameter "postId" was null or undefined when calling deletePostPublicTextPostPostIdPublicTextDelete().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/post/{post_id}/public-text`.replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PostPublicTextFromJSON)(jsonValue));
+    }
+    /**
+     * Delete Post Public Text
+     */
+    async deletePostPublicTextPostPostIdPublicTextDelete(requestParameters, initOverrides) {
+        const response = await this.deletePostPublicTextPostPostIdPublicTextDeleteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * Get Post
      */
     async getPostPostPostIdGetRaw(requestParameters, initOverrides) {
@@ -277,6 +301,30 @@ class PostApi extends runtime.BaseAPI {
      */
     async getPostPostPostIdGet(requestParameters, initOverrides) {
         const response = await this.getPostPostPostIdGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * Get Post Public Text
+     */
+    async getPostPublicTextPostPostIdPublicTextGetRaw(requestParameters, initOverrides) {
+        if (requestParameters['postId'] == null) {
+            throw new runtime.RequiredError('postId', 'Required parameter "postId" was null or undefined when calling getPostPublicTextPostPostIdPublicTextGet().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/post/{post_id}/public-text`.replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PostPublicTextFromJSON)(jsonValue));
+    }
+    /**
+     * Get Post Public Text
+     */
+    async getPostPublicTextPostPostIdPublicTextGet(requestParameters, initOverrides) {
+        const response = await this.getPostPublicTextPostPostIdPublicTextGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -438,6 +486,35 @@ class PostApi extends runtime.BaseAPI {
      */
     async patchPostTitlePostPostIdTitlePatch(requestParameters, initOverrides) {
         const response = await this.patchPostTitlePostPostIdTitlePatchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * Put Post Public Text
+     */
+    async putPostPublicTextPostPostIdPublicTextPutRaw(requestParameters, initOverrides) {
+        if (requestParameters['postId'] == null) {
+            throw new runtime.RequiredError('postId', 'Required parameter "postId" was null or undefined when calling putPostPublicTextPostPostIdPublicTextPut().');
+        }
+        if (requestParameters['putPostPublicTextRequest'] == null) {
+            throw new runtime.RequiredError('putPostPublicTextRequest', 'Required parameter "putPostPublicTextRequest" was null or undefined when calling putPostPublicTextPostPostIdPublicTextPut().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        const response = await this.request({
+            path: `/post/{post_id}/public-text`.replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.PutPostPublicTextRequestToJSON)(requestParameters['putPostPublicTextRequest']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PostPublicTextFromJSON)(jsonValue));
+    }
+    /**
+     * Put Post Public Text
+     */
+    async putPostPublicTextPostPostIdPublicTextPut(requestParameters, initOverrides) {
+        const response = await this.putPostPublicTextPostPostIdPublicTextPutRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
