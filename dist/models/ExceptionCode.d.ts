@@ -380,6 +380,7 @@ export declare const ExceptionCode: {
     readonly BlueprintOutfitMemberInvalid: "blueprint_outfit_member_invalid";
     readonly WardrobeItemInvalid: "wardrobe_item_invalid";
     readonly ReferenceImagesRequireProfilePicture: "reference_images_require_profile_picture";
+    readonly ReferenceImagesDisabled: "reference_images_disabled";
     readonly AppearanceNotEditable: "appearance_not_editable";
     readonly AppearanceProfilePictureRequired: "appearance_profile_picture_required";
     readonly AppearanceDescriptionRequired: "appearance_description_required";

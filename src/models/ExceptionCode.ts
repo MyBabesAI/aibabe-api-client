@@ -384,6 +384,7 @@ export const ExceptionCode = {
     BlueprintOutfitMemberInvalid: 'blueprint_outfit_member_invalid',
     WardrobeItemInvalid: 'wardrobe_item_invalid',
     ReferenceImagesRequireProfilePicture: 'reference_images_require_profile_picture',
+    ReferenceImagesDisabled: 'reference_images_disabled',
     AppearanceNotEditable: 'appearance_not_editable',
     AppearanceProfilePictureRequired: 'appearance_profile_picture_required',
     AppearanceDescriptionRequired: 'appearance_description_required',
