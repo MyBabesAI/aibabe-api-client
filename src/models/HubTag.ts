@@ -63,6 +63,12 @@ export interface HubTag {
      * @memberof HubTag
      */
     indexableImages?: boolean;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof HubTag
+     */
+    textPages?: Array<string>;
 }
 
 
@@ -92,6 +98,7 @@ export function HubTagFromJSONTyped(json: any, ignoreDiscriminator: boolean): Hu
         'indexable': json['indexable'] == null ? undefined : json['indexable'],
         'indexableVideos': json['indexable_videos'] == null ? undefined : json['indexable_videos'],
         'indexableImages': json['indexable_images'] == null ? undefined : json['indexable_images'],
+        'textPages': json['text_pages'] == null ? undefined : json['text_pages'],
     };
 }
 
@@ -112,6 +119,7 @@ export function HubTagToJSONTyped(value?: HubTag | null, ignoreDiscriminator: bo
         'indexable': value['indexable'],
         'indexable_videos': value['indexableVideos'],
         'indexable_images': value['indexableImages'],
+        'text_pages': value['textPages'],
     };
 }
 

@@ -93,6 +93,12 @@ export interface ExploreOffsetSearchRequest {
      * @memberof ExploreOffsetSearchRequest
      */
     curated?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof ExploreOffsetSearchRequest
+     */
+    hubSlug?: string | null;
 }
 
 
@@ -121,6 +127,7 @@ export function ExploreOffsetSearchRequestFromJSONTyped(json: any, ignoreDiscrim
         'dateFilter': json['date_filter'] == null ? undefined : DateRangeFilterFromJSON(json['date_filter']),
         'postType': json['post_type'] == null ? undefined : PostTypeFromJSON(json['post_type']),
         'curated': json['curated'] == null ? undefined : json['curated'],
+        'hubSlug': json['hub_slug'] == null ? undefined : json['hub_slug'],
     };
 }
 
@@ -142,6 +149,7 @@ export function ExploreOffsetSearchRequestToJSONTyped(value?: ExploreOffsetSearc
         'date_filter': DateRangeFilterToJSON(value['dateFilter']),
         'post_type': PostTypeToJSON(value['postType']),
         'curated': value['curated'],
+        'hub_slug': value['hubSlug'],
     };
 }
 

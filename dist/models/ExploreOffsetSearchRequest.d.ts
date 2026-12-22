@@ -64,6 +64,12 @@ export interface ExploreOffsetSearchRequest {
      * @memberof ExploreOffsetSearchRequest
      */
     curated?: boolean;
+    /**
+     *
+     * @type {string}
+     * @memberof ExploreOffsetSearchRequest
+     */
+    hubSlug?: string | null;
 }
 /**
  * Check if a given object implements the ExploreOffsetSearchRequest interface.

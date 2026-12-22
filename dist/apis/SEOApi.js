@@ -53,6 +53,7 @@ const runtime = __importStar(require("../runtime"));
  */
 class SEOApi extends runtime.BaseAPI {
     /**
+     * `locale`, `part`: for hub pages (SeoService.render_head); every other page ignores them.
      * Seo Head
      */
     async seoHeadSeoHeadGetRaw(requestParameters, initOverrides) {
@@ -62,6 +63,12 @@ class SEOApi extends runtime.BaseAPI {
         const queryParameters = {};
         if (requestParameters['path'] != null) {
             queryParameters['path'] = requestParameters['path'];
+        }
+        if (requestParameters['locale'] != null) {
+            queryParameters['locale'] = requestParameters['locale'];
+        }
+        if (requestParameters['part'] != null) {
+            queryParameters['part'] = requestParameters['part'];
         }
         const headerParameters = {};
         if (requestParameters['ifNoneMatch'] != null) {
@@ -81,6 +88,7 @@ class SEOApi extends runtime.BaseAPI {
         }
     }
     /**
+     * `locale`, `part`: for hub pages (SeoService.render_head); every other page ignores them.
      * Seo Head
      */
     async seoHeadSeoHeadGet(requestParameters, initOverrides) {

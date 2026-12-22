@@ -19,6 +19,8 @@ exports.HubEditorHubFromJSONTyped = HubEditorHubFromJSONTyped;
 exports.HubEditorHubToJSON = HubEditorHubToJSON;
 exports.HubEditorHubToJSONTyped = HubEditorHubToJSONTyped;
 const HubEditorRevisionSummary_1 = require("./HubEditorRevisionSummary");
+const HubTextsStatus_1 = require("./HubTextsStatus");
+const HubCandidateTag_1 = require("./HubCandidateTag");
 const PostType_1 = require("./PostType");
 const HubEditorRevision_1 = require("./HubEditorRevision");
 /**
@@ -83,6 +85,15 @@ function HubEditorHubFromJSONTyped(json, ignoreDiscriminator) {
         'version': json['version'] == null ? undefined : json['version'],
         'published': (0, HubEditorRevision_1.HubEditorRevisionFromJSON)(json['published']),
         'draft': (0, HubEditorRevision_1.HubEditorRevisionFromJSON)(json['draft']),
+        'texts': json['texts'] == null ? undefined : (0, HubTextsStatus_1.HubTextsStatusFromJSON)(json['texts']),
+        'filler': json['filler'] == null ? undefined : (0, HubCandidateTag_1.HubCandidateTagFromJSON)(json['filler']),
+        'liveFiller': json['live_filler'] == null ? undefined : (0, HubCandidateTag_1.HubCandidateTagFromJSON)(json['live_filler']),
+        'publicPath': json['public_path'] == null ? undefined : json['public_path'],
+        'served': json['served'] == null ? undefined : json['served'],
+        'notServedBecause': json['not_served_because'] == null ? undefined : json['not_served_because'],
+        'takenDownAt': json['taken_down_at'] == null ? undefined : json['taken_down_at'],
+        'redirectHubId': json['redirect_hub_id'] == null ? undefined : json['redirect_hub_id'],
+        'redirectPath': json['redirect_path'] == null ? undefined : json['redirect_path'],
         'revisions': (json['revisions'].map(HubEditorRevisionSummary_1.HubEditorRevisionSummaryFromJSON)),
     };
 }
@@ -110,6 +121,15 @@ function HubEditorHubToJSONTyped(value, ignoreDiscriminator = false) {
         'version': value['version'],
         'published': (0, HubEditorRevision_1.HubEditorRevisionToJSON)(value['published']),
         'draft': (0, HubEditorRevision_1.HubEditorRevisionToJSON)(value['draft']),
+        'texts': (0, HubTextsStatus_1.HubTextsStatusToJSON)(value['texts']),
+        'filler': (0, HubCandidateTag_1.HubCandidateTagToJSON)(value['filler']),
+        'live_filler': (0, HubCandidateTag_1.HubCandidateTagToJSON)(value['liveFiller']),
+        'public_path': value['publicPath'],
+        'served': value['served'],
+        'not_served_because': value['notServedBecause'],
+        'taken_down_at': value['takenDownAt'],
+        'redirect_hub_id': value['redirectHubId'],
+        'redirect_path': value['redirectPath'],
         'revisions': (value['revisions'].map(HubEditorRevisionSummary_1.HubEditorRevisionSummaryToJSON)),
     };
 }

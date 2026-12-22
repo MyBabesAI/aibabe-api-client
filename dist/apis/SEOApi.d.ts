@@ -12,6 +12,8 @@
 import * as runtime from '../runtime';
 export interface SeoHeadSeoHeadGetRequest {
     path: string;
+    locale?: string | null;
+    part?: string | null;
     ifNoneMatch?: string | null;
 }
 /**
@@ -19,10 +21,12 @@ export interface SeoHeadSeoHeadGetRequest {
  */
 export declare class SEOApi extends runtime.BaseAPI {
     /**
+     * `locale`, `part`: for hub pages (SeoService.render_head); every other page ignores them.
      * Seo Head
      */
     seoHeadSeoHeadGetRaw(requestParameters: SeoHeadSeoHeadGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
     /**
+     * `locale`, `part`: for hub pages (SeoService.render_head); every other page ignores them.
      * Seo Head
      */
     seoHeadSeoHeadGet(requestParameters: SeoHeadSeoHeadGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;

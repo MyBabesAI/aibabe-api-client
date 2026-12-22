@@ -93,6 +93,18 @@ export interface HubEditorHubSummary {
      * @memberof HubEditorHubSummary
      */
     publishedPicksNotShown: number;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof HubEditorHubSummary
+     */
+    takenDown?: boolean;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof HubEditorHubSummary
+     */
+    hidden?: boolean;
 }
 
 /**
@@ -134,6 +146,8 @@ export function HubEditorHubSummaryFromJSONTyped(json: any, ignoreDiscriminator:
         'published': HubEditorRevisionSummaryFromJSON(json['published']),
         'draft': HubEditorRevisionSummaryFromJSON(json['draft']),
         'publishedPicksNotShown': json['published_picks_not_shown'],
+        'takenDown': json['taken_down'] == null ? undefined : json['taken_down'],
+        'hidden': json['hidden'] == null ? undefined : json['hidden'],
     };
 }
 
@@ -159,6 +173,8 @@ export function HubEditorHubSummaryToJSONTyped(value?: HubEditorHubSummary | nul
         'published': HubEditorRevisionSummaryToJSON(value['published']),
         'draft': HubEditorRevisionSummaryToJSON(value['draft']),
         'published_picks_not_shown': value['publishedPicksNotShown'],
+        'taken_down': value['takenDown'],
+        'hidden': value['hidden'],
     };
 }
 

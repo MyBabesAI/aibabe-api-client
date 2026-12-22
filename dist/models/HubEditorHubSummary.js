@@ -66,6 +66,8 @@ function HubEditorHubSummaryFromJSONTyped(json, ignoreDiscriminator) {
         'published': (0, HubEditorRevisionSummary_1.HubEditorRevisionSummaryFromJSON)(json['published']),
         'draft': (0, HubEditorRevisionSummary_1.HubEditorRevisionSummaryFromJSON)(json['draft']),
         'publishedPicksNotShown': json['published_picks_not_shown'],
+        'takenDown': json['taken_down'] == null ? undefined : json['taken_down'],
+        'hidden': json['hidden'] == null ? undefined : json['hidden'],
     };
 }
 function HubEditorHubSummaryToJSON(json) {
@@ -87,6 +89,8 @@ function HubEditorHubSummaryToJSONTyped(value, ignoreDiscriminator = false) {
         'published': (0, HubEditorRevisionSummary_1.HubEditorRevisionSummaryToJSON)(value['published']),
         'draft': (0, HubEditorRevisionSummary_1.HubEditorRevisionSummaryToJSON)(value['draft']),
         'published_picks_not_shown': value['publishedPicksNotShown'],
+        'taken_down': value['takenDown'],
+        'hidden': value['hidden'],
     };
 }
 //# sourceMappingURL=HubEditorHubSummary.js.map

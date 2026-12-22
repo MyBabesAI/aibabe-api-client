@@ -46,6 +46,7 @@ function PostPublicTextFromJSONTyped(json, ignoreDiscriminator) {
         'handWritten': json['hand_written'],
         'editedAt': json['edited_at'] == null ? undefined : (new Date(json['edited_at'])),
         'editedBy': json['edited_by'] == null ? undefined : json['edited_by'],
+        'waitingInHubIds': json['waiting_in_hub_ids'] == null ? undefined : json['waiting_in_hub_ids'],
     };
 }
 function PostPublicTextToJSON(json) {
@@ -62,6 +63,7 @@ function PostPublicTextToJSONTyped(value, ignoreDiscriminator = false) {
         'hand_written': value['handWritten'],
         'edited_at': value['editedAt'] == null ? undefined : (value['editedAt'].toISOString()),
         'edited_by': value['editedBy'],
+        'waiting_in_hub_ids': value['waitingInHubIds'],
     };
 }
 //# sourceMappingURL=PostPublicText.js.map

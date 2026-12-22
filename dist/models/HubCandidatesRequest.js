@@ -43,6 +43,8 @@ function HubCandidatesRequestFromJSONTyped(json, ignoreDiscriminator) {
         'tagFilters': json['tag_filters'] == null ? undefined : (0, CategoryValues_1.CategoryValuesFromJSON)(json['tag_filters']),
         'limit': json['limit'] == null ? undefined : json['limit'],
         'offset': json['offset'] == null ? undefined : json['offset'],
+        'query': json['query'] == null ? undefined : json['query'],
+        'paginationToken': json['pagination_token'] == null ? undefined : json['pagination_token'],
     };
 }
 function HubCandidatesRequestToJSON(json) {
@@ -59,6 +61,8 @@ function HubCandidatesRequestToJSONTyped(value, ignoreDiscriminator = false) {
         'tag_filters': (0, CategoryValues_1.CategoryValuesToJSON)(value['tagFilters']),
         'limit': value['limit'],
         'offset': value['offset'],
+        'query': value['query'],
+        'pagination_token': value['paginationToken'],
     };
 }
 //# sourceMappingURL=HubCandidatesRequest.js.map

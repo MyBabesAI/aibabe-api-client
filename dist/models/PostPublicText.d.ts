@@ -51,6 +51,12 @@ export interface PostPublicText {
      * @memberof PostPublicText
      */
     editedBy?: string | null;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof PostPublicText
+     */
+    waitingInHubIds?: Array<string>;
 }
 /**
  * Check if a given object implements the PostPublicText interface.

@@ -43,6 +43,7 @@ function HubTagFromJSONTyped(json, ignoreDiscriminator) {
         'indexable': json['indexable'] == null ? undefined : json['indexable'],
         'indexableVideos': json['indexable_videos'] == null ? undefined : json['indexable_videos'],
         'indexableImages': json['indexable_images'] == null ? undefined : json['indexable_images'],
+        'textPages': json['text_pages'] == null ? undefined : json['text_pages'],
     };
 }
 function HubTagToJSON(json) {
@@ -59,6 +60,7 @@ function HubTagToJSONTyped(value, ignoreDiscriminator = false) {
         'indexable': value['indexable'],
         'indexable_videos': value['indexableVideos'],
         'indexable_images': value['indexableImages'],
+        'text_pages': value['textPages'],
     };
 }
 //# sourceMappingURL=HubTag.js.map

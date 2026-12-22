@@ -54,6 +54,18 @@ export interface HubCandidatesRequest {
      * @memberof HubCandidatesRequest
      */
     offset?: number;
+    /**
+     *
+     * @type {string}
+     * @memberof HubCandidatesRequest
+     */
+    query?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof HubCandidatesRequest
+     */
+    paginationToken?: string | null;
 }
 /**
  * Check if a given object implements the HubCandidatesRequest interface.

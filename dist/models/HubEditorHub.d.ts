@@ -10,6 +10,8 @@
  * Do not edit the class manually.
  */
 import type { HubEditorRevisionSummary } from './HubEditorRevisionSummary';
+import type { HubTextsStatus } from './HubTextsStatus';
+import type { HubCandidateTag } from './HubCandidateTag';
 import type { PostType } from './PostType';
 import type { HubEditorRevision } from './HubEditorRevision';
 /**
@@ -116,6 +118,60 @@ export interface HubEditorHub {
      * @memberof HubEditorHub
      */
     draft: HubEditorRevision | null;
+    /**
+     *
+     * @type {HubTextsStatus}
+     * @memberof HubEditorHub
+     */
+    texts?: HubTextsStatus | null;
+    /**
+     *
+     * @type {HubCandidateTag}
+     * @memberof HubEditorHub
+     */
+    filler?: HubCandidateTag | null;
+    /**
+     *
+     * @type {HubCandidateTag}
+     * @memberof HubEditorHub
+     */
+    liveFiller?: HubCandidateTag | null;
+    /**
+     *
+     * @type {string}
+     * @memberof HubEditorHub
+     */
+    publicPath?: string | null;
+    /**
+     *
+     * @type {boolean}
+     * @memberof HubEditorHub
+     */
+    served?: boolean;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof HubEditorHub
+     */
+    notServedBecause?: Array<string>;
+    /**
+     *
+     * @type {string}
+     * @memberof HubEditorHub
+     */
+    takenDownAt?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof HubEditorHub
+     */
+    redirectHubId?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof HubEditorHub
+     */
+    redirectPath?: string | null;
     /**
      *
      * @type {Array<HubEditorRevisionSummary>}

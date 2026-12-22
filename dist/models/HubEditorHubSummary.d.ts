@@ -82,6 +82,18 @@ export interface HubEditorHubSummary {
      * @memberof HubEditorHubSummary
      */
     publishedPicksNotShown: number;
+    /**
+     *
+     * @type {boolean}
+     * @memberof HubEditorHubSummary
+     */
+    takenDown?: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof HubEditorHubSummary
+     */
+    hidden?: boolean;
 }
 /**
  * Check if a given object implements the HubEditorHubSummary interface.

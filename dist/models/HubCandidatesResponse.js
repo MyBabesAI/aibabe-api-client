@@ -43,8 +43,10 @@ function HubCandidatesResponseFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'candidates': (json['candidates'].map(HubCandidate_1.HubCandidateFromJSON)),
         'total': json['total'],
+        'totalKnown': json['total_known'] == null ? undefined : json['total_known'],
         'limit': json['limit'],
         'offset': json['offset'],
+        'nextToken': json['next_token'] == null ? undefined : json['next_token'],
     };
 }
 function HubCandidatesResponseToJSON(json) {
@@ -57,8 +59,10 @@ function HubCandidatesResponseToJSONTyped(value, ignoreDiscriminator = false) {
     return {
         'candidates': (value['candidates'].map(HubCandidate_1.HubCandidateToJSON)),
         'total': value['total'],
+        'total_known': value['totalKnown'],
         'limit': value['limit'],
         'offset': value['offset'],
+        'next_token': value['nextToken'],
     };
 }
 //# sourceMappingURL=HubCandidatesResponse.js.map

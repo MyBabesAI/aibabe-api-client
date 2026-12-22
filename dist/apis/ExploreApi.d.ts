@@ -10,9 +10,16 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { CategoryValues, ExploreOffsetSearchRequest, ExploreOffsetSearchResponse, ExploreSearchRequest, GetPostsResponse, HubTagsResponse, PostType, TagsExploreTypesGet200ResponseInner } from '../models/index';
+import type { CategoryValues, ExploreOffsetSearchRequest, ExploreOffsetSearchResponse, ExploreSearchRequest, GetPostsResponse, HubTagsResponse, HubTextsResponse, PostType, TagsExploreTypesGet200ResponseInner } from '../models/index';
 export interface CategoriesExploreContentCategoriesGetRequest {
     postType?: PostType | null;
+}
+export interface HubTextsExploreHubTextsGetRequest {
+    category?: string | null;
+    value?: string | null;
+    slug?: string | null;
+    page?: string;
+    locale?: string;
 }
 export interface SearchContentExploreContentPostRequest {
     exploreSearchRequest: ExploreSearchRequest;
@@ -40,6 +47,16 @@ export declare class ExploreApi extends runtime.BaseAPI {
      * Hub Tags
      */
     hubTagsExploreHubTagsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTagsResponse>;
+    /**
+     * The hand-written text of one page of a hub (main, videos, images) in one language: a tag hub by `category` and `value` (`texts` is null where the page shows the site\'s template), a named hub by `slug` (with its name).
+     * Hub Texts
+     */
+    hubTextsExploreHubTextsGetRaw(requestParameters: HubTextsExploreHubTextsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextsResponse>>;
+    /**
+     * The hand-written text of one page of a hub (main, videos, images) in one language: a tag hub by `category` and `value` (`texts` is null where the page shows the site\'s template), a named hub by `slug` (with its name).
+     * Hub Texts
+     */
+    hubTextsExploreHubTextsGet(requestParameters?: HubTextsExploreHubTextsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextsResponse>;
     /**
      * Search Content
      */

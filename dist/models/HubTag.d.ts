@@ -52,6 +52,12 @@ export interface HubTag {
      * @memberof HubTag
      */
     indexableImages?: boolean;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof HubTag
+     */
+    textPages?: Array<string>;
 }
 /**
  * Check if a given object implements the HubTag interface.

@@ -20,6 +20,20 @@ import {
     HubEditorRevisionSummaryToJSON,
     HubEditorRevisionSummaryToJSONTyped,
 } from './HubEditorRevisionSummary';
+import type { HubTextsStatus } from './HubTextsStatus';
+import {
+    HubTextsStatusFromJSON,
+    HubTextsStatusFromJSONTyped,
+    HubTextsStatusToJSON,
+    HubTextsStatusToJSONTyped,
+} from './HubTextsStatus';
+import type { HubCandidateTag } from './HubCandidateTag';
+import {
+    HubCandidateTagFromJSON,
+    HubCandidateTagFromJSONTyped,
+    HubCandidateTagToJSON,
+    HubCandidateTagToJSONTyped,
+} from './HubCandidateTag';
 import type { PostType } from './PostType';
 import {
     PostTypeFromJSON,
@@ -139,6 +153,60 @@ export interface HubEditorHub {
     draft: HubEditorRevision | null;
     /**
      * 
+     * @type {HubTextsStatus}
+     * @memberof HubEditorHub
+     */
+    texts?: HubTextsStatus | null;
+    /**
+     * 
+     * @type {HubCandidateTag}
+     * @memberof HubEditorHub
+     */
+    filler?: HubCandidateTag | null;
+    /**
+     * 
+     * @type {HubCandidateTag}
+     * @memberof HubEditorHub
+     */
+    liveFiller?: HubCandidateTag | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof HubEditorHub
+     */
+    publicPath?: string | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof HubEditorHub
+     */
+    served?: boolean;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof HubEditorHub
+     */
+    notServedBecause?: Array<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof HubEditorHub
+     */
+    takenDownAt?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof HubEditorHub
+     */
+    redirectHubId?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof HubEditorHub
+     */
+    redirectPath?: string | null;
+    /**
+     * 
      * @type {Array<HubEditorRevisionSummary>}
      * @memberof HubEditorHub
      */
@@ -194,6 +262,15 @@ export function HubEditorHubFromJSONTyped(json: any, ignoreDiscriminator: boolea
         'version': json['version'] == null ? undefined : json['version'],
         'published': HubEditorRevisionFromJSON(json['published']),
         'draft': HubEditorRevisionFromJSON(json['draft']),
+        'texts': json['texts'] == null ? undefined : HubTextsStatusFromJSON(json['texts']),
+        'filler': json['filler'] == null ? undefined : HubCandidateTagFromJSON(json['filler']),
+        'liveFiller': json['live_filler'] == null ? undefined : HubCandidateTagFromJSON(json['live_filler']),
+        'publicPath': json['public_path'] == null ? undefined : json['public_path'],
+        'served': json['served'] == null ? undefined : json['served'],
+        'notServedBecause': json['not_served_because'] == null ? undefined : json['not_served_because'],
+        'takenDownAt': json['taken_down_at'] == null ? undefined : json['taken_down_at'],
+        'redirectHubId': json['redirect_hub_id'] == null ? undefined : json['redirect_hub_id'],
+        'redirectPath': json['redirect_path'] == null ? undefined : json['redirect_path'],
         'revisions': ((json['revisions'] as Array<any>).map(HubEditorRevisionSummaryFromJSON)),
     };
 }
@@ -225,6 +302,15 @@ export function HubEditorHubToJSONTyped(value?: HubEditorHub | null, ignoreDiscr
         'version': value['version'],
         'published': HubEditorRevisionToJSON(value['published']),
         'draft': HubEditorRevisionToJSON(value['draft']),
+        'texts': HubTextsStatusToJSON(value['texts']),
+        'filler': HubCandidateTagToJSON(value['filler']),
+        'live_filler': HubCandidateTagToJSON(value['liveFiller']),
+        'public_path': value['publicPath'],
+        'served': value['served'],
+        'not_served_because': value['notServedBecause'],
+        'taken_down_at': value['takenDownAt'],
+        'redirect_hub_id': value['redirectHubId'],
+        'redirect_path': value['redirectPath'],
         'revisions': ((value['revisions'] as Array<any>).map(HubEditorRevisionSummaryToJSON)),
     };
 }

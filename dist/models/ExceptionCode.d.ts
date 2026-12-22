@@ -298,6 +298,13 @@ export declare const ExceptionCode: {
     readonly HubSlugTaken: "hub_slug_taken";
     readonly HubNameInvalid: "hub_name_invalid";
     readonly HubPickPostTypeNotShown: "hub_pick_post_type_not_shown";
+    readonly HubTextPageInvalid: "hub_text_page_invalid";
+    readonly HubTextLocaleInvalid: "hub_text_locale_invalid";
+    readonly HubDraftHasTexts: "hub_draft_has_texts";
+    readonly HubFillerNotForTagHub: "hub_filler_not_for_tag_hub";
+    readonly HubFillerTagInvalid: "hub_filler_tag_invalid";
+    readonly HubRedirectInvalid: "hub_redirect_invalid";
+    readonly HubSearchUnavailable: "hub_search_unavailable";
     readonly PostReportContentMissing: "post_report_content_missing";
     readonly ReportNotFound: "report_not_found";
     readonly ReportSubjectNotFound: "report_subject_not_found";

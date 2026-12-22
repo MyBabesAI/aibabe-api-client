@@ -99,6 +99,44 @@ class ExploreApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * The hand-written text of one page of a hub (main, videos, images) in one language: a tag hub by `category` and `value` (`texts` is null where the page shows the site\'s template), a named hub by `slug` (with its name).
+     * Hub Texts
+     */
+    async hubTextsExploreHubTextsGetRaw(requestParameters, initOverrides) {
+        const queryParameters = {};
+        if (requestParameters['category'] != null) {
+            queryParameters['category'] = requestParameters['category'];
+        }
+        if (requestParameters['value'] != null) {
+            queryParameters['value'] = requestParameters['value'];
+        }
+        if (requestParameters['slug'] != null) {
+            queryParameters['slug'] = requestParameters['slug'];
+        }
+        if (requestParameters['page'] != null) {
+            queryParameters['page'] = requestParameters['page'];
+        }
+        if (requestParameters['locale'] != null) {
+            queryParameters['locale'] = requestParameters['locale'];
+        }
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/explore/hub-texts`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.HubTextsResponseFromJSON)(jsonValue));
+    }
+    /**
+     * The hand-written text of one page of a hub (main, videos, images) in one language: a tag hub by `category` and `value` (`texts` is null where the page shows the site\'s template), a named hub by `slug` (with its name).
+     * Hub Texts
+     */
+    async hubTextsExploreHubTextsGet(requestParameters = {}, initOverrides) {
+        const response = await this.hubTextsExploreHubTextsGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * Search Content
      */
     async searchContentExploreContentPostRaw(requestParameters, initOverrides) {

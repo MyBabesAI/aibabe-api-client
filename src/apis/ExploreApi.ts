@@ -22,6 +22,7 @@ import type {
   GetPostsResponse,
   HTTPValidationError,
   HubTagsResponse,
+  HubTextsResponse,
   PostType,
   TagsExploreTypesGet200ResponseInner,
 } from '../models/index';
@@ -40,6 +41,8 @@ import {
     HTTPValidationErrorToJSON,
     HubTagsResponseFromJSON,
     HubTagsResponseToJSON,
+    HubTextsResponseFromJSON,
+    HubTextsResponseToJSON,
     PostTypeFromJSON,
     PostTypeToJSON,
     TagsExploreTypesGet200ResponseInnerFromJSON,
@@ -48,6 +51,14 @@ import {
 
 export interface CategoriesExploreContentCategoriesGetRequest {
     postType?: PostType | null;
+}
+
+export interface HubTextsExploreHubTextsGetRequest {
+    category?: string | null;
+    value?: string | null;
+    slug?: string | null;
+    page?: string;
+    locale?: string;
 }
 
 export interface SearchContentExploreContentPostRequest {
@@ -116,6 +127,54 @@ export class ExploreApi extends runtime.BaseAPI {
      */
     async hubTagsExploreHubTagsGet(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTagsResponse> {
         const response = await this.hubTagsExploreHubTagsGetRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * The hand-written text of one page of a hub (main, videos, images) in one language: a tag hub by `category` and `value` (`texts` is null where the page shows the site\'s template), a named hub by `slug` (with its name).
+     * Hub Texts
+     */
+    async hubTextsExploreHubTextsGetRaw(requestParameters: HubTextsExploreHubTextsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextsResponse>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['category'] != null) {
+            queryParameters['category'] = requestParameters['category'];
+        }
+
+        if (requestParameters['value'] != null) {
+            queryParameters['value'] = requestParameters['value'];
+        }
+
+        if (requestParameters['slug'] != null) {
+            queryParameters['slug'] = requestParameters['slug'];
+        }
+
+        if (requestParameters['page'] != null) {
+            queryParameters['page'] = requestParameters['page'];
+        }
+
+        if (requestParameters['locale'] != null) {
+            queryParameters['locale'] = requestParameters['locale'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/explore/hub-texts`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubTextsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The hand-written text of one page of a hub (main, videos, images) in one language: a tag hub by `category` and `value` (`texts` is null where the page shows the site\'s template), a named hub by `slug` (with its name).
+     * Hub Texts
+     */
+    async hubTextsExploreHubTextsGet(requestParameters: HubTextsExploreHubTextsGetRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextsResponse> {
+        const response = await this.hubTextsExploreHubTextsGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

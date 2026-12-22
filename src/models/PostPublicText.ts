@@ -55,6 +55,12 @@ export interface PostPublicText {
      * @memberof PostPublicText
      */
     editedBy?: string | null;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof PostPublicText
+     */
+    waitingInHubIds?: Array<string>;
 }
 
 /**
@@ -84,6 +90,7 @@ export function PostPublicTextFromJSONTyped(json: any, ignoreDiscriminator: bool
         'handWritten': json['hand_written'],
         'editedAt': json['edited_at'] == null ? undefined : (new Date(json['edited_at'])),
         'editedBy': json['edited_by'] == null ? undefined : json['edited_by'],
+        'waitingInHubIds': json['waiting_in_hub_ids'] == null ? undefined : json['waiting_in_hub_ids'],
     };
 }
 
@@ -104,6 +111,7 @@ export function PostPublicTextToJSONTyped(value?: PostPublicText | null, ignoreD
         'hand_written': value['handWritten'],
         'edited_at': value['editedAt'] == null ? undefined : ((value['editedAt'] as any).toISOString()),
         'edited_by': value['editedBy'],
+        'waiting_in_hub_ids': value['waitingInHubIds'],
     };
 }
 

@@ -24,6 +24,8 @@ import {
 
 export interface SeoHeadSeoHeadGetRequest {
     path: string;
+    locale?: string | null;
+    part?: string | null;
     ifNoneMatch?: string | null;
 }
 
@@ -33,6 +35,7 @@ export interface SeoHeadSeoHeadGetRequest {
 export class SEOApi extends runtime.BaseAPI {
 
     /**
+     * `locale`, `part`: for hub pages (SeoService.render_head); every other page ignores them.
      * Seo Head
      */
     async seoHeadSeoHeadGetRaw(requestParameters: SeoHeadSeoHeadGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
@@ -47,6 +50,14 @@ export class SEOApi extends runtime.BaseAPI {
 
         if (requestParameters['path'] != null) {
             queryParameters['path'] = requestParameters['path'];
+        }
+
+        if (requestParameters['locale'] != null) {
+            queryParameters['locale'] = requestParameters['locale'];
+        }
+
+        if (requestParameters['part'] != null) {
+            queryParameters['part'] = requestParameters['part'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -70,6 +81,7 @@ export class SEOApi extends runtime.BaseAPI {
     }
 
     /**
+     * `locale`, `part`: for hub pages (SeoService.render_head); every other page ignores them.
      * Seo Head
      */
     async seoHeadSeoHeadGet(requestParameters: SeoHeadSeoHeadGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {

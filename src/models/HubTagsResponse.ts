@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { NamedHubTile } from './NamedHubTile';
+import {
+    NamedHubTileFromJSON,
+    NamedHubTileFromJSONTyped,
+    NamedHubTileToJSON,
+    NamedHubTileToJSONTyped,
+} from './NamedHubTile';
 import type { HubTag } from './HubTag';
 import {
     HubTagFromJSON,
@@ -33,6 +40,12 @@ export interface HubTagsResponse {
      * @memberof HubTagsResponse
      */
     hubTags: Array<HubTag>;
+    /**
+     * 
+     * @type {Array<NamedHubTile>}
+     * @memberof HubTagsResponse
+     */
+    namedHubs?: Array<NamedHubTile>;
 }
 
 /**
@@ -54,6 +67,7 @@ export function HubTagsResponseFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'hubTags': ((json['hub_tags'] as Array<any>).map(HubTagFromJSON)),
+        'namedHubs': json['named_hubs'] == null ? undefined : ((json['named_hubs'] as Array<any>).map(NamedHubTileFromJSON)),
     };
 }
 
@@ -69,6 +83,7 @@ export function HubTagsResponseToJSONTyped(value?: HubTagsResponse | null, ignor
     return {
         
         'hub_tags': ((value['hubTags'] as Array<any>).map(HubTagToJSON)),
+        'named_hubs': value['namedHubs'] == null ? undefined : ((value['namedHubs'] as Array<any>).map(NamedHubTileToJSON)),
     };
 }
 

@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { NamedHubTile } from './NamedHubTile';
 import type { HubTag } from './HubTag';
 /**
  *
@@ -22,6 +23,12 @@ export interface HubTagsResponse {
      * @memberof HubTagsResponse
      */
     hubTags: Array<HubTag>;
+    /**
+     *
+     * @type {Array<NamedHubTile>}
+     * @memberof HubTagsResponse
+     */
+    namedHubs?: Array<NamedHubTile>;
 }
 /**
  * Check if a given object implements the HubTagsResponse interface.

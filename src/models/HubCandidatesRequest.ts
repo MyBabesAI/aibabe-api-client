@@ -77,6 +77,18 @@ export interface HubCandidatesRequest {
      * @memberof HubCandidatesRequest
      */
     offset?: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof HubCandidatesRequest
+     */
+    query?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof HubCandidatesRequest
+     */
+    paginationToken?: string | null;
 }
 
 
@@ -105,6 +117,8 @@ export function HubCandidatesRequestFromJSONTyped(json: any, ignoreDiscriminator
         'tagFilters': json['tag_filters'] == null ? undefined : CategoryValuesFromJSON(json['tag_filters']),
         'limit': json['limit'] == null ? undefined : json['limit'],
         'offset': json['offset'] == null ? undefined : json['offset'],
+        'query': json['query'] == null ? undefined : json['query'],
+        'paginationToken': json['pagination_token'] == null ? undefined : json['pagination_token'],
     };
 }
 
@@ -125,6 +139,8 @@ export function HubCandidatesRequestToJSONTyped(value?: HubCandidatesRequest | n
         'tag_filters': CategoryValuesToJSON(value['tagFilters']),
         'limit': value['limit'],
         'offset': value['offset'],
+        'query': value['query'],
+        'pagination_token': value['paginationToken'],
     };
 }
 

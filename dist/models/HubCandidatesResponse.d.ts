@@ -30,6 +30,12 @@ export interface HubCandidatesResponse {
     total: number;
     /**
      *
+     * @type {boolean}
+     * @memberof HubCandidatesResponse
+     */
+    totalKnown?: boolean;
+    /**
+     *
      * @type {number}
      * @memberof HubCandidatesResponse
      */
@@ -40,6 +46,12 @@ export interface HubCandidatesResponse {
      * @memberof HubCandidatesResponse
      */
     offset: number;
+    /**
+     *
+     * @type {string}
+     * @memberof HubCandidatesResponse
+     */
+    nextToken?: string | null;
 }
 /**
  * Check if a given object implements the HubCandidatesResponse interface.

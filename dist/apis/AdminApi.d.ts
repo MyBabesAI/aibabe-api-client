@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AdminAdjustTokensRequest, AdminAdjustTokensResponse, AdminAgeEstimation, AdminAnnouncementRequest, AdminAnnouncementResponse, AdminAwardBadgeRequest, AdminBadgeResponse, AdminCreatePromotionRequest, AdminMarkTransactionRefundedRequest, AdminMarkTransactionRefundedResponse, AdminModeratedImagesResponse, AdminPricingGroupRevisionsResponse, AdminPricingGroupsResponse, AdminPromotionListResponse, AdminPromotionResponse, AdminSavePricingGroupRevisionsRequest, AdminShareReviewDecision, AdminShareReviewsResponse, AdminTokenHistoryResponse, AdminUpdatePromotionRequest, AdminUserFeatureFlagsResponse, AdminUserJourneysResponse, ArtStyle, AuraSubcategory, BadgeCategory, BadgeTimePeriod, BlacklistReason, BlacklistRequest, BlacklistResponse, BlacklistTarget, ChatbotType, ConfigRefreshRequest, ConfigRefreshResponse, ContentType, CreateHubRequest, DownscaleRequest, GetChatbotListResponse, GetConversationMessagesResponse, GetGalleryResponse, GetQualityControlImage, GetQualityControlRequest, GiftCodeType, HubCandidatesRequest, HubCandidatesResponse, HubEditorHub, HubEditorHubsResponse, HubEditorPostsRequest, HubEditorPostsResponse, HubPickCheckResponse, OwnerFilter, PostType, PublishHubDraftRequest, PutAdminUserFeatureFlagsRequest, PutHubDraftPicksRequest, PutHubPickTextRequest, ReportCasesResponse, ReportOverview, ReportReopenRequest, ReportResolution, ReportResolveRequest, ReportResolveResponse, ReportReviewSort, ReportReviewStatus, ScoreCategory, ShareReviewStatus, SortFilter, SubscriptionStatus, UserInfoResponse, UserJourneyEventType, UserJourneyResponse, VisibilityFilter } from '../models/index';
+import type { AdminAdjustTokensRequest, AdminAdjustTokensResponse, AdminAgeEstimation, AdminAnnouncementRequest, AdminAnnouncementResponse, AdminAwardBadgeRequest, AdminBadgeResponse, AdminCreatePromotionRequest, AdminMarkTransactionRefundedRequest, AdminMarkTransactionRefundedResponse, AdminModeratedImagesResponse, AdminPricingGroupRevisionsResponse, AdminPricingGroupsResponse, AdminPromotionListResponse, AdminPromotionResponse, AdminSavePricingGroupRevisionsRequest, AdminShareReviewDecision, AdminShareReviewsResponse, AdminTokenHistoryResponse, AdminUpdatePromotionRequest, AdminUserFeatureFlagsResponse, AdminUserJourneysResponse, ArtStyle, AuraSubcategory, BadgeCategory, BadgeTimePeriod, BlacklistReason, BlacklistRequest, BlacklistResponse, BlacklistTarget, ChatbotType, ConfigRefreshRequest, ConfigRefreshResponse, ContentType, CreateHubRequest, DownscaleRequest, GetChatbotListResponse, GetConversationMessagesResponse, GetGalleryResponse, GetQualityControlImage, GetQualityControlRequest, GiftCodeType, HubCandidatesRequest, HubCandidatesResponse, HubEditorHub, HubEditorHubsResponse, HubEditorPostsRequest, HubEditorPostsResponse, HubLabelsResponse, HubLinksInResponse, HubPickCheckResponse, HubPreviewRequest, HubPreviewResponse, HubTextDoc, HubTextResponse, HubTextSaveResponse, OwnerFilter, PostType, PublishHubDraftRequest, PutAdminUserFeatureFlagsRequest, PutHubDraftPicksRequest, PutHubFillerRequest, PutHubLabelsRequest, PutHubPickTextRequest, ReportCasesResponse, ReportOverview, ReportReopenRequest, ReportResolution, ReportResolveRequest, ReportResolveResponse, ReportReviewSort, ReportReviewStatus, ScoreCategory, ShareReviewStatus, SortFilter, SubscriptionStatus, TakeHubDownRequest, UserInfoResponse, UserJourneyEventType, UserJourneyResponse, VisibilityFilter } from '../models/index';
 export interface AddTokensAdminAddTokensPutRequest {
     email: string;
     tokens: number;
@@ -81,6 +81,12 @@ export interface DeleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRequest
 export interface DeleteHubDraftAdminHubsHubIdDraftDeleteRequest {
     hubId: string;
     baseVersion?: number | null;
+    discardTexts?: boolean;
+}
+export interface DeleteHubPageTextsAdminHubsHubIdDraftTextsPageDeleteRequest {
+    hubId: string;
+    page: string;
+    baseVersion?: number | null;
 }
 export interface DeleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDeleteRequest {
     hubId: string;
@@ -119,6 +125,17 @@ export interface GetHubCandidatesAdminHubsHubIdCandidatesPostRequest {
 }
 export interface GetHubEditorPostsAdminHubsPostsPostRequest {
     hubEditorPostsRequest: HubEditorPostsRequest;
+}
+export interface GetHubLabelsAdminHubsHubIdLabelsGetRequest {
+    hubId: string;
+}
+export interface GetHubLinksInAdminHubsHubIdLinksInGetRequest {
+    hubId: string;
+}
+export interface GetHubTextAdminHubsHubIdTextsPageLocaleGetRequest {
+    hubId: string;
+    page: string;
+    locale: string;
 }
 export interface GetModeratedImagesAdminModerationImagesGetRequest {
     userId?: string | null;
@@ -210,6 +227,10 @@ export interface MarkTransactionRefundedAdminTransactionTransactionIdRefundedPos
     transactionId: string;
     adminMarkTransactionRefundedRequest: AdminMarkTransactionRefundedRequest;
 }
+export interface PreviewHubDraftAdminHubsHubIdDraftPreviewPostRequest {
+    hubId: string;
+    hubPreviewRequest: HubPreviewRequest;
+}
 export interface ProvideAwardAdminBadgesAwardPostRequest {
     adminAwardBadgeRequest: AdminAwardBadgeRequest;
 }
@@ -217,14 +238,32 @@ export interface PublishHubDraftAdminHubsHubIdDraftPublishPostRequest {
     hubId: string;
     publishHubDraftRequest?: PublishHubDraftRequest;
 }
+export interface PutHubBackAdminHubsHubIdPutBackPostRequest {
+    hubId: string;
+    baseVersion?: number | null;
+}
 export interface PutHubDraftPicksAdminHubsHubIdDraftPicksPutRequest {
     hubId: string;
     putHubDraftPicksRequest: PutHubDraftPicksRequest;
+}
+export interface PutHubFillerAdminHubsHubIdDraftFillerPutRequest {
+    hubId: string;
+    putHubFillerRequest: PutHubFillerRequest;
+}
+export interface PutHubLabelsAdminHubsHubIdDraftLabelsPutRequest {
+    hubId: string;
+    putHubLabelsRequest: PutHubLabelsRequest;
 }
 export interface PutHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRequest {
     hubId: string;
     postId: string;
     putHubPickTextRequest: PutHubPickTextRequest;
+}
+export interface PutHubTextAdminHubsHubIdDraftTextsPageLocalePutRequest {
+    hubId: string;
+    page: string;
+    locale: string;
+    hubTextDoc: HubTextDoc;
 }
 export interface PutUserFeatureFlagsAdminUserEmailFeatureFlagsPutRequest {
     email: string;
@@ -241,6 +280,10 @@ export interface ResolveReportCaseAdminReportsResolvePostRequest {
 }
 export interface SavePricingGroupRevisionsAdminPricingPostRequest {
     adminSavePricingGroupRevisionsRequest: AdminSavePricingGroupRevisionsRequest;
+}
+export interface TakeHubDownAdminHubsHubIdTakeDownPostRequest {
+    hubId: string;
+    takeHubDownRequest?: TakeHubDownRequest;
 }
 export interface UnblacklistContentAdminBlacklistContentTypeContentIdDeleteRequest {
     contentType: ContentType;
@@ -411,15 +454,25 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     deleteAnnouncementAdminAnnouncementsAnnouncementIdDelete(requestParameters: DeleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * Throw the draft away.
+     * Throw the draft away. `discard_texts`: also when it holds text changes (409 hub_draft_has_texts else).
      * Delete Hub Draft
      */
     deleteHubDraftAdminHubsHubIdDraftDeleteRaw(requestParameters: DeleteHubDraftAdminHubsHubIdDraftDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>>;
     /**
-     * Throw the draft away.
+     * Throw the draft away. `discard_texts`: also when it holds text changes (409 hub_draft_has_texts else).
      * Delete Hub Draft
      */
     deleteHubDraftAdminHubsHubIdDraftDelete(requestParameters: DeleteHubDraftAdminHubsHubIdDraftDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub>;
+    /**
+     * Take the hand-written texts of one page out of the draft, in every language.
+     * Delete Hub Page Texts
+     */
+    deleteHubPageTextsAdminHubsHubIdDraftTextsPageDeleteRaw(requestParameters: DeleteHubPageTextsAdminHubsHubIdDraftTextsPageDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextSaveResponse>>;
+    /**
+     * Take the hand-written texts of one page out of the draft, in every language.
+     * Delete Hub Page Texts
+     */
+    deleteHubPageTextsAdminHubsHubIdDraftTextsPageDelete(requestParameters: DeleteHubPageTextsAdminHubsHubIdDraftTextsPageDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextSaveResponse>;
     /**
      * Drop the text staged for a picked post.
      * Delete Hub Pick Text
@@ -514,6 +567,36 @@ export declare class AdminApi extends runtime.BaseAPI {
      * Get Hub Editor Posts
      */
     getHubEditorPostsAdminHubsPostsPost(requestParameters: GetHubEditorPostsAdminHubsPostsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorPostsResponse>;
+    /**
+     * The hub\'s short name per language.
+     * Get Hub Labels
+     */
+    getHubLabelsAdminHubsHubIdLabelsGetRaw(requestParameters: GetHubLabelsAdminHubsHubIdLabelsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubLabelsResponse>>;
+    /**
+     * The hub\'s short name per language.
+     * Get Hub Labels
+     */
+    getHubLabelsAdminHubsHubIdLabelsGet(requestParameters: GetHubLabelsAdminHubsHubIdLabelsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubLabelsResponse>;
+    /**
+     * The hubs whose hand-written texts link to this hub.
+     * Get Hub Links In
+     */
+    getHubLinksInAdminHubsHubIdLinksInGetRaw(requestParameters: GetHubLinksInAdminHubsHubIdLinksInGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubLinksInResponse>>;
+    /**
+     * The hubs whose hand-written texts link to this hub.
+     * Get Hub Links In
+     */
+    getHubLinksInAdminHubsHubIdLinksInGet(requestParameters: GetHubLinksInAdminHubsHubIdLinksInGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubLinksInResponse>;
+    /**
+     * One language of one page (main, videos, images): the draft\'s text, the live one, the English, the rules.
+     * Get Hub Text
+     */
+    getHubTextAdminHubsHubIdTextsPageLocaleGetRaw(requestParameters: GetHubTextAdminHubsHubIdTextsPageLocaleGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextResponse>>;
+    /**
+     * One language of one page (main, videos, images): the draft\'s text, the live one, the English, the rules.
+     * Get Hub Text
+     */
+    getHubTextAdminHubsHubIdTextsPageLocaleGet(requestParameters: GetHubTextAdminHubsHubIdTextsPageLocaleGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextResponse>;
     /**
      * Every hub with its published revision and its draft: the tag hubs, then the named ones.
      * Get Hubs
@@ -689,6 +772,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     markTransactionRefundedAdminTransactionTransactionIdRefundedPost(requestParameters: MarkTransactionRefundedAdminTransactionTransactionIdRefundedPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminMarkTransactionRefundedResponse>;
     /**
+     * One list of the hub as visitors would get it if the draft were published now.
+     * Preview Hub Draft
+     */
+    previewHubDraftAdminHubsHubIdDraftPreviewPostRaw(requestParameters: PreviewHubDraftAdminHubsHubIdDraftPreviewPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubPreviewResponse>>;
+    /**
+     * One list of the hub as visitors would get it if the draft were published now.
+     * Preview Hub Draft
+     */
+    previewHubDraftAdminHubsHubIdDraftPreviewPost(requestParameters: PreviewHubDraftAdminHubsHubIdDraftPreviewPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubPreviewResponse>;
+    /**
      * Provide Award
      */
     provideAwardAdminBadgesAwardPostRaw(requestParameters: ProvideAwardAdminBadgesAwardPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
@@ -707,6 +800,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     publishHubDraftAdminHubsHubIdDraftPublishPost(requestParameters: PublishHubDraftAdminHubsHubIdDraftPublishPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub>;
     /**
+     * Put a hub that was taken down back as it was.
+     * Put Hub Back
+     */
+    putHubBackAdminHubsHubIdPutBackPostRaw(requestParameters: PutHubBackAdminHubsHubIdPutBackPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>>;
+    /**
+     * Put a hub that was taken down back as it was.
+     * Put Hub Back
+     */
+    putHubBackAdminHubsHubIdPutBackPost(requestParameters: PutHubBackAdminHubsHubIdPutBackPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub>;
+    /**
      * Replace the draft\'s picks with this list, in this order. Visitors see nothing of it until it is published.
      * Put Hub Draft Picks
      */
@@ -717,6 +820,26 @@ export declare class AdminApi extends runtime.BaseAPI {
      */
     putHubDraftPicksAdminHubsHubIdDraftPicksPut(requestParameters: PutHubDraftPicksAdminHubsHubIdDraftPicksPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub>;
     /**
+     * A named hub: the tag whose trending posts follow its picks (both fields null takes it away).
+     * Put Hub Filler
+     */
+    putHubFillerAdminHubsHubIdDraftFillerPutRaw(requestParameters: PutHubFillerAdminHubsHubIdDraftFillerPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>>;
+    /**
+     * A named hub: the tag whose trending posts follow its picks (both fields null takes it away).
+     * Put Hub Filler
+     */
+    putHubFillerAdminHubsHubIdDraftFillerPut(requestParameters: PutHubFillerAdminHubsHubIdDraftFillerPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub>;
+    /**
+     * Write the hub\'s short name for the languages given.
+     * Put Hub Labels
+     */
+    putHubLabelsAdminHubsHubIdDraftLabelsPutRaw(requestParameters: PutHubLabelsAdminHubsHubIdDraftLabelsPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextSaveResponse>>;
+    /**
+     * Write the hub\'s short name for the languages given.
+     * Put Hub Labels
+     */
+    putHubLabelsAdminHubsHubIdDraftLabelsPut(requestParameters: PutHubLabelsAdminHubsHubIdDraftLabelsPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextSaveResponse>;
+    /**
      * Stage a public title and description for a picked post. It reaches the post when the draft is published.
      * Put Hub Pick Text
      */
@@ -726,6 +849,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      * Put Hub Pick Text
      */
     putHubPickTextAdminHubsHubIdDraftPicksPostIdTextPut(requestParameters: PutHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub>;
+    /**
+     * Write one language of one page into the draft. Answers 200 either way: `saved`, or every problem.
+     * Put Hub Text
+     */
+    putHubTextAdminHubsHubIdDraftTextsPageLocalePutRaw(requestParameters: PutHubTextAdminHubsHubIdDraftTextsPageLocalePutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextSaveResponse>>;
+    /**
+     * Write one language of one page into the draft. Answers 200 either way: `saved`, or every problem.
+     * Put Hub Text
+     */
+    putHubTextAdminHubsHubIdDraftTextsPageLocalePut(requestParameters: PutHubTextAdminHubsHubIdDraftTextsPageLocalePutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextSaveResponse>;
     /**
      * Replace an account\'s feature flags with the given set. Flags are read per request, so the change applies to the account\'s next request; no re-login needed.
      * Put User Feature Flags
@@ -778,6 +911,16 @@ export declare class AdminApi extends runtime.BaseAPI {
      * Save Pricing Group Revisions
      */
     savePricingGroupRevisionsAdminPricingPost(requestParameters: SavePricingGroupRevisionsAdminPricingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminPricingGroupRevisionsResponse>;
+    /**
+     * Take the hub down: its pages are gone for visitors, or lead to another hub\'s. Nothing is removed.
+     * Take Hub Down
+     */
+    takeHubDownAdminHubsHubIdTakeDownPostRaw(requestParameters: TakeHubDownAdminHubsHubIdTakeDownPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>>;
+    /**
+     * Take the hub down: its pages are gone for visitors, or lead to another hub\'s. Nothing is removed.
+     * Take Hub Down
+     */
+    takeHubDownAdminHubsHubIdTakeDownPost(requestParameters: TakeHubDownAdminHubsHubIdTakeDownPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub>;
     /**
      * Unblacklist Content
      */

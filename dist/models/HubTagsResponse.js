@@ -18,6 +18,7 @@ exports.HubTagsResponseFromJSON = HubTagsResponseFromJSON;
 exports.HubTagsResponseFromJSONTyped = HubTagsResponseFromJSONTyped;
 exports.HubTagsResponseToJSON = HubTagsResponseToJSON;
 exports.HubTagsResponseToJSONTyped = HubTagsResponseToJSONTyped;
+const NamedHubTile_1 = require("./NamedHubTile");
 const HubTag_1 = require("./HubTag");
 /**
  * Check if a given object implements the HubTagsResponse interface.
@@ -36,6 +37,7 @@ function HubTagsResponseFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'hubTags': (json['hub_tags'].map(HubTag_1.HubTagFromJSON)),
+        'namedHubs': json['named_hubs'] == null ? undefined : (json['named_hubs'].map(NamedHubTile_1.NamedHubTileFromJSON)),
     };
 }
 function HubTagsResponseToJSON(json) {
@@ -47,6 +49,7 @@ function HubTagsResponseToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'hub_tags': (value['hubTags'].map(HubTag_1.HubTagToJSON)),
+        'named_hubs': value['namedHubs'] == null ? undefined : (value['namedHubs'].map(NamedHubTile_1.NamedHubTileToJSON)),
     };
 }
 //# sourceMappingURL=HubTagsResponse.js.map

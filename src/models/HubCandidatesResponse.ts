@@ -41,6 +41,12 @@ export interface HubCandidatesResponse {
     total: number;
     /**
      * 
+     * @type {boolean}
+     * @memberof HubCandidatesResponse
+     */
+    totalKnown?: boolean;
+    /**
+     * 
      * @type {number}
      * @memberof HubCandidatesResponse
      */
@@ -51,6 +57,12 @@ export interface HubCandidatesResponse {
      * @memberof HubCandidatesResponse
      */
     offset: number;
+    /**
+     * 
+     * @type {string}
+     * @memberof HubCandidatesResponse
+     */
+    nextToken?: string | null;
 }
 
 /**
@@ -76,8 +88,10 @@ export function HubCandidatesResponseFromJSONTyped(json: any, ignoreDiscriminato
         
         'candidates': ((json['candidates'] as Array<any>).map(HubCandidateFromJSON)),
         'total': json['total'],
+        'totalKnown': json['total_known'] == null ? undefined : json['total_known'],
         'limit': json['limit'],
         'offset': json['offset'],
+        'nextToken': json['next_token'] == null ? undefined : json['next_token'],
     };
 }
 
@@ -94,8 +108,10 @@ export function HubCandidatesResponseToJSONTyped(value?: HubCandidatesResponse |
         
         'candidates': ((value['candidates'] as Array<any>).map(HubCandidateToJSON)),
         'total': value['total'],
+        'total_known': value['totalKnown'],
         'limit': value['limit'],
         'offset': value['offset'],
+        'next_token': value['nextToken'],
     };
 }
 

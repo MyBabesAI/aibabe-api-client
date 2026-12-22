@@ -64,12 +64,21 @@ import type {
   HubEditorHubsResponse,
   HubEditorPostsRequest,
   HubEditorPostsResponse,
+  HubLabelsResponse,
+  HubLinksInResponse,
   HubPickCheckResponse,
+  HubPreviewRequest,
+  HubPreviewResponse,
+  HubTextDoc,
+  HubTextResponse,
+  HubTextSaveResponse,
   OwnerFilter,
   PostType,
   PublishHubDraftRequest,
   PutAdminUserFeatureFlagsRequest,
   PutHubDraftPicksRequest,
+  PutHubFillerRequest,
+  PutHubLabelsRequest,
   PutHubPickTextRequest,
   ReportCasesResponse,
   ReportOverview,
@@ -83,6 +92,7 @@ import type {
   ShareReviewStatus,
   SortFilter,
   SubscriptionStatus,
+  TakeHubDownRequest,
   UserInfoResponse,
   UserJourneyEventType,
   UserJourneyResponse,
@@ -187,8 +197,22 @@ import {
     HubEditorPostsRequestToJSON,
     HubEditorPostsResponseFromJSON,
     HubEditorPostsResponseToJSON,
+    HubLabelsResponseFromJSON,
+    HubLabelsResponseToJSON,
+    HubLinksInResponseFromJSON,
+    HubLinksInResponseToJSON,
     HubPickCheckResponseFromJSON,
     HubPickCheckResponseToJSON,
+    HubPreviewRequestFromJSON,
+    HubPreviewRequestToJSON,
+    HubPreviewResponseFromJSON,
+    HubPreviewResponseToJSON,
+    HubTextDocFromJSON,
+    HubTextDocToJSON,
+    HubTextResponseFromJSON,
+    HubTextResponseToJSON,
+    HubTextSaveResponseFromJSON,
+    HubTextSaveResponseToJSON,
     OwnerFilterFromJSON,
     OwnerFilterToJSON,
     PostTypeFromJSON,
@@ -199,6 +223,10 @@ import {
     PutAdminUserFeatureFlagsRequestToJSON,
     PutHubDraftPicksRequestFromJSON,
     PutHubDraftPicksRequestToJSON,
+    PutHubFillerRequestFromJSON,
+    PutHubFillerRequestToJSON,
+    PutHubLabelsRequestFromJSON,
+    PutHubLabelsRequestToJSON,
     PutHubPickTextRequestFromJSON,
     PutHubPickTextRequestToJSON,
     ReportCasesResponseFromJSON,
@@ -225,6 +253,8 @@ import {
     SortFilterToJSON,
     SubscriptionStatusFromJSON,
     SubscriptionStatusToJSON,
+    TakeHubDownRequestFromJSON,
+    TakeHubDownRequestToJSON,
     UserInfoResponseFromJSON,
     UserInfoResponseToJSON,
     UserJourneyEventTypeFromJSON,
@@ -320,6 +350,13 @@ export interface DeleteAnnouncementAdminAnnouncementsAnnouncementIdDeleteRequest
 export interface DeleteHubDraftAdminHubsHubIdDraftDeleteRequest {
     hubId: string;
     baseVersion?: number | null;
+    discardTexts?: boolean;
+}
+
+export interface DeleteHubPageTextsAdminHubsHubIdDraftTextsPageDeleteRequest {
+    hubId: string;
+    page: string;
+    baseVersion?: number | null;
 }
 
 export interface DeleteHubPickTextAdminHubsHubIdDraftPicksPostIdTextDeleteRequest {
@@ -367,6 +404,20 @@ export interface GetHubCandidatesAdminHubsHubIdCandidatesPostRequest {
 
 export interface GetHubEditorPostsAdminHubsPostsPostRequest {
     hubEditorPostsRequest: HubEditorPostsRequest;
+}
+
+export interface GetHubLabelsAdminHubsHubIdLabelsGetRequest {
+    hubId: string;
+}
+
+export interface GetHubLinksInAdminHubsHubIdLinksInGetRequest {
+    hubId: string;
+}
+
+export interface GetHubTextAdminHubsHubIdTextsPageLocaleGetRequest {
+    hubId: string;
+    page: string;
+    locale: string;
 }
 
 export interface GetModeratedImagesAdminModerationImagesGetRequest {
@@ -474,6 +525,11 @@ export interface MarkTransactionRefundedAdminTransactionTransactionIdRefundedPos
     adminMarkTransactionRefundedRequest: AdminMarkTransactionRefundedRequest;
 }
 
+export interface PreviewHubDraftAdminHubsHubIdDraftPreviewPostRequest {
+    hubId: string;
+    hubPreviewRequest: HubPreviewRequest;
+}
+
 export interface ProvideAwardAdminBadgesAwardPostRequest {
     adminAwardBadgeRequest: AdminAwardBadgeRequest;
 }
@@ -483,15 +539,37 @@ export interface PublishHubDraftAdminHubsHubIdDraftPublishPostRequest {
     publishHubDraftRequest?: PublishHubDraftRequest;
 }
 
+export interface PutHubBackAdminHubsHubIdPutBackPostRequest {
+    hubId: string;
+    baseVersion?: number | null;
+}
+
 export interface PutHubDraftPicksAdminHubsHubIdDraftPicksPutRequest {
     hubId: string;
     putHubDraftPicksRequest: PutHubDraftPicksRequest;
+}
+
+export interface PutHubFillerAdminHubsHubIdDraftFillerPutRequest {
+    hubId: string;
+    putHubFillerRequest: PutHubFillerRequest;
+}
+
+export interface PutHubLabelsAdminHubsHubIdDraftLabelsPutRequest {
+    hubId: string;
+    putHubLabelsRequest: PutHubLabelsRequest;
 }
 
 export interface PutHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRequest {
     hubId: string;
     postId: string;
     putHubPickTextRequest: PutHubPickTextRequest;
+}
+
+export interface PutHubTextAdminHubsHubIdDraftTextsPageLocalePutRequest {
+    hubId: string;
+    page: string;
+    locale: string;
+    hubTextDoc: HubTextDoc;
 }
 
 export interface PutUserFeatureFlagsAdminUserEmailFeatureFlagsPutRequest {
@@ -513,6 +591,11 @@ export interface ResolveReportCaseAdminReportsResolvePostRequest {
 
 export interface SavePricingGroupRevisionsAdminPricingPostRequest {
     adminSavePricingGroupRevisionsRequest: AdminSavePricingGroupRevisionsRequest;
+}
+
+export interface TakeHubDownAdminHubsHubIdTakeDownPostRequest {
+    hubId: string;
+    takeHubDownRequest?: TakeHubDownRequest;
 }
 
 export interface UnblacklistContentAdminBlacklistContentTypeContentIdDeleteRequest {
@@ -1249,7 +1332,7 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
-     * Throw the draft away.
+     * Throw the draft away. `discard_texts`: also when it holds text changes (409 hub_draft_has_texts else).
      * Delete Hub Draft
      */
     async deleteHubDraftAdminHubsHubIdDraftDeleteRaw(requestParameters: DeleteHubDraftAdminHubsHubIdDraftDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
@@ -1266,6 +1349,10 @@ export class AdminApi extends runtime.BaseAPI {
             queryParameters['base_version'] = requestParameters['baseVersion'];
         }
 
+        if (requestParameters['discardTexts'] != null) {
+            queryParameters['discard_texts'] = requestParameters['discardTexts'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         const response = await this.request({
@@ -1279,11 +1366,57 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
-     * Throw the draft away.
+     * Throw the draft away. `discard_texts`: also when it holds text changes (409 hub_draft_has_texts else).
      * Delete Hub Draft
      */
     async deleteHubDraftAdminHubsHubIdDraftDelete(requestParameters: DeleteHubDraftAdminHubsHubIdDraftDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
         const response = await this.deleteHubDraftAdminHubsHubIdDraftDeleteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Take the hand-written texts of one page out of the draft, in every language.
+     * Delete Hub Page Texts
+     */
+    async deleteHubPageTextsAdminHubsHubIdDraftTextsPageDeleteRaw(requestParameters: DeleteHubPageTextsAdminHubsHubIdDraftTextsPageDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextSaveResponse>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling deleteHubPageTextsAdminHubsHubIdDraftTextsPageDelete().'
+            );
+        }
+
+        if (requestParameters['page'] == null) {
+            throw new runtime.RequiredError(
+                'page',
+                'Required parameter "page" was null or undefined when calling deleteHubPageTextsAdminHubsHubIdDraftTextsPageDelete().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['baseVersion'] != null) {
+            queryParameters['base_version'] = requestParameters['baseVersion'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/texts/{page}`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))).replace(`{${"page"}}`, encodeURIComponent(String(requestParameters['page']))),
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubTextSaveResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Take the hand-written texts of one page out of the draft, in every language.
+     * Delete Hub Page Texts
+     */
+    async deleteHubPageTextsAdminHubsHubIdDraftTextsPageDelete(requestParameters: DeleteHubPageTextsAdminHubsHubIdDraftTextsPageDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextSaveResponse> {
+        const response = await this.deleteHubPageTextsAdminHubsHubIdDraftTextsPageDeleteRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1724,6 +1857,125 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async getHubEditorPostsAdminHubsPostsPost(requestParameters: GetHubEditorPostsAdminHubsPostsPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorPostsResponse> {
         const response = await this.getHubEditorPostsAdminHubsPostsPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * The hub\'s short name per language.
+     * Get Hub Labels
+     */
+    async getHubLabelsAdminHubsHubIdLabelsGetRaw(requestParameters: GetHubLabelsAdminHubsHubIdLabelsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubLabelsResponse>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling getHubLabelsAdminHubsHubIdLabelsGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/labels`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubLabelsResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The hub\'s short name per language.
+     * Get Hub Labels
+     */
+    async getHubLabelsAdminHubsHubIdLabelsGet(requestParameters: GetHubLabelsAdminHubsHubIdLabelsGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubLabelsResponse> {
+        const response = await this.getHubLabelsAdminHubsHubIdLabelsGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * The hubs whose hand-written texts link to this hub.
+     * Get Hub Links In
+     */
+    async getHubLinksInAdminHubsHubIdLinksInGetRaw(requestParameters: GetHubLinksInAdminHubsHubIdLinksInGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubLinksInResponse>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling getHubLinksInAdminHubsHubIdLinksInGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/links-in`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubLinksInResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * The hubs whose hand-written texts link to this hub.
+     * Get Hub Links In
+     */
+    async getHubLinksInAdminHubsHubIdLinksInGet(requestParameters: GetHubLinksInAdminHubsHubIdLinksInGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubLinksInResponse> {
+        const response = await this.getHubLinksInAdminHubsHubIdLinksInGetRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * One language of one page (main, videos, images): the draft\'s text, the live one, the English, the rules.
+     * Get Hub Text
+     */
+    async getHubTextAdminHubsHubIdTextsPageLocaleGetRaw(requestParameters: GetHubTextAdminHubsHubIdTextsPageLocaleGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextResponse>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling getHubTextAdminHubsHubIdTextsPageLocaleGet().'
+            );
+        }
+
+        if (requestParameters['page'] == null) {
+            throw new runtime.RequiredError(
+                'page',
+                'Required parameter "page" was null or undefined when calling getHubTextAdminHubsHubIdTextsPageLocaleGet().'
+            );
+        }
+
+        if (requestParameters['locale'] == null) {
+            throw new runtime.RequiredError(
+                'locale',
+                'Required parameter "locale" was null or undefined when calling getHubTextAdminHubsHubIdTextsPageLocaleGet().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/texts/{page}/{locale}`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))).replace(`{${"page"}}`, encodeURIComponent(String(requestParameters['page']))).replace(`{${"locale"}}`, encodeURIComponent(String(requestParameters['locale']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubTextResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * One language of one page (main, videos, images): the draft\'s text, the live one, the English, the rules.
+     * Get Hub Text
+     */
+    async getHubTextAdminHubsHubIdTextsPageLocaleGet(requestParameters: GetHubTextAdminHubsHubIdTextsPageLocaleGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextResponse> {
+        const response = await this.getHubTextAdminHubsHubIdTextsPageLocaleGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2551,6 +2803,51 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
+     * One list of the hub as visitors would get it if the draft were published now.
+     * Preview Hub Draft
+     */
+    async previewHubDraftAdminHubsHubIdDraftPreviewPostRaw(requestParameters: PreviewHubDraftAdminHubsHubIdDraftPreviewPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubPreviewResponse>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling previewHubDraftAdminHubsHubIdDraftPreviewPost().'
+            );
+        }
+
+        if (requestParameters['hubPreviewRequest'] == null) {
+            throw new runtime.RequiredError(
+                'hubPreviewRequest',
+                'Required parameter "hubPreviewRequest" was null or undefined when calling previewHubDraftAdminHubsHubIdDraftPreviewPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/preview`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: HubPreviewRequestToJSON(requestParameters['hubPreviewRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubPreviewResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * One list of the hub as visitors would get it if the draft were published now.
+     * Preview Hub Draft
+     */
+    async previewHubDraftAdminHubsHubIdDraftPreviewPost(requestParameters: PreviewHubDraftAdminHubsHubIdDraftPreviewPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubPreviewResponse> {
+        const response = await this.previewHubDraftAdminHubsHubIdDraftPreviewPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Provide Award
      */
     async provideAwardAdminBadgesAwardPostRaw(requestParameters: ProvideAwardAdminBadgesAwardPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
@@ -2629,6 +2926,45 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
+     * Put a hub that was taken down back as it was.
+     * Put Hub Back
+     */
+    async putHubBackAdminHubsHubIdPutBackPostRaw(requestParameters: PutHubBackAdminHubsHubIdPutBackPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling putHubBackAdminHubsHubIdPutBackPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['baseVersion'] != null) {
+            queryParameters['base_version'] = requestParameters['baseVersion'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/put-back`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * Put a hub that was taken down back as it was.
+     * Put Hub Back
+     */
+    async putHubBackAdminHubsHubIdPutBackPost(requestParameters: PutHubBackAdminHubsHubIdPutBackPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.putHubBackAdminHubsHubIdPutBackPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Replace the draft\'s picks with this list, in this order. Visitors see nothing of it until it is published.
      * Put Hub Draft Picks
      */
@@ -2670,6 +3006,96 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async putHubDraftPicksAdminHubsHubIdDraftPicksPut(requestParameters: PutHubDraftPicksAdminHubsHubIdDraftPicksPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
         const response = await this.putHubDraftPicksAdminHubsHubIdDraftPicksPutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * A named hub: the tag whose trending posts follow its picks (both fields null takes it away).
+     * Put Hub Filler
+     */
+    async putHubFillerAdminHubsHubIdDraftFillerPutRaw(requestParameters: PutHubFillerAdminHubsHubIdDraftFillerPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling putHubFillerAdminHubsHubIdDraftFillerPut().'
+            );
+        }
+
+        if (requestParameters['putHubFillerRequest'] == null) {
+            throw new runtime.RequiredError(
+                'putHubFillerRequest',
+                'Required parameter "putHubFillerRequest" was null or undefined when calling putHubFillerAdminHubsHubIdDraftFillerPut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/filler`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PutHubFillerRequestToJSON(requestParameters['putHubFillerRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * A named hub: the tag whose trending posts follow its picks (both fields null takes it away).
+     * Put Hub Filler
+     */
+    async putHubFillerAdminHubsHubIdDraftFillerPut(requestParameters: PutHubFillerAdminHubsHubIdDraftFillerPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.putHubFillerAdminHubsHubIdDraftFillerPutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Write the hub\'s short name for the languages given.
+     * Put Hub Labels
+     */
+    async putHubLabelsAdminHubsHubIdDraftLabelsPutRaw(requestParameters: PutHubLabelsAdminHubsHubIdDraftLabelsPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextSaveResponse>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling putHubLabelsAdminHubsHubIdDraftLabelsPut().'
+            );
+        }
+
+        if (requestParameters['putHubLabelsRequest'] == null) {
+            throw new runtime.RequiredError(
+                'putHubLabelsRequest',
+                'Required parameter "putHubLabelsRequest" was null or undefined when calling putHubLabelsAdminHubsHubIdDraftLabelsPut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/labels`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PutHubLabelsRequestToJSON(requestParameters['putHubLabelsRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubTextSaveResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Write the hub\'s short name for the languages given.
+     * Put Hub Labels
+     */
+    async putHubLabelsAdminHubsHubIdDraftLabelsPut(requestParameters: PutHubLabelsAdminHubsHubIdDraftLabelsPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextSaveResponse> {
+        const response = await this.putHubLabelsAdminHubsHubIdDraftLabelsPutRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2722,6 +3148,65 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async putHubPickTextAdminHubsHubIdDraftPicksPostIdTextPut(requestParameters: PutHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
         const response = await this.putHubPickTextAdminHubsHubIdDraftPicksPostIdTextPutRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Write one language of one page into the draft. Answers 200 either way: `saved`, or every problem.
+     * Put Hub Text
+     */
+    async putHubTextAdminHubsHubIdDraftTextsPageLocalePutRaw(requestParameters: PutHubTextAdminHubsHubIdDraftTextsPageLocalePutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubTextSaveResponse>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling putHubTextAdminHubsHubIdDraftTextsPageLocalePut().'
+            );
+        }
+
+        if (requestParameters['page'] == null) {
+            throw new runtime.RequiredError(
+                'page',
+                'Required parameter "page" was null or undefined when calling putHubTextAdminHubsHubIdDraftTextsPageLocalePut().'
+            );
+        }
+
+        if (requestParameters['locale'] == null) {
+            throw new runtime.RequiredError(
+                'locale',
+                'Required parameter "locale" was null or undefined when calling putHubTextAdminHubsHubIdDraftTextsPageLocalePut().'
+            );
+        }
+
+        if (requestParameters['hubTextDoc'] == null) {
+            throw new runtime.RequiredError(
+                'hubTextDoc',
+                'Required parameter "hubTextDoc" was null or undefined when calling putHubTextAdminHubsHubIdDraftTextsPageLocalePut().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/draft/texts/{page}/{locale}`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))).replace(`{${"page"}}`, encodeURIComponent(String(requestParameters['page']))).replace(`{${"locale"}}`, encodeURIComponent(String(requestParameters['locale']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: HubTextDocToJSON(requestParameters['hubTextDoc']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubTextSaveResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Write one language of one page into the draft. Answers 200 either way: `saved`, or every problem.
+     * Put Hub Text
+     */
+    async putHubTextAdminHubsHubIdDraftTextsPageLocalePut(requestParameters: PutHubTextAdminHubsHubIdDraftTextsPageLocalePutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubTextSaveResponse> {
+        const response = await this.putHubTextAdminHubsHubIdDraftTextsPageLocalePutRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2936,6 +3421,44 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async savePricingGroupRevisionsAdminPricingPost(requestParameters: SavePricingGroupRevisionsAdminPricingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminPricingGroupRevisionsResponse> {
         const response = await this.savePricingGroupRevisionsAdminPricingPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Take the hub down: its pages are gone for visitors, or lead to another hub\'s. Nothing is removed.
+     * Take Hub Down
+     */
+    async takeHubDownAdminHubsHubIdTakeDownPostRaw(requestParameters: TakeHubDownAdminHubsHubIdTakeDownPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HubEditorHub>> {
+        if (requestParameters['hubId'] == null) {
+            throw new runtime.RequiredError(
+                'hubId',
+                'Required parameter "hubId" was null or undefined when calling takeHubDownAdminHubsHubIdTakeDownPost().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/hubs/{hub_id}/take-down`.replace(`{${"hub_id"}}`, encodeURIComponent(String(requestParameters['hubId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TakeHubDownRequestToJSON(requestParameters['takeHubDownRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HubEditorHubFromJSON(jsonValue));
+    }
+
+    /**
+     * Take the hub down: its pages are gone for visitors, or lead to another hub\'s. Nothing is removed.
+     * Take Hub Down
+     */
+    async takeHubDownAdminHubsHubIdTakeDownPost(requestParameters: TakeHubDownAdminHubsHubIdTakeDownPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HubEditorHub> {
+        const response = await this.takeHubDownAdminHubsHubIdTakeDownPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
