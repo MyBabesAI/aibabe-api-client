@@ -25,6 +25,8 @@ const EpisodePaymentType_1 = require("./EpisodePaymentType");
 function instanceOfStoryCreatorPurchaseEpisodeRequest(value) {
     if (!('paymentType' in value) || value['paymentType'] === undefined)
         return false;
+    if (!('amount' in value) || value['amount'] === undefined)
+        return false;
     return true;
 }
 function StoryCreatorPurchaseEpisodeRequestFromJSON(json) {
@@ -36,6 +38,7 @@ function StoryCreatorPurchaseEpisodeRequestFromJSONTyped(json, ignoreDiscriminat
     }
     return {
         'paymentType': (0, EpisodePaymentType_1.EpisodePaymentTypeFromJSON)(json['payment_type']),
+        'amount': json['amount'],
     };
 }
 function StoryCreatorPurchaseEpisodeRequestToJSON(json) {
@@ -47,6 +50,7 @@ function StoryCreatorPurchaseEpisodeRequestToJSONTyped(value, ignoreDiscriminato
     }
     return {
         'payment_type': (0, EpisodePaymentType_1.EpisodePaymentTypeToJSON)(value['paymentType']),
+        'amount': value['amount'],
     };
 }
 //# sourceMappingURL=StoryCreatorPurchaseEpisodeRequest.js.map

@@ -25,6 +25,7 @@ import type {
   ResponseGetWanTaskStatusVideoWanTaskTaskIdGet,
   SeedanceImageToVideoCompletionPayload,
   SeedanceImageToVideoResponse,
+  StaleVideoSweepResponse,
   VideoConfigResponse,
   VideoEditorSaveRequest,
   VideoEditorSaveResponse,
@@ -66,6 +67,8 @@ import {
     SeedanceImageToVideoCompletionPayloadToJSON,
     SeedanceImageToVideoResponseFromJSON,
     SeedanceImageToVideoResponseToJSON,
+    StaleVideoSweepResponseFromJSON,
+    StaleVideoSweepResponseToJSON,
     VideoConfigResponseFromJSON,
     VideoConfigResponseToJSON,
     VideoEditorSaveRequestFromJSON,
@@ -158,6 +161,10 @@ export interface ExtendCallbackVideoExtendCallbackTokenGenerationIdPostRequest {
 
 export interface ExtendVideoVideoExtendPostRequest {
     extendVideoPayload: ExtendVideoPayload;
+}
+
+export interface FailStaleVideosVideoFailStalePostRequest {
+    lookbackHours?: number;
 }
 
 export interface GenerateSeedanceVideoVideoSeedanceGeneratePostRequest {
@@ -799,6 +806,36 @@ export class VideoApi extends runtime.BaseAPI {
      */
     async extendVideoVideoExtendPost(requestParameters: ExtendVideoVideoExtendPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
         const response = await this.extendVideoVideoExtendPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Fail Stale Videos
+     */
+    async failStaleVideosVideoFailStalePostRaw(requestParameters: FailStaleVideosVideoFailStalePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StaleVideoSweepResponse>> {
+        const queryParameters: any = {};
+
+        if (requestParameters['lookbackHours'] != null) {
+            queryParameters['lookback_hours'] = requestParameters['lookbackHours'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const response = await this.request({
+            path: `/video/fail-stale`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => StaleVideoSweepResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Fail Stale Videos
+     */
+    async failStaleVideosVideoFailStalePost(requestParameters: FailStaleVideosVideoFailStalePostRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StaleVideoSweepResponse> {
+        const response = await this.failStaleVideosVideoFailStalePostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

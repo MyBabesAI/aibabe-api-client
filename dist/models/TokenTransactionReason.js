@@ -27,9 +27,12 @@ exports.TokenTransactionReasonToJSONTyped = TokenTransactionReasonToJSONTyped;
 exports.TokenTransactionReason = {
     ChatMessage: 'chat_message',
     ImageGeneration: 'image_generation',
+    ImageGenerationRefund: 'image_generation_refund',
     CustomChatbotImage: 'custom_chatbot_image',
+    CustomChatbotImageRefund: 'custom_chatbot_image_refund',
     VoiceGeneration: 'voice_generation',
     VideoGeneration: 'video_generation',
+    VideoGenerationRefund: 'video_generation_refund',
     StoryChat: 'story_chat',
     GameAdventure: 'game_adventure',
     GameAdventureEpisodePurchase: 'game_adventure_episode_purchase',

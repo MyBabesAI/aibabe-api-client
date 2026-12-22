@@ -17,9 +17,12 @@
 export declare const TokenTransactionReason: {
     readonly ChatMessage: "chat_message";
     readonly ImageGeneration: "image_generation";
+    readonly ImageGenerationRefund: "image_generation_refund";
     readonly CustomChatbotImage: "custom_chatbot_image";
+    readonly CustomChatbotImageRefund: "custom_chatbot_image_refund";
     readonly VoiceGeneration: "voice_generation";
     readonly VideoGeneration: "video_generation";
+    readonly VideoGenerationRefund: "video_generation_refund";
     readonly StoryChat: "story_chat";
     readonly GameAdventure: "game_adventure";
     readonly GameAdventureEpisodePurchase: "game_adventure_episode_purchase";
