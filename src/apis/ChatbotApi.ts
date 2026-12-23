@@ -52,7 +52,6 @@ import type {
   PostProfilePictureResponse,
   PostReferenceImagesRequest,
   PostReferenceImagesResponse,
-  PostSelfDescriptionResponse,
   PutAppearanceRequest,
   PutWardrobeRequest,
   SortFilter,
@@ -134,8 +133,6 @@ import {
     PostReferenceImagesRequestToJSON,
     PostReferenceImagesResponseFromJSON,
     PostReferenceImagesResponseToJSON,
-    PostSelfDescriptionResponseFromJSON,
-    PostSelfDescriptionResponseToJSON,
     PutAppearanceRequestFromJSON,
     PutAppearanceRequestToJSON,
     PutWardrobeRequestFromJSON,
@@ -168,10 +165,6 @@ export interface DeleteCustomChatbotChatbotCustomChatbotIdDeleteRequest {
 export interface DeleteImageChatbotChatbotIdImageDeleteRequest {
     chatbotId: string;
     imageName: string;
-}
-
-export interface DescribeSelfChatbotAdvancedSelfDescriptionPostRequest {
-    selfie: Blob;
 }
 
 export interface EditChatbotChatbotChatbotIdRemixPostRequest {
@@ -511,62 +504,6 @@ export class ChatbotApi extends runtime.BaseAPI {
      */
     async deleteImageChatbotChatbotIdImageDelete(requestParameters: DeleteImageChatbotChatbotIdImageDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
         const response = await this.deleteImageChatbotChatbotIdImageDeleteRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Reads the member\'s own selfie into a look description for their persona: the client sends it as the `description` of PUT /blueprints/persona (with a sentence-style art_style). The selfie is sent to the vision model inline and never stored; only the returned text is kept, by the client. 422 self_photo_unreadable unless it shows exactly one adult face.
-     * Describe Self
-     */
-    async describeSelfChatbotAdvancedSelfDescriptionPostRaw(requestParameters: DescribeSelfChatbotAdvancedSelfDescriptionPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostSelfDescriptionResponse>> {
-        if (requestParameters['selfie'] == null) {
-            throw new runtime.RequiredError(
-                'selfie',
-                'Required parameter "selfie" was null or undefined when calling describeSelfChatbotAdvancedSelfDescriptionPost().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        const consumes: runtime.Consume[] = [
-            { contentType: 'multipart/form-data' },
-        ];
-        // @ts-ignore: canConsumeForm may be unused
-        const canConsumeForm = runtime.canConsumeForm(consumes);
-
-        let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
-            formParams = new FormData();
-        } else {
-            formParams = new URLSearchParams();
-        }
-
-        if (requestParameters['selfie'] != null) {
-            formParams.append('selfie', requestParameters['selfie'] as any);
-        }
-
-        const response = await this.request({
-            path: `/chatbot/advanced/self-description`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: formParams,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => PostSelfDescriptionResponseFromJSON(jsonValue));
-    }
-
-    /**
-     * Reads the member\'s own selfie into a look description for their persona: the client sends it as the `description` of PUT /blueprints/persona (with a sentence-style art_style). The selfie is sent to the vision model inline and never stored; only the returned text is kept, by the client. 422 self_photo_unreadable unless it shows exactly one adult face.
-     * Describe Self
-     */
-    async describeSelfChatbotAdvancedSelfDescriptionPost(requestParameters: DescribeSelfChatbotAdvancedSelfDescriptionPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostSelfDescriptionResponse> {
-        const response = await this.describeSelfChatbotAdvancedSelfDescriptionPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

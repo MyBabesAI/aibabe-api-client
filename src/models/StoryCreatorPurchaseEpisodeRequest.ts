@@ -33,6 +33,12 @@ export interface StoryCreatorPurchaseEpisodeRequest {
      * @memberof StoryCreatorPurchaseEpisodeRequest
      */
     paymentType: EpisodePaymentType;
+    /**
+     * 
+     * @type {number}
+     * @memberof StoryCreatorPurchaseEpisodeRequest
+     */
+    amount: number;
 }
 
 
@@ -42,6 +48,7 @@ export interface StoryCreatorPurchaseEpisodeRequest {
  */
 export function instanceOfStoryCreatorPurchaseEpisodeRequest(value: object): value is StoryCreatorPurchaseEpisodeRequest {
     if (!('paymentType' in value) || value['paymentType'] === undefined) return false;
+    if (!('amount' in value) || value['amount'] === undefined) return false;
     return true;
 }
 
@@ -56,6 +63,7 @@ export function StoryCreatorPurchaseEpisodeRequestFromJSONTyped(json: any, ignor
     return {
         
         'paymentType': EpisodePaymentTypeFromJSON(json['payment_type']),
+        'amount': json['amount'],
     };
 }
 
@@ -71,6 +79,7 @@ export function StoryCreatorPurchaseEpisodeRequestToJSONTyped(value?: StoryCreat
     return {
         
         'payment_type': EpisodePaymentTypeToJSON(value['paymentType']),
+        'amount': value['amount'],
     };
 }
 

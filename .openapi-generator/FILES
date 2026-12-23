@@ -461,7 +461,6 @@ src/models/PostResendEmailRequest.ts
 src/models/PostRestartServersRequest.ts
 src/models/PostResumeSubscriptionResponse.ts
 src/models/PostSaleOfferEventRequest.ts
-src/models/PostSelfDescriptionResponse.ts
 src/models/PostShareGetTagsRequest.ts
 src/models/PostSharePublishRequest.ts
 src/models/PostShareTagsResponse.ts
@@ -564,6 +563,8 @@ src/models/SpecialAddonOffer.ts
 src/models/SpecialFeatures.ts
 src/models/SpecialOffer.ts
 src/models/SpecialSubscriptionOffer.ts
+src/models/StalePictureSweepResponse.ts
+src/models/StaleVideoSweepResponse.ts
 src/models/StartsAt.ts
 src/models/Status.ts
 src/models/StoryChatDifficulty.ts

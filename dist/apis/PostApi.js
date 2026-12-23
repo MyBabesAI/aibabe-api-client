@@ -407,40 +407,6 @@ class PostApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Patch Post Title
-     */
-    async patchPostTitlePostPostIdTitlePatchRaw(requestParameters, initOverrides) {
-        if (requestParameters['postId'] == null) {
-            throw new runtime.RequiredError('postId', 'Required parameter "postId" was null or undefined when calling patchPostTitlePostPostIdTitlePatch().');
-        }
-        if (requestParameters['patchPostTitleRequest'] == null) {
-            throw new runtime.RequiredError('patchPostTitleRequest', 'Required parameter "patchPostTitleRequest" was null or undefined when calling patchPostTitlePostPostIdTitlePatch().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        headerParameters['Content-Type'] = 'application/json';
-        const response = await this.request({
-            path: `/post/{post_id}/title`.replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
-            method: 'PATCH',
-            headers: headerParameters,
-            query: queryParameters,
-            body: (0, index_1.PatchPostTitleRequestToJSON)(requestParameters['patchPostTitleRequest']),
-        }, initOverrides);
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse(response);
-        }
-        else {
-            return new runtime.TextApiResponse(response);
-        }
-    }
-    /**
-     * Patch Post Title
-     */
-    async patchPostTitlePostPostIdTitlePatch(requestParameters, initOverrides) {
-        const response = await this.patchPostTitlePostPostIdTitlePatchRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
      * Reports content shown without a post (a story page, a babe).
      * Report Content
      */

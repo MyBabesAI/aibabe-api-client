@@ -469,6 +469,30 @@ class VideoApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * Fail Stale Videos
+     */
+    async failStaleVideosVideoFailStalePostRaw(requestParameters, initOverrides) {
+        const queryParameters = {};
+        if (requestParameters['lookbackHours'] != null) {
+            queryParameters['lookback_hours'] = requestParameters['lookbackHours'];
+        }
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/video/fail-stale`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.StaleVideoSweepResponseFromJSON)(jsonValue));
+    }
+    /**
+     * Fail Stale Videos
+     */
+    async failStaleVideosVideoFailStalePost(requestParameters = {}, initOverrides) {
+        const response = await this.failStaleVideosVideoFailStalePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * Generate Seedance Video
      */
     async generateSeedanceVideoVideoSeedanceGeneratePostRaw(requestParameters, initOverrides) {

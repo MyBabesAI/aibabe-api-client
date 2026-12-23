@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AdminSeedanceModel, ExtendVideoPayload, GetVideoGenerationTagsResponse, ImageToVideoFromChatPayload, ImageToVideoRequest, LastVideoFrameResponse, ResponseGetWanTaskStatusVideoWanTaskTaskIdGet, SeedanceImageToVideoCompletionPayload, SeedanceImageToVideoResponse, VideoConfigResponse, VideoEditorSaveRequest, VideoEditorSaveResponse, VideoEditorUploadRequest, VideoEditorUploadResponse, VideoExportDetail, VideoExportRecipe, VideoFromChatResponse, VideoMergeResult, VideoProjectCreateRequest, VideoProjectDetail, VideoProjectListResponse, VideoProjectRenameRequest, VideoProjectSummary, VideoProjectUpdateRequest, VideoResolution, WanExtendVideoCompletionPayload, WanImageToVideoCompletionPayload, WanImageToVideoResponse } from '../models/index';
+import type { AdminSeedanceModel, ExtendVideoPayload, GetVideoGenerationTagsResponse, ImageToVideoFromChatPayload, ImageToVideoRequest, LastVideoFrameResponse, ResponseGetWanTaskStatusVideoWanTaskTaskIdGet, SeedanceImageToVideoCompletionPayload, SeedanceImageToVideoResponse, StaleVideoSweepResponse, VideoConfigResponse, VideoEditorSaveRequest, VideoEditorSaveResponse, VideoEditorUploadRequest, VideoEditorUploadResponse, VideoExportDetail, VideoExportRecipe, VideoFromChatResponse, VideoMergeResult, VideoProjectCreateRequest, VideoProjectDetail, VideoProjectListResponse, VideoProjectRenameRequest, VideoProjectSummary, VideoProjectUpdateRequest, VideoResolution, WanExtendVideoCompletionPayload, WanImageToVideoCompletionPayload, WanImageToVideoResponse } from '../models/index';
 export interface AttachmentVideoVideoIdAttachmentGetRequest {
     videoId: string;
     videoName: string;
@@ -53,6 +53,9 @@ export interface ExtendCallbackVideoExtendCallbackTokenGenerationIdPostRequest {
 }
 export interface ExtendVideoVideoExtendPostRequest {
     extendVideoPayload: ExtendVideoPayload;
+}
+export interface FailStaleVideosVideoFailStalePostRequest {
+    lookbackHours?: number;
 }
 export interface GenerateSeedanceVideoVideoSeedanceGeneratePostRequest {
     model: AdminSeedanceModel;
@@ -220,6 +223,14 @@ export declare class VideoApi extends runtime.BaseAPI {
      * Extend Video
      */
     extendVideoVideoExtendPost(requestParameters: ExtendVideoVideoExtendPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
+    /**
+     * Fail Stale Videos
+     */
+    failStaleVideosVideoFailStalePostRaw(requestParameters: FailStaleVideosVideoFailStalePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StaleVideoSweepResponse>>;
+    /**
+     * Fail Stale Videos
+     */
+    failStaleVideosVideoFailStalePost(requestParameters?: FailStaleVideosVideoFailStalePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StaleVideoSweepResponse>;
     /**
      * Generate Seedance Video
      */
