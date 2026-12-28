@@ -491,32 +491,6 @@ class UserApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Post Rating
-     */
-    async postRatingUserRatingPostRaw(requestParameters, initOverrides) {
-        if (requestParameters['postRatingRequest'] == null) {
-            throw new runtime.RequiredError('postRatingRequest', 'Required parameter "postRatingRequest" was null or undefined when calling postRatingUserRatingPost().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        headerParameters['Content-Type'] = 'application/json';
-        const response = await this.request({
-            path: `/user/rating`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: (0, index_1.PostRatingRequestToJSON)(requestParameters['postRatingRequest']),
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PostRatingResponseFromJSON)(jsonValue));
-    }
-    /**
-     * Post Rating
-     */
-    async postRatingUserRatingPost(requestParameters, initOverrides) {
-        const response = await this.postRatingUserRatingPostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
      * Preference Taxonomy
      */
     async preferenceTaxonomyUserPreferencesTaxonomyGetRaw(initOverrides) {

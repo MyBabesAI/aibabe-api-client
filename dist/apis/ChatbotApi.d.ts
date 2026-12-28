@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ArtStyle, CharacterAboutPageReview, CharacterIdentityPageReview, CharacterPersonalityPageReview, ChatbotType, GetAboutChatbotResponse, GetAppearanceResponse, GetChatbotListResponse, GetChatbotResponse, GetCustomChatbotResponse, GetIdentityChatbotResponse, GetImageLooksResponse, GetPersonalityChatbotResponse, GetReferenceImagesResponse, PatchCustomChatbotRequest, PostAdvancedCharacterBuilderSuggestionPayload, PostAdvancedCharacterBuilderSuggestionResponse, PostAdvancedChatbotProfilePicture, PostAdvancedChatbotPublishPayload, PostAdvancedChatbotPublishResponse, PostAdvancedIdentityPayload, PostAdvancedPersonalityPayload, PostAdvancedRecreateResponse, PostAppearanceDescribeRequest, PostAppearanceDescribeResponse, PostAppearanceJobResponse, PostAppearanceProfilePictureRequest, PostAppearanceReferenceImagesRequest, PostCustomAboutPagePayload, PostCustomChatbotResponse, PostCustomChatbotV2Payload, PostMigrateStyleRequest, PostMigrateStyleResponse, PostProfilePictureResponse, PostReferenceImagesRequest, PostReferenceImagesResponse, PostSelfDescriptionResponse, PutAppearanceRequest, PutWardrobeRequest, SortFilter, VisibilityFilter, Wardrobe } from '../models/index';
+import type { ArtStyle, CharacterAboutPageReview, CharacterIdentityPageReview, CharacterPersonalityPageReview, ChatbotType, GetAboutChatbotResponse, GetAppearanceResponse, GetChatbotListResponse, GetChatbotResponse, GetCustomChatbotResponse, GetIdentityChatbotResponse, GetImageLooksResponse, GetPersonalityChatbotResponse, GetReferenceImagesResponse, PatchCustomChatbotRequest, PostAdvancedCharacterBuilderSuggestionPayload, PostAdvancedCharacterBuilderSuggestionResponse, PostAdvancedChatbotProfilePicture, PostAdvancedChatbotPublishPayload, PostAdvancedChatbotPublishResponse, PostAdvancedIdentityPayload, PostAdvancedPersonalityPayload, PostAdvancedRecreateResponse, PostAppearanceDescribeRequest, PostAppearanceDescribeResponse, PostAppearanceJobResponse, PostAppearanceProfilePictureRequest, PostAppearanceReferenceImagesRequest, PostCustomAboutPagePayload, PostCustomChatbotResponse, PostCustomChatbotV2Payload, PostMigrateStyleRequest, PostMigrateStyleResponse, PostProfilePictureResponse, PostReferenceImagesRequest, PostReferenceImagesResponse, PutAppearanceRequest, PutWardrobeRequest, SortFilter, VisibilityFilter, Wardrobe } from '../models/index';
 export interface AttachmentChatbotChatbotIdAttachmentGetRequest {
     chatbotId: string;
     imageName: string;
@@ -27,9 +27,6 @@ export interface DeleteCustomChatbotChatbotCustomChatbotIdDeleteRequest {
 export interface DeleteImageChatbotChatbotIdImageDeleteRequest {
     chatbotId: string;
     imageName: string;
-}
-export interface DescribeSelfChatbotAdvancedSelfDescriptionPostRequest {
-    selfie: Blob;
 }
 export interface EditChatbotChatbotChatbotIdRemixPostRequest {
     chatbotId: string;
@@ -177,16 +174,6 @@ export declare class ChatbotApi extends runtime.BaseAPI {
      * Delete Image
      */
     deleteImageChatbotChatbotIdImageDelete(requestParameters: DeleteImageChatbotChatbotIdImageDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
-    /**
-     * Reads the member\'s own selfie into a look description for their persona: the client sends it as the `description` of PUT /blueprints/persona (with a sentence-style art_style). The selfie is sent to the vision model inline and never stored; only the returned text is kept, by the client. 422 self_photo_unreadable unless it shows exactly one adult face.
-     * Describe Self
-     */
-    describeSelfChatbotAdvancedSelfDescriptionPostRaw(requestParameters: DescribeSelfChatbotAdvancedSelfDescriptionPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostSelfDescriptionResponse>>;
-    /**
-     * Reads the member\'s own selfie into a look description for their persona: the client sends it as the `description` of PUT /blueprints/persona (with a sentence-style art_style). The selfie is sent to the vision model inline and never stored; only the returned text is kept, by the client. 422 self_photo_unreadable unless it shows exactly one adult face.
-     * Describe Self
-     */
-    describeSelfChatbotAdvancedSelfDescriptionPost(requestParameters: DescribeSelfChatbotAdvancedSelfDescriptionPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostSelfDescriptionResponse>;
     /**
      * Edit Chatbot
      */

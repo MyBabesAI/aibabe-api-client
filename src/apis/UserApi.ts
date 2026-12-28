@@ -30,8 +30,6 @@ import type {
   PostDonateRequest,
   PostDonateResponse,
   PostFollowUserRequest,
-  PostRatingRequest,
-  PostRatingResponse,
   PostReportUserRequest,
   PostUserPreferencesOnboardingRequest,
   PostVerifyPublicUsernameRequest,
@@ -76,10 +74,6 @@ import {
     PostDonateResponseToJSON,
     PostFollowUserRequestFromJSON,
     PostFollowUserRequestToJSON,
-    PostRatingRequestFromJSON,
-    PostRatingRequestToJSON,
-    PostRatingResponseFromJSON,
-    PostRatingResponseToJSON,
     PostReportUserRequestFromJSON,
     PostReportUserRequestToJSON,
     PostUserPreferencesOnboardingRequestFromJSON,
@@ -160,10 +154,6 @@ export interface PatchUserPatchRequest {
 
 export interface PostPreferencesOnboardingUserPreferencesOnboardingPostRequest {
     postUserPreferencesOnboardingRequest: PostUserPreferencesOnboardingRequest;
-}
-
-export interface PostRatingUserRatingPostRequest {
-    postRatingRequest: PostRatingRequest;
 }
 
 export interface ReportUserUserUserIdReportPostRequest {
@@ -782,42 +772,6 @@ export class UserApi extends runtime.BaseAPI {
      */
     async postPreferencesOnboardingUserPreferencesOnboardingPost(requestParameters: PostPreferencesOnboardingUserPreferencesOnboardingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UserPreferenceProfile> {
         const response = await this.postPreferencesOnboardingUserPreferencesOnboardingPostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Post Rating
-     */
-    async postRatingUserRatingPostRaw(requestParameters: PostRatingUserRatingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PostRatingResponse>> {
-        if (requestParameters['postRatingRequest'] == null) {
-            throw new runtime.RequiredError(
-                'postRatingRequest',
-                'Required parameter "postRatingRequest" was null or undefined when calling postRatingUserRatingPost().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        const response = await this.request({
-            path: `/user/rating`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: PostRatingRequestToJSON(requestParameters['postRatingRequest']),
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => PostRatingResponseFromJSON(jsonValue));
-    }
-
-    /**
-     * Post Rating
-     */
-    async postRatingUserRatingPost(requestParameters: PostRatingUserRatingPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PostRatingResponse> {
-        const response = await this.postRatingUserRatingPostRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

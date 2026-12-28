@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AdminAdjustTokensRequest, AdminAdjustTokensResponse, AdminAgeEstimation, AdminAnnouncementRequest, AdminAnnouncementResponse, AdminAwardBadgeRequest, AdminBadgeResponse, AdminCreatePromotionRequest, AdminMarkTransactionRefundedRequest, AdminMarkTransactionRefundedResponse, AdminModeratedImagesResponse, AdminPricingGroupRevisionsResponse, AdminPricingGroupsResponse, AdminPromotionListResponse, AdminPromotionResponse, AdminSavePricingGroupRevisionsRequest, AdminShareReviewDecision, AdminShareReviewsResponse, AdminTokenHistoryResponse, AdminUpdatePromotionRequest, AdminUserFeatureFlagsResponse, AdminUserJourneysResponse, ArtStyle, AuraSubcategory, BadgeCategory, BadgeTimePeriod, BlacklistReason, BlacklistRequest, BlacklistResponse, BlacklistTarget, ChatbotType, ConfigRefreshRequest, ConfigRefreshResponse, ContentType, DownscaleRequest, GetChatbotListResponse, GetConversationMessagesResponse, GetGalleryResponse, GetQualityControlImage, GetQualityControlRequest, GiftCodeType, OwnerFilter, PostType, PutAdminUserFeatureFlagsRequest, ReportCasesResponse, ReportOverview, ReportReopenRequest, ReportResolution, ReportResolveRequest, ReportResolveResponse, ReportReviewSort, ReportReviewStatus, ScoreCategory, ShareReviewStatus, SortFilter, SubscriptionStatus, UserInfoResponse, UserJourneyEventType, UserJourneyResponse, VisibilityFilter } from '../models/index';
+import type { AdminAdjustTokensRequest, AdminAdjustTokensResponse, AdminAgeEstimation, AdminAnnouncementRequest, AdminAnnouncementResponse, AdminAwardBadgeRequest, AdminBadgeResponse, AdminCreatePromotionRequest, AdminMarkTransactionRefundedRequest, AdminMarkTransactionRefundedResponse, AdminModeratedImagesResponse, AdminPricingGroupRevisionsResponse, AdminPricingGroupsResponse, AdminPromotionListResponse, AdminPromotionResponse, AdminSavePricingGroupRevisionsRequest, AdminShareReviewDecision, AdminShareReviewsResponse, AdminTokenHistoryResponse, AdminUpdatePromotionRequest, AdminUserFeatureFlagsResponse, AdminUserJourneysResponse, ArtStyle, AuraSubcategory, BadgeCategory, BadgeTimePeriod, BlacklistReason, BlacklistRequest, BlacklistResponse, BlacklistTarget, ChatbotType, ConfigRefreshRequest, ConfigRefreshResponse, ContentType, DownscaleRequest, GetChatbotListResponse, GetConversationMessagesResponse, GetGalleryResponse, GetQualityControlImage, GetQualityControlRequest, GiftCodeType, OwnerFilter, PatchPostTitleRequest, PostType, PutAdminUserFeatureFlagsRequest, ReportCasesResponse, ReportOverview, ReportReopenRequest, ReportResolution, ReportResolveRequest, ReportResolveResponse, ReportReviewSort, ReportReviewStatus, ScoreCategory, ShareReviewStatus, SortFilter, SubscriptionStatus, UserInfoResponse, UserJourneyEventType, UserJourneyResponse, VisibilityFilter } from '../models/index';
 export interface AddTokensAdminAddTokensPutRequest {
     email: string;
     tokens: number;
@@ -174,6 +174,10 @@ export interface ListReportCasesAdminReportsGetRequest {
 export interface MarkTransactionRefundedAdminTransactionTransactionIdRefundedPostRequest {
     transactionId: string;
     adminMarkTransactionRefundedRequest: AdminMarkTransactionRefundedRequest;
+}
+export interface PatchPostTitleAdminPostPostIdTitlePatchRequest {
+    postId: string;
+    patchPostTitleRequest: PatchPostTitleRequest;
 }
 export interface ProvideAwardAdminBadgesAwardPostRequest {
     adminAwardBadgeRequest: AdminAwardBadgeRequest;
@@ -540,6 +544,14 @@ export declare class AdminApi extends runtime.BaseAPI {
      * Mark Transaction Refunded
      */
     markTransactionRefundedAdminTransactionTransactionIdRefundedPost(requestParameters: MarkTransactionRefundedAdminTransactionTransactionIdRefundedPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminMarkTransactionRefundedResponse>;
+    /**
+     * Patch Post Title
+     */
+    patchPostTitleAdminPostPostIdTitlePatchRaw(requestParameters: PatchPostTitleAdminPostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
+    /**
+     * Patch Post Title
+     */
+    patchPostTitleAdminPostPostIdTitlePatch(requestParameters: PatchPostTitleAdminPostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
     /**
      * Provide Award
      */

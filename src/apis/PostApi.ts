@@ -20,7 +20,6 @@ import type {
   ContentType,
   GetDetailedPostsResponse,
   HTTPValidationError,
-  PatchPostTitleRequest,
   PostCategoryValues,
   PostPublishResponse,
   PostReportRequest,
@@ -41,8 +40,6 @@ import {
     GetDetailedPostsResponseToJSON,
     HTTPValidationErrorFromJSON,
     HTTPValidationErrorToJSON,
-    PatchPostTitleRequestFromJSON,
-    PatchPostTitleRequestToJSON,
     PostCategoryValuesFromJSON,
     PostCategoryValuesToJSON,
     PostPublishResponseFromJSON,
@@ -115,11 +112,6 @@ export interface LikeRandomNewPostsPostLikeRandomPostRequest {
     botsCount?: number;
     likesPerBot?: number;
     ageHoursThreshold?: number;
-}
-
-export interface PatchPostTitlePostPostIdTitlePatchRequest {
-    postId: string;
-    patchPostTitleRequest: PatchPostTitleRequest;
 }
 
 export interface ReportContentPostReportContentTypeContentIdPostRequest {
@@ -613,53 +605,6 @@ export class PostApi extends runtime.BaseAPI {
      */
     async likeRandomNewPostsPostLikeRandomPost(requestParameters: LikeRandomNewPostsPostLikeRandomPostRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
         const response = await this.likeRandomNewPostsPostLikeRandomPostRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Patch Post Title
-     */
-    async patchPostTitlePostPostIdTitlePatchRaw(requestParameters: PatchPostTitlePostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
-        if (requestParameters['postId'] == null) {
-            throw new runtime.RequiredError(
-                'postId',
-                'Required parameter "postId" was null or undefined when calling patchPostTitlePostPostIdTitlePatch().'
-            );
-        }
-
-        if (requestParameters['patchPostTitleRequest'] == null) {
-            throw new runtime.RequiredError(
-                'patchPostTitleRequest',
-                'Required parameter "patchPostTitleRequest" was null or undefined when calling patchPostTitlePostPostIdTitlePatch().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        const response = await this.request({
-            path: `/post/{post_id}/title`.replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
-            method: 'PATCH',
-            headers: headerParameters,
-            query: queryParameters,
-            body: PatchPostTitleRequestToJSON(requestParameters['patchPostTitleRequest']),
-        }, initOverrides);
-
-        if (this.isJsonMime(response.headers.get('content-type'))) {
-            return new runtime.JSONApiResponse<any>(response);
-        } else {
-            return new runtime.TextApiResponse(response) as any;
-        }
-    }
-
-    /**
-     * Patch Post Title
-     */
-    async patchPostTitlePostPostIdTitlePatch(requestParameters: PatchPostTitlePostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
-        const response = await this.patchPostTitlePostPostIdTitlePatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

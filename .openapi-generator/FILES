@@ -214,6 +214,7 @@ src/models/EditorWipe.ts
 src/models/EffectiveEventStatus.ts
 src/models/ElementBlueprint.ts
 src/models/ElementBlueprintKind.ts
+src/models/EmailCodeSentResponse.ts
 src/models/Enabled.ts
 src/models/EndsAt.ts
 src/models/EpisodeCounts.ts
@@ -431,6 +432,8 @@ src/models/PostDetails.ts
 src/models/PostDetailsWithDate.ts
 src/models/PostDonateRequest.ts
 src/models/PostDonateResponse.ts
+src/models/PostEmailCodeRequest.ts
+src/models/PostEmailCodeVerifyRequest.ts
 src/models/PostFastForwardSubscriptionRequest.ts
 src/models/PostFastForwardSubscriptionResponse.ts
 src/models/PostFollowUserRequest.ts
@@ -450,8 +453,6 @@ src/models/PostPersonaViewTextsRequest.ts
 src/models/PostPersonaViewTextsResponse.ts
 src/models/PostProfilePictureResponse.ts
 src/models/PostPublishResponse.ts
-src/models/PostRatingRequest.ts
-src/models/PostRatingResponse.ts
 src/models/PostReferenceImagesRequest.ts
 src/models/PostReferenceImagesResponse.ts
 src/models/PostReportRequest.ts
@@ -460,7 +461,6 @@ src/models/PostResendEmailRequest.ts
 src/models/PostRestartServersRequest.ts
 src/models/PostResumeSubscriptionResponse.ts
 src/models/PostSaleOfferEventRequest.ts
-src/models/PostSelfDescriptionResponse.ts
 src/models/PostShareGetTagsRequest.ts
 src/models/PostSharePublishRequest.ts
 src/models/PostShareTagsResponse.ts
@@ -563,6 +563,8 @@ src/models/SpecialAddonOffer.ts
 src/models/SpecialFeatures.ts
 src/models/SpecialOffer.ts
 src/models/SpecialSubscriptionOffer.ts
+src/models/StalePictureSweepResponse.ts
+src/models/StaleVideoSweepResponse.ts
 src/models/StartsAt.ts
 src/models/Status.ts
 src/models/StoryChatDifficulty.ts

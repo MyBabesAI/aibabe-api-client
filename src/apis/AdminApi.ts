@@ -58,6 +58,7 @@ import type {
   GiftCodeType,
   HTTPValidationError,
   OwnerFilter,
+  PatchPostTitleRequest,
   PostType,
   PutAdminUserFeatureFlagsRequest,
   ReportCasesResponse,
@@ -164,6 +165,8 @@ import {
     HTTPValidationErrorToJSON,
     OwnerFilterFromJSON,
     OwnerFilterToJSON,
+    PatchPostTitleRequestFromJSON,
+    PatchPostTitleRequestToJSON,
     PostTypeFromJSON,
     PostTypeToJSON,
     PutAdminUserFeatureFlagsRequestFromJSON,
@@ -395,6 +398,11 @@ export interface ListReportCasesAdminReportsGetRequest {
 export interface MarkTransactionRefundedAdminTransactionTransactionIdRefundedPostRequest {
     transactionId: string;
     adminMarkTransactionRefundedRequest: AdminMarkTransactionRefundedRequest;
+}
+
+export interface PatchPostTitleAdminPostPostIdTitlePatchRequest {
+    postId: string;
+    patchPostTitleRequest: PatchPostTitleRequest;
 }
 
 export interface ProvideAwardAdminBadgesAwardPostRequest {
@@ -2052,6 +2060,53 @@ export class AdminApi extends runtime.BaseAPI {
      */
     async markTransactionRefundedAdminTransactionTransactionIdRefundedPost(requestParameters: MarkTransactionRefundedAdminTransactionTransactionIdRefundedPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminMarkTransactionRefundedResponse> {
         const response = await this.markTransactionRefundedAdminTransactionTransactionIdRefundedPostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Patch Post Title
+     */
+    async patchPostTitleAdminPostPostIdTitlePatchRaw(requestParameters: PatchPostTitleAdminPostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>> {
+        if (requestParameters['postId'] == null) {
+            throw new runtime.RequiredError(
+                'postId',
+                'Required parameter "postId" was null or undefined when calling patchPostTitleAdminPostPostIdTitlePatch().'
+            );
+        }
+
+        if (requestParameters['patchPostTitleRequest'] == null) {
+            throw new runtime.RequiredError(
+                'patchPostTitleRequest',
+                'Required parameter "patchPostTitleRequest" was null or undefined when calling patchPostTitleAdminPostPostIdTitlePatch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        const response = await this.request({
+            path: `/admin/post/{post_id}/title`.replace(`{${"post_id"}}`, encodeURIComponent(String(requestParameters['postId']))),
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PatchPostTitleRequestToJSON(requestParameters['patchPostTitleRequest']),
+        }, initOverrides);
+
+        if (this.isJsonMime(response.headers.get('content-type'))) {
+            return new runtime.JSONApiResponse<any>(response);
+        } else {
+            return new runtime.TextApiResponse(response) as any;
+        }
+    }
+
+    /**
+     * Patch Post Title
+     */
+    async patchPostTitleAdminPostPostIdTitlePatch(requestParameters: PatchPostTitleAdminPostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any> {
+        const response = await this.patchPostTitleAdminPostPostIdTitlePatchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

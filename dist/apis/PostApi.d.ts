@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { BlacklistRequest, BlacklistResponse, ContentType, GetDetailedPostsResponse, PatchPostTitleRequest, PostCategoryValues, PostPublishResponse, PostReportRequest, PostShareGetTagsRequest, PostSharePublishRequest, PostShareTagsResponse, PostType, ShareReviewStatusResponse } from '../models/index';
+import type { BlacklistRequest, BlacklistResponse, ContentType, GetDetailedPostsResponse, PostCategoryValues, PostPublishResponse, PostReportRequest, PostShareGetTagsRequest, PostSharePublishRequest, PostShareTagsResponse, PostType, ShareReviewStatusResponse } from '../models/index';
 export interface BlacklistPostPostBlacklistPostIdPatchRequest {
     postId: string;
     blacklistRequest: BlacklistRequest;
@@ -55,10 +55,6 @@ export interface LikeRandomNewPostsPostLikeRandomPostRequest {
     botsCount?: number;
     likesPerBot?: number;
     ageHoursThreshold?: number;
-}
-export interface PatchPostTitlePostPostIdTitlePatchRequest {
-    postId: string;
-    patchPostTitleRequest: PatchPostTitleRequest;
 }
 export interface ReportContentPostReportContentTypeContentIdPostRequest {
     contentType: ContentType | null;
@@ -178,14 +174,6 @@ export declare class PostApi extends runtime.BaseAPI {
      * Add random bot likes to new posts
      */
     likeRandomNewPostsPostLikeRandomPost(requestParameters?: LikeRandomNewPostsPostLikeRandomPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
-    /**
-     * Patch Post Title
-     */
-    patchPostTitlePostPostIdTitlePatchRaw(requestParameters: PatchPostTitlePostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<any>>;
-    /**
-     * Patch Post Title
-     */
-    patchPostTitlePostPostIdTitlePatch(requestParameters: PatchPostTitlePostPostIdTitlePatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
     /**
      * Reports content shown without a post (a story page, a babe).
      * Report Content

@@ -34,6 +34,18 @@ export interface ValidationError {
      * @memberof ValidationError
      */
     type: string;
+    /**
+     *
+     * @type {any}
+     * @memberof ValidationError
+     */
+    input?: any | null;
+    /**
+     *
+     * @type {object}
+     * @memberof ValidationError
+     */
+    ctx?: object;
 }
 /**
  * Check if a given object implements the ValidationError interface.
