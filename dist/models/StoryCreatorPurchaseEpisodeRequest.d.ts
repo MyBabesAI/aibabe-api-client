@@ -22,6 +22,12 @@ export interface StoryCreatorPurchaseEpisodeRequest {
      * @memberof StoryCreatorPurchaseEpisodeRequest
      */
     paymentType: EpisodePaymentType;
+    /**
+     *
+     * @type {number}
+     * @memberof StoryCreatorPurchaseEpisodeRequest
+     */
+    amount: number;
 }
 /**
  * Check if a given object implements the StoryCreatorPurchaseEpisodeRequest interface.

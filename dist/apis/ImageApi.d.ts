@@ -10,13 +10,16 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ArtStyle, GetGeneratedImage, GetImageGenerationTagsResponse, GetImageLooksResponse, GetLorasResponse, ImageConfigResponse, LoraName, PostGenerateImageRequest, PostGenerateSceneRequest, PostImagenResponse, PostRestartServersRequest } from '../models/index';
+import type { ArtStyle, GetGeneratedImage, GetImageGenerationTagsResponse, GetImageLooksResponse, GetLorasResponse, ImageConfigResponse, LoraName, PostGenerateImageRequest, PostGenerateSceneRequest, PostImagenResponse, PostRestartServersRequest, StalePictureSweepResponse } from '../models/index';
 export interface AttachmentImagenImageIdAttachmentGetRequest {
     imageId: string;
     imageName: string;
 }
 export interface DeleteImageImagenImageIdDeleteRequest {
     imageId: string;
+}
+export interface FailStalePicturesImagenFailStalePostRequest {
+    lookbackHours?: number;
 }
 export interface GenerateSceneImagenGenerateScenePostRequest {
     postGenerateSceneRequest: PostGenerateSceneRequest;
@@ -77,6 +80,14 @@ export declare class ImageApi extends runtime.BaseAPI {
      * Delete Image
      */
     deleteImageImagenImageIdDelete(requestParameters: DeleteImageImagenImageIdDeleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<any>;
+    /**
+     * Fail Stale Pictures
+     */
+    failStalePicturesImagenFailStalePostRaw(requestParameters: FailStalePicturesImagenFailStalePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StalePictureSweepResponse>>;
+    /**
+     * Fail Stale Pictures
+     */
+    failStalePicturesImagenFailStalePost(requestParameters?: FailStalePicturesImagenFailStalePostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StalePictureSweepResponse>;
     /**
      * Generate Scene
      */

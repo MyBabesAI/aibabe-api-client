@@ -118,6 +118,30 @@ class ImageApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * Fail Stale Pictures
+     */
+    async failStalePicturesImagenFailStalePostRaw(requestParameters, initOverrides) {
+        const queryParameters = {};
+        if (requestParameters['lookbackHours'] != null) {
+            queryParameters['lookback_hours'] = requestParameters['lookbackHours'];
+        }
+        const headerParameters = {};
+        const response = await this.request({
+            path: `/imagen/fail-stale`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.StalePictureSweepResponseFromJSON)(jsonValue));
+    }
+    /**
+     * Fail Stale Pictures
+     */
+    async failStalePicturesImagenFailStalePost(requestParameters = {}, initOverrides) {
+        const response = await this.failStalePicturesImagenFailStalePostRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * Generate Scene
      */
     async generateSceneImagenGenerateScenePostRaw(requestParameters, initOverrides) {

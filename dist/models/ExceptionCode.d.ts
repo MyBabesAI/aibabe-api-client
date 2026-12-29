@@ -181,7 +181,9 @@ export declare const ExceptionCode: {
     readonly InvalidPictureType: "invalid_picture_type";
     readonly ImageNotFound: "image_not_found";
     readonly ImageNotOwned: "image_not_owned";
+    readonly ImageGenerationInProgress: "image_generation_in_progress";
     readonly VideoNotFound: "video_not_found";
+    readonly VideoGenerationInProgress: "video_generation_in_progress";
     readonly VideoNotOwned: "video_not_owned";
     readonly ImageOrVideoNotFound: "image_or_video_not_found";
     readonly VideoUploadImageFailed: "video_upload_image_failed";
@@ -313,6 +315,7 @@ export declare const ExceptionCode: {
     readonly SaleOfferNotFound: "sale_offer_not_found";
     readonly SaleOfferNotApplicable: "sale_offer_not_applicable";
     readonly SaleOfferExpired: "sale_offer_expired";
+    readonly SaleOfferCheckoutInProgress: "sale_offer_checkout_in_progress";
     readonly GiftCodeNotFoundOrUsed: "gift_code_not_found_or_used";
     readonly LeaderOnlyAction: "leader_only_action";
     readonly LeaderNotAvailable: "leader_not_available";
@@ -337,6 +340,7 @@ export declare const ExceptionCode: {
     readonly MarketingCampaignNoState: "marketing_campaign_no_state";
     readonly EpisodeNotFoundOrNotAuthorized: "episode_not_found_or_not_authorized";
     readonly EpisodeIsFree: "episode_is_free";
+    readonly EpisodePriceRaised: "episode_price_raised";
     readonly EpisodeAndVersionMismatch: "episode_and_version_mismatch";
     readonly PurchasedEpisodeAndVersionMismatch: "purchased_episode_and_version_mismatch";
     readonly PurchasedEpisodeVersionNotFound: "purchased_episode_version_not_found";
@@ -376,6 +380,7 @@ export declare const ExceptionCode: {
     readonly BlueprintOutfitMemberInvalid: "blueprint_outfit_member_invalid";
     readonly WardrobeItemInvalid: "wardrobe_item_invalid";
     readonly ReferenceImagesRequireProfilePicture: "reference_images_require_profile_picture";
+    readonly ReferenceImagesDisabled: "reference_images_disabled";
     readonly AppearanceNotEditable: "appearance_not_editable";
     readonly AppearanceProfilePictureRequired: "appearance_profile_picture_required";
     readonly AppearanceDescriptionRequired: "appearance_description_required";
