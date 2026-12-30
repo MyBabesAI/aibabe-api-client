@@ -22,7 +22,7 @@ import type {
   ImageToVideoFromChatPayload,
   ImageToVideoRequest,
   LastVideoFrameResponse,
-  ResponseGetWanTaskStatusVideoWanTaskTaskIdGet,
+  MioRouterTaskResponse,
   SeedanceImageToVideoCompletionPayload,
   SeedanceImageToVideoResponse,
   StaleVideoSweepResponse,
@@ -61,8 +61,8 @@ import {
     ImageToVideoRequestToJSON,
     LastVideoFrameResponseFromJSON,
     LastVideoFrameResponseToJSON,
-    ResponseGetWanTaskStatusVideoWanTaskTaskIdGetFromJSON,
-    ResponseGetWanTaskStatusVideoWanTaskTaskIdGetToJSON,
+    MioRouterTaskResponseFromJSON,
+    MioRouterTaskResponseToJSON,
     SeedanceImageToVideoCompletionPayloadFromJSON,
     SeedanceImageToVideoCompletionPayloadToJSON,
     SeedanceImageToVideoResponseFromJSON,
@@ -212,7 +212,7 @@ export interface GenerationTagsVideoVideoIdTagsGetRequest {
 
 export interface GetWanTaskStatusVideoWanTaskTaskIdGetRequest {
     taskId: string;
-    provider?: GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum;
+    providerModel: string;
 }
 
 export interface VideoEditorExportRecipeVideoEditorExportsVideoIdRecipeGetRequest {
@@ -1188,7 +1188,7 @@ export class VideoApi extends runtime.BaseAPI {
     /**
      * Get Wan Task Status
      */
-    async getWanTaskStatusVideoWanTaskTaskIdGetRaw(requestParameters: GetWanTaskStatusVideoWanTaskTaskIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResponseGetWanTaskStatusVideoWanTaskTaskIdGet>> {
+    async getWanTaskStatusVideoWanTaskTaskIdGetRaw(requestParameters: GetWanTaskStatusVideoWanTaskTaskIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MioRouterTaskResponse>> {
         if (requestParameters['taskId'] == null) {
             throw new runtime.RequiredError(
                 'taskId',
@@ -1196,10 +1196,17 @@ export class VideoApi extends runtime.BaseAPI {
             );
         }
 
+        if (requestParameters['providerModel'] == null) {
+            throw new runtime.RequiredError(
+                'providerModel',
+                'Required parameter "providerModel" was null or undefined when calling getWanTaskStatusVideoWanTaskTaskIdGet().'
+            );
+        }
+
         const queryParameters: any = {};
 
-        if (requestParameters['provider'] != null) {
-            queryParameters['provider'] = requestParameters['provider'];
+        if (requestParameters['providerModel'] != null) {
+            queryParameters['provider_model'] = requestParameters['providerModel'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -1211,13 +1218,13 @@ export class VideoApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => ResponseGetWanTaskStatusVideoWanTaskTaskIdGetFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => MioRouterTaskResponseFromJSON(jsonValue));
     }
 
     /**
      * Get Wan Task Status
      */
-    async getWanTaskStatusVideoWanTaskTaskIdGet(requestParameters: GetWanTaskStatusVideoWanTaskTaskIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResponseGetWanTaskStatusVideoWanTaskTaskIdGet> {
+    async getWanTaskStatusVideoWanTaskTaskIdGet(requestParameters: GetWanTaskStatusVideoWanTaskTaskIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MioRouterTaskResponse> {
         const response = await this.getWanTaskStatusVideoWanTaskTaskIdGetRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -1677,16 +1684,7 @@ export type GenerateSeedanceVideoVideoSeedanceGeneratePostRatioEnum = typeof Gen
  * @export
  */
 export const GenerateWanVideoDirectVideoWanGeneratePostProviderEnum = {
-    Mulerouter: 'mulerouter',
-    Wan: 'wan',
+    Miorouter: 'miorouter',
     Kling: 'kling'
 } as const;
 export type GenerateWanVideoDirectVideoWanGeneratePostProviderEnum = typeof GenerateWanVideoDirectVideoWanGeneratePostProviderEnum[keyof typeof GenerateWanVideoDirectVideoWanGeneratePostProviderEnum];
-/**
- * @export
- */
-export const GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum = {
-    Mulerouter: 'mulerouter',
-    Wancloud: 'wancloud'
-} as const;
-export type GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum = typeof GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum[keyof typeof GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum];
