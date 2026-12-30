@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum = exports.GenerateWanVideoDirectVideoWanGeneratePostProviderEnum = exports.GenerateSeedanceVideoVideoSeedanceGeneratePostRatioEnum = exports.GenerateSeedanceVideoVideoSeedanceGeneratePostImageRoleEnum = exports.ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum = exports.ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum = exports.CallbackVideoCallbackTokenGenerationIdPostStatusEnum = exports.VideoApi = void 0;
+exports.GenerateWanVideoDirectVideoWanGeneratePostProviderEnum = exports.GenerateSeedanceVideoVideoSeedanceGeneratePostRatioEnum = exports.GenerateSeedanceVideoVideoSeedanceGeneratePostImageRoleEnum = exports.ExtendCallbackVideoExtendCallbackTokenGenerationIdPostStatusEnum = exports.ChatCallbackVideoCallbackChatTokenGenerationIdPostStatusEnum = exports.CallbackVideoCallbackTokenGenerationIdPostStatusEnum = exports.VideoApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -763,9 +763,12 @@ class VideoApi extends runtime.BaseAPI {
         if (requestParameters['taskId'] == null) {
             throw new runtime.RequiredError('taskId', 'Required parameter "taskId" was null or undefined when calling getWanTaskStatusVideoWanTaskTaskIdGet().');
         }
+        if (requestParameters['providerModel'] == null) {
+            throw new runtime.RequiredError('providerModel', 'Required parameter "providerModel" was null or undefined when calling getWanTaskStatusVideoWanTaskTaskIdGet().');
+        }
         const queryParameters = {};
-        if (requestParameters['provider'] != null) {
-            queryParameters['provider'] = requestParameters['provider'];
+        if (requestParameters['providerModel'] != null) {
+            queryParameters['provider_model'] = requestParameters['providerModel'];
         }
         const headerParameters = {};
         const response = await this.request({
@@ -774,7 +777,7 @@ class VideoApi extends runtime.BaseAPI {
             headers: headerParameters,
             query: queryParameters,
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ResponseGetWanTaskStatusVideoWanTaskTaskIdGetFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.MioRouterTaskResponseFromJSON)(jsonValue));
     }
     /**
      * Get Wan Task Status
@@ -1125,15 +1128,7 @@ exports.GenerateSeedanceVideoVideoSeedanceGeneratePostRatioEnum = {
  * @export
  */
 exports.GenerateWanVideoDirectVideoWanGeneratePostProviderEnum = {
-    Mulerouter: 'mulerouter',
-    Wan: 'wan',
+    Miorouter: 'miorouter',
     Kling: 'kling'
-};
-/**
- * @export
- */
-exports.GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum = {
-    Mulerouter: 'mulerouter',
-    Wancloud: 'wancloud'
 };
 //# sourceMappingURL=VideoApi.js.map

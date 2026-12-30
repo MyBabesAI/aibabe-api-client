@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AdminSeedanceModel, ExtendVideoPayload, GetVideoGenerationTagsResponse, ImageToVideoFromChatPayload, ImageToVideoRequest, LastVideoFrameResponse, ResponseGetWanTaskStatusVideoWanTaskTaskIdGet, SeedanceImageToVideoCompletionPayload, SeedanceImageToVideoResponse, StaleVideoSweepResponse, VideoConfigResponse, VideoEditorSaveRequest, VideoEditorSaveResponse, VideoEditorUploadRequest, VideoEditorUploadResponse, VideoExportDetail, VideoExportRecipe, VideoFromChatResponse, VideoMergeResult, VideoProjectCreateRequest, VideoProjectDetail, VideoProjectListResponse, VideoProjectRenameRequest, VideoProjectSummary, VideoProjectUpdateRequest, VideoResolution, WanExtendVideoCompletionPayload, WanImageToVideoCompletionPayload, WanImageToVideoResponse } from '../models/index';
+import type { AdminSeedanceModel, ExtendVideoPayload, GetVideoGenerationTagsResponse, ImageToVideoFromChatPayload, ImageToVideoRequest, LastVideoFrameResponse, MioRouterTaskResponse, SeedanceImageToVideoCompletionPayload, SeedanceImageToVideoResponse, StaleVideoSweepResponse, VideoConfigResponse, VideoEditorSaveRequest, VideoEditorSaveResponse, VideoEditorUploadRequest, VideoEditorUploadResponse, VideoExportDetail, VideoExportRecipe, VideoFromChatResponse, VideoMergeResult, VideoProjectCreateRequest, VideoProjectDetail, VideoProjectListResponse, VideoProjectRenameRequest, VideoProjectSummary, VideoProjectUpdateRequest, VideoResolution, WanExtendVideoCompletionPayload, WanImageToVideoCompletionPayload, WanImageToVideoResponse } from '../models/index';
 export interface AttachmentVideoVideoIdAttachmentGetRequest {
     videoId: string;
     videoName: string;
@@ -97,7 +97,7 @@ export interface GenerationTagsVideoVideoIdTagsGetRequest {
 }
 export interface GetWanTaskStatusVideoWanTaskTaskIdGetRequest {
     taskId: string;
-    provider?: GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum;
+    providerModel: string;
 }
 export interface VideoEditorExportRecipeVideoEditorExportsVideoIdRecipeGetRequest {
     videoId: string;
@@ -282,11 +282,11 @@ export declare class VideoApi extends runtime.BaseAPI {
     /**
      * Get Wan Task Status
      */
-    getWanTaskStatusVideoWanTaskTaskIdGetRaw(requestParameters: GetWanTaskStatusVideoWanTaskTaskIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResponseGetWanTaskStatusVideoWanTaskTaskIdGet>>;
+    getWanTaskStatusVideoWanTaskTaskIdGetRaw(requestParameters: GetWanTaskStatusVideoWanTaskTaskIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MioRouterTaskResponse>>;
     /**
      * Get Wan Task Status
      */
-    getWanTaskStatusVideoWanTaskTaskIdGet(requestParameters: GetWanTaskStatusVideoWanTaskTaskIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResponseGetWanTaskStatusVideoWanTaskTaskIdGet>;
+    getWanTaskStatusVideoWanTaskTaskIdGet(requestParameters: GetWanTaskStatusVideoWanTaskTaskIdGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MioRouterTaskResponse>;
     /**
      * What a published editor export was made from, for \"Make my own\": its template or Custom setup choices, library track and frame, never its owner\'s media. 404 for a video that is not an export, is not published (unless the caller owns it), or was cut on the timeline (video_editor_recipe_unavailable).
      * Video Editor Export Recipe
@@ -445,17 +445,8 @@ export type GenerateSeedanceVideoVideoSeedanceGeneratePostRatioEnum = typeof Gen
  * @export
  */
 export declare const GenerateWanVideoDirectVideoWanGeneratePostProviderEnum: {
-    readonly Mulerouter: "mulerouter";
-    readonly Wan: "wan";
+    readonly Miorouter: "miorouter";
     readonly Kling: "kling";
 };
 export type GenerateWanVideoDirectVideoWanGeneratePostProviderEnum = typeof GenerateWanVideoDirectVideoWanGeneratePostProviderEnum[keyof typeof GenerateWanVideoDirectVideoWanGeneratePostProviderEnum];
-/**
- * @export
- */
-export declare const GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum: {
-    readonly Mulerouter: "mulerouter";
-    readonly Wancloud: "wancloud";
-};
-export type GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum = typeof GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum[keyof typeof GetWanTaskStatusVideoWanTaskTaskIdGetProviderEnum];
 //# sourceMappingURL=VideoApi.d.ts.map
