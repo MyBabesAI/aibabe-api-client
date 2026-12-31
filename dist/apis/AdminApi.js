@@ -192,7 +192,7 @@ class AdminApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Check the current profile picture. Either preview option skips storage. A post ID must match the character.
      * Age Check Profile Picture
      */
     async ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRaw(requestParameters, initOverrides) {
@@ -200,6 +200,12 @@ class AdminApi extends runtime.BaseAPI {
             throw new runtime.RequiredError('chatbotId', 'Required parameter "chatbotId" was null or undefined when calling ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost().');
         }
         const queryParameters = {};
+        if (requestParameters['previewPostId'] != null) {
+            queryParameters['preview_post_id'] = requestParameters['previewPostId'];
+        }
+        if (requestParameters['previewConfidence'] != null) {
+            queryParameters['preview_confidence'] = requestParameters['previewConfidence'];
+        }
         const headerParameters = {};
         const response = await this.request({
             path: `/admin/moderation/age-check/chatbot/{chatbot_id}`.replace(`{${"chatbot_id"}}`, encodeURIComponent(String(requestParameters['chatbotId']))),
@@ -210,7 +216,7 @@ class AdminApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AdminAgeEstimationFromJSON)(jsonValue));
     }
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Check the current profile picture. Either preview option skips storage. A post ID must match the character.
      * Age Check Profile Picture
      */
     async ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost(requestParameters, initOverrides) {

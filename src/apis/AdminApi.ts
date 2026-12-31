@@ -225,6 +225,8 @@ export interface AgeCheckPictureAdminModerationAgeCheckPicturePictureIdPostReque
 
 export interface AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest {
     chatbotId: string;
+    previewPostId?: string | null;
+    previewConfidence?: number | null;
 }
 
 export interface AgeCheckReportedPictureAdminReportsAgeCheckPicturePictureIdPostRequest {
@@ -651,7 +653,7 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Check the current profile picture. Either preview option skips storage. A post ID must match the character.
      * Age Check Profile Picture
      */
     async ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRaw(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdminAgeEstimation>> {
@@ -663,6 +665,14 @@ export class AdminApi extends runtime.BaseAPI {
         }
 
         const queryParameters: any = {};
+
+        if (requestParameters['previewPostId'] != null) {
+            queryParameters['preview_post_id'] = requestParameters['previewPostId'];
+        }
+
+        if (requestParameters['previewConfidence'] != null) {
+            queryParameters['preview_confidence'] = requestParameters['previewConfidence'];
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -677,7 +687,7 @@ export class AdminApi extends runtime.BaseAPI {
     }
 
     /**
-     * Run the apparent-age estimator on a babe\'s current profile picture now; the result is kept on her row.
+     * Check the current profile picture. Either preview option skips storage. A post ID must match the character.
      * Age Check Profile Picture
      */
     async ageCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPost(requestParameters: AgeCheckProfilePictureAdminModerationAgeCheckChatbotChatbotIdPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdminAgeEstimation> {
